@@ -1,0 +1,44 @@
+# Publishes the folder web/ to GitHub Pages.
+# One-time setup on GitHub: Settings > Pages > Build and deployment > Source: GitHub Actions.
+name: Publish the web page
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "web/**"
+      - ".github/workflows/pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      # A port that does not agree with the Catala package is not published.
+      - name: Compare the port with the cases of the Catala package
+        run: node web/verify.js
+      - name: Check that each text has its French
+        run: node web/check_i18n.js
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+      - name: Upload the folder web/
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: web
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4
