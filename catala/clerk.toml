@@ -1,0 +1,10 @@
+[project]
+include_dirs = ["src", "tests"]
+build_dir = "_build"
+target_dir = "_target"
+
+[[target]]
+name = "qc_credits"
+modules = ["Cric", "Sred_federal", "Rd_credits"]
+tests = ["tests"]
+backends = ["python"]

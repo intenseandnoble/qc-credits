@@ -1,0 +1,160 @@
+> Module Rd_credits
+
+> Using Cric
+
+> Using Sred_federal
+
+# R&D credits of a Québec CCPC: CRIC, then the federal credit
+
+The Québec credit is computed first. Its R&D component (amount V.1 of form
+RD-1029.8.CR) is government assistance for the federal credit: assistance "in
+respect of" SR&ED reduces the qualified expenditures (Income Tax Act,
+s. 127(18); CRA, Assistance and Contract Payments Policy, s. 4.5).
+
+The pre-commercialization component (amount V.2) relates to activities that
+are not R&D activities (form RD-1029.8.CR, note 1).
+
+Interpretation choice I-3 (to confirm with a tax specialist): this module does
+not treat amount V.2 as assistance for SR&ED. The form lets the corporation
+divide the $50,000 minimum (line 153) and the $1,000,000 limit (line 165)
+between the two components. These decisions do not change the total CRIC. They
+change amount V.1, and thus the federal credit. The scope computes the two
+extreme decisions and reports the two totals.
+
+- `high_rd`: minimum to pre-commercialization first, limit to R&D first.
+  Amount V.1 is the highest. The official budget tables use "limit to R&D
+  first".
+- `low_rd`: minimum to R&D first, limit to pre-commercialization first.
+  Amount V.1 is the lowest.
+
+With choice I-3, the total for `low_rd` is never less than the total for
+`high_rd` (differences of one cent from rounding excepted): a smaller amount
+V.1 gives a larger federal base, and the total CRIC is the same. The
+difference (`gain_from_allocation`) is the amount that depends on choice I-3.
+
+The federal inputs are separate inputs, because the federal and the Québec
+definitions of wages, contracts and assistance are not the same.
+
+Limit of this scope: a corporation that is associated with another corporation
+is refused. The two limits ($1,000,000 and $6,000,000) are then divided by
+agreement, and this scope uses the full limits.
+
+```catala-metadata
+declaration scope QuebecCcpcRdCredits:
+  input tax_year_start content date
+  input days_in_tax_year content integer
+  input is_associated content boolean
+  input employees content list of Cric.Employee
+  input contracts_rd content money
+  input contract_reductions_rd content money
+  input contracts_precomm content money
+  input contract_reductions_precomm content money
+  input capital_rd content money
+  input capital_reductions_rd content money
+  input capital_precomm content money
+  input capital_reductions_precomm content money
+  input federal_salaries content money
+  input federal_salary_base content money
+  input federal_contracts_arm_length content money
+  input federal_materials content money
+  input federal_capital content money
+  input federal_other_assistance content money
+  input prior_year_taxable_capital content money
+  input prior_year_taxable_income content money
+
+  output cric_high_rd content Cric.Cric
+  output cric_low_rd content Cric.Cric
+  output federal_high_rd content Sred_federal.SredFederal
+  output federal_low_rd content Sred_federal.SredFederal
+  output total_high_rd content money
+  output total_low_rd content money
+  output best_total content money
+  output gain_from_allocation content money
+  output best_is_low_rd content boolean
+```
+
+```catala
+scope QuebecCcpcRdCredits:
+  assertion not is_associated
+
+  definition cric_high_rd equals
+    output of Cric.Cric with {
+      -- tax_year_start: tax_year_start
+      -- days_in_tax_year: days_in_tax_year
+      -- employees: employees
+      -- contracts_rd: contracts_rd
+      -- contract_reductions_rd: contract_reductions_rd
+      -- contracts_precomm: contracts_precomm
+      -- contract_reductions_precomm: contract_reductions_precomm
+      -- capital_rd: capital_rd
+      -- capital_reductions_rd: capital_reductions_rd
+      -- capital_precomm: capital_precomm
+      -- capital_reductions_precomm: capital_reductions_precomm
+      -- minimum_to_rd_first: false
+      -- limit_to_precomm_first: false
+    }
+
+  definition cric_low_rd equals
+    output of Cric.Cric with {
+      -- tax_year_start: tax_year_start
+      -- days_in_tax_year: days_in_tax_year
+      -- employees: employees
+      -- contracts_rd: contracts_rd
+      -- contract_reductions_rd: contract_reductions_rd
+      -- contracts_precomm: contracts_precomm
+      -- contract_reductions_precomm: contract_reductions_precomm
+      -- capital_rd: capital_rd
+      -- capital_reductions_rd: capital_reductions_rd
+      -- capital_precomm: capital_precomm
+      -- capital_reductions_precomm: capital_reductions_precomm
+      -- minimum_to_rd_first: true
+      -- limit_to_precomm_first: true
+    }
+
+  definition federal_high_rd equals
+    output of Sred_federal.SredFederal with {
+      -- tax_year_start: tax_year_start
+      -- days_in_tax_year: days_in_tax_year
+      -- is_ccpc: true
+      -- is_associated: is_associated
+      -- prior_year_taxable_capital: prior_year_taxable_capital
+      -- prior_year_taxable_income: prior_year_taxable_income
+      -- salaries: federal_salaries
+      -- salary_base: federal_salary_base
+      -- contracts_arm_length: federal_contracts_arm_length
+      -- materials: federal_materials
+      -- capital: federal_capital
+      -- provincial_assistance: cric_high_rd.credit_rd
+      -- other_assistance: federal_other_assistance
+    }
+
+  definition federal_low_rd equals
+    output of Sred_federal.SredFederal with {
+      -- tax_year_start: tax_year_start
+      -- days_in_tax_year: days_in_tax_year
+      -- is_ccpc: true
+      -- is_associated: is_associated
+      -- prior_year_taxable_capital: prior_year_taxable_capital
+      -- prior_year_taxable_income: prior_year_taxable_income
+      -- salaries: federal_salaries
+      -- salary_base: federal_salary_base
+      -- contracts_arm_length: federal_contracts_arm_length
+      -- materials: federal_materials
+      -- capital: federal_capital
+      -- provincial_assistance: cric_low_rd.credit_rd
+      -- other_assistance: federal_other_assistance
+    }
+
+  definition total_high_rd equals
+    cric_high_rd.credit_total + federal_high_rd.itc_total
+
+  definition total_low_rd equals
+    cric_low_rd.credit_total + federal_low_rd.itc_total
+
+  definition best_is_low_rd equals total_low_rd > total_high_rd
+
+  definition best_total equals Money.max of total_high_rd, total_low_rd
+
+  definition gain_from_allocation equals
+    best_total - (Money.min of total_high_rd, total_low_rd)
+```

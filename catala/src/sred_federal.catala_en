@@ -1,0 +1,224 @@
+> Module Sred_federal
+
+# SR&ED investment tax credit (federal), proxy method
+
+Scope of this file: a corporation with current expenditures only, taxation
+year that begins after 15 December 2024. The enhanced rate is computed for a
+Canadian-controlled private corporation (CCPC) that is not associated with
+another corporation.
+
+Sources (official text is NOT copied here; paste it under each heading before a
+tax specialist reviews the file):
+
+- [ITA] Income Tax Act, sections 127 and 127.1, consolidation current to
+  12 November 2026 (Justice Laws XML, last amended 18 June 2026).
+- [AP] CRA, Assistance and Contract Payments Policy (sections 3, 4.3, 4.5 and
+  appendix A.1).
+- [PP] CRA, Prescribed Proxy Amount Policy.
+- [CP] CRA, Contract Expenditures for SR&ED Performed on Behalf of a Claimant
+  Policy.
+- [RC] Raymond Chabot Grant Thornton, Planiguide, SR&ED credit table. Secondary
+  source, used only for the application date of the $6,000,000 limit (the
+  consolidated Act does not print the application provisions).
+
+## 1. The scope
+
+- `is_ccpc`: the corporation is a CCPC throughout the taxation year
+  [ITA s. 127(10.1)].
+- `is_associated`: the corporation is associated with one or more other
+  corporations in the taxation year.
+- `prior_year_taxable_capital`: taxable capital employed in Canada for the
+  previous taxation year [ITA s. 127(10.2)].
+- `prior_year_taxable_income`: taxable income for the previous taxation year
+  [ITA s. 127.1(2), "qualifying corporation"].
+- `salaries`: SR&ED salary expenditure of the year for the employees directly
+  engaged in SR&ED [ITA s. 37(1)(a)(i)].
+- `salary_base`: the part of these salaries that is the base of the proxy
+  amount. Bonuses and taxable benefits are not in the base, and the base for a
+  specified employee has a limit [PP s. 4.0 and 4.1].
+- `contracts_arm_length`: SR&ED contracts with arm's-length suppliers.
+- `provincial_assistance`, `other_assistance`: assistance in respect of SR&ED.
+
+```catala-metadata
+declaration scope SredFederal:
+  input tax_year_start content date
+  input days_in_tax_year content integer
+  input is_ccpc content boolean
+  input is_associated content boolean
+  input prior_year_taxable_capital content money
+  input prior_year_taxable_income content money
+  input salaries content money
+  input salary_base content money
+  input contracts_arm_length content money
+  input materials content money
+  input capital content money
+  input provincial_assistance content money
+  input other_assistance content money
+
+  internal capital_excess content money
+  internal limit_full_year content money
+  internal enhanced_base content money
+
+  output prescribed_proxy_amount content money
+  output qualified_expenditures content money
+  output expenditure_limit content money
+  output itc_enhanced content money
+  output itc_basic content money
+  output itc_total content money
+  output qualifying_income_limit content money
+  output is_qualifying_corporation content boolean
+  output itc_refundable content money
+```
+
+## 2. Limits of this version
+
+The scope refuses the cases in this list that it can detect.
+
+- Application date: the $6,000,000 limit applies to taxation years that begin
+  after 15 December 2024 [RC]. Earlier years are refused.
+- Capital expenditures are qualified expenditures again [ITA s. 127(9),
+  "qualified expenditure", par. (a)(iv)]. Their refund rule is different
+  [ITA s. 127.1(2) and (2.01)]. Not covered: a capital amount is refused.
+- Associated corporations divide one limit by agreement [ITA s. 127(10.21) to
+  (10.4)]. Not covered: an associated corporation is refused.
+
+The scope cannot detect the cases in this list. The user must not send them.
+
+- The revenue election [ITA s. 127(10.31) and (10.32)] gives a different
+  limit. Not covered: the limit here is the limit without the election.
+- Eligible Canadian public corporations [ITA s. 127(10.6)] and excluded
+  corporations [ITA s. 127.1(2)].
+- A previous taxation year of less than 51 weeks: its taxable income must be
+  adjusted to 365 days before it is used here [ITA s. 127.1(4)].
+- The overall cap on the proxy amount [PP s. 5.0], and the calculation of the
+  limits for specified employees [PP s. 4.1]: the two salary inputs are the
+  final amounts.
+- A contract payment to a person that is not a taxable supplier
+  [ITA s. 127(9), "qualified expenditure", par. (g)].
+- Assistance repaid, and credits of other years.
+
+```catala
+scope SredFederal:
+  assertion tax_year_start > |2024-12-15|
+  assertion days_in_tax_year >= 1 and days_in_tax_year <= 371
+  assertion not is_associated
+  assertion capital = $0
+  assertion salary_base >= $0 and salary_base <= salaries
+  assertion contracts_arm_length >= $0 and materials >= $0
+  assertion provincial_assistance >= $0 and other_assistance >= $0
+  assertion prior_year_taxable_capital >= $0
+  assertion prior_year_taxable_income >= $0
+```
+
+## 3. Prescribed proxy amount
+
+Rule [ITA s. 127(9), "qualified expenditure", par. (b)], [PP s. 3.0]: 55% of
+the salary base. The rate is in section 2900 of the Income Tax Regulations,
+which were read through [PP] only.
+
+```catala
+scope SredFederal:
+  definition prescribed_proxy_amount equals salary_base * 55%
+```
+
+## 4. Qualified expenditures
+
+Rule [ITA s. 127(9), "qualified expenditure", par. (a)(i)]: the salary
+expenditure and the materials count in full.
+
+Rule [ITA s. 127(9), "qualified expenditure", par. (a)(ii)], [CP]: 80% of an
+arm's-length SR&ED contract is a qualified expenditure.
+
+Rule [ITA s. 127(18)], [AP s. 4.5]: assistance in respect of SR&ED that the
+corporation received, or can expect to receive, on or before the filing-due
+date reduces the qualified expenditures. A provincial R&D tax credit is
+government assistance, the part that relates to the proxy amount included.
+Appendix A.1 of [AP] gives the example used in the tests.
+
+```catala
+scope SredFederal:
+  definition qualified_expenditures equals
+    Money.positive of
+      (salaries + prescribed_proxy_amount + contracts_arm_length * 80%
+       + materials - provincial_assistance - other_assistance)
+```
+
+## 5. Expenditure limit
+
+Rule [ITA s. 127(10.2)]: $6,000,000 multiplied by ($60,000,000 - A) and divided
+by $60,000,000. A is nil when the taxable capital of the previous year is
+$15,000,000 or less. In other cases A is the lesser of $60,000,000 and the
+taxable capital above $15,000,000. The limit is thus nil at $75,000,000.
+
+Rule [ITA s. 127(10.5)(b)]: for a taxation year of less than 51 weeks (357
+days), the limit is multiplied by the days of the year and divided by 365.
+
+A corporation that is not a CCPC gets no enhanced rate here.
+
+```catala
+scope SredFederal:
+  definition capital_excess equals
+    Money.min of
+      $60,000,000,
+      (Money.positive of (prior_year_taxable_capital - $15,000,000))
+
+  definition limit_full_year
+    under condition is_ccpc
+    consequence equals
+      $6,000,000 * (($60,000,000 - capital_excess) / $60,000,000)
+
+  definition limit_full_year
+    under condition not is_ccpc
+    consequence equals $0
+
+  definition expenditure_limit equals
+    if days_in_tax_year >= 357 then limit_full_year
+    else limit_full_year * (days_in_tax_year / 365)
+```
+
+## 6. Credit
+
+Rule [ITA s. 127(9), "investment tax credit", par. (a.1)]: 15% of the
+qualified expenditures.
+
+Rule [ITA s. 127(10.1)]: 20% more for a CCPC, up to the expenditure limit. The
+rate is thus 35% up to the limit and 15% above.
+
+```catala
+scope SredFederal:
+  definition enhanced_base equals
+    Money.min of qualified_expenditures, expenditure_limit
+
+  definition itc_enhanced equals enhanced_base * 35%
+
+  definition itc_basic equals (qualified_expenditures - enhanced_base) * 15%
+
+  definition itc_total equals itc_enhanced + itc_basic
+```
+
+## 7. Refundable part
+
+Rule [ITA s. 127.1(2), "refundable investment tax credit", and s. 127.1(2.01)]:
+for a CCPC, the credit on current expenditures up to the limit is refundable in
+full. A "qualifying corporation" also gets 40% of the credit above the limit.
+
+Rule [ITA s. 127.1(2), "qualifying corporation" and "qualifying income
+limit"]: a CCPC is a qualifying corporation when its taxable income of the
+previous year is not more than $500,000 multiplied by ($60,000,000 - A) and
+divided by $60,000,000, with the same A as in section 5.
+
+The refundable part is the maximum. The part that the corporation uses against
+its tax of the year is not computed here.
+
+```catala
+scope SredFederal:
+  definition qualifying_income_limit equals
+    $500,000 * (($60,000,000 - capital_excess) / $60,000,000)
+
+  definition is_qualifying_corporation equals
+    is_ccpc and prior_year_taxable_income <= qualifying_income_limit
+
+  definition itc_refundable equals
+    if is_qualifying_corporation then itc_enhanced + itc_basic * 40%
+    else itc_enhanced
+```

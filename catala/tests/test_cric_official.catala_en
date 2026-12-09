@@ -1,0 +1,154 @@
+> Using Cric
+
+# CRIC: the two official worked examples
+
+Source: Québec budget 2025-2026, "Innover pour prospérer", tables 5 and 6.
+The tables print whole dollars. Each test compares the rounded result with the
+printed amount.
+
+The tables give totals of wages, not a list of employees. The lists here are
+one way to get the printed totals and the printed threshold: full-time
+employees at $90,000, and one employee who has $90,000 of wages with a part for
+the activity.
+
+```catala
+declaration full_year content Cric.Employee
+  depends on
+    wages_total content money,
+    wages_rd content money,
+    wages_precomm content money
+  equals
+    Cric.Employee {
+      -- wages_total: wages_total
+      -- days_employed: 365
+      -- wages_rd: wages_rd
+      -- reductions_rd: $0
+      -- wages_precomm: wages_precomm
+      -- reductions_precomm: $0
+    }
+```
+
+## Table 5: project of $500,000
+
+Printed amounts: R&D wages $280,000, pre-commercialization wages $70,000,
+equipment $20,000 and $5,000, exclusion threshold $72,221, credit $90,834
+(R&D $72,667, pre-commercialization $18,167).
+
+```catala
+#[test]
+declaration scope BudgetTable5:
+  output res content Cric.Cric
+
+scope BudgetTable5:
+  definition res equals
+    output of Cric.Cric with {
+      -- tax_year_start: |2025-04-01|
+      -- days_in_tax_year: 365
+      -- employees:
+        (map each i among List.sequence of 1, 4
+          to (full_year of $90,000, $90,000, $0))
+        ++ [full_year of $90,000, $10,000, $70,000]
+      -- contracts_rd: $0
+      -- contract_reductions_rd: $0
+      -- contracts_precomm: $0
+      -- contract_reductions_precomm: $0
+      -- capital_rd: $20,000
+      -- capital_reductions_rd: $0
+      -- capital_precomm: $5,000
+      -- capital_reductions_precomm: $0
+    }
+  assertion res.base_amount = $18,571
+  assertion res.eligible_wages_rd = $280,000
+  assertion res.eligible_wages_precomm = $70,000
+  assertion round of res.threshold = $72,221
+  assertion round of res.credit_total = $90,834
+  assertion round of res.credit_rd = $72,667
+  assertion round of res.credit_precomm = $18,167
+```
+
+## Table 6: project of $5,000,000
+
+Printed amounts: R&D wages $2,400,000, pre-commercialization wages $600,000,
+equipment $280,000 and $70,000, exclusion threshold $619,033, credit $646,193
+(R&D $536,955, pre-commercialization $109,239).
+
+The expenditures above the threshold are more than $1,000,000. The printed
+components are the result when the limit goes to the R&D expenditures first
+(the default of the module).
+
+```catala
+#[test]
+declaration scope BudgetTable6:
+  output res content Cric.Cric
+
+scope BudgetTable6:
+  definition res equals
+    output of Cric.Cric with {
+      -- tax_year_start: |2025-04-01|
+      -- days_in_tax_year: 365
+      -- employees:
+        (map each i among List.sequence of 1, 27
+          to (full_year of $90,000, $90,000, $0))
+        ++ [full_year of $90,000, $60,000, $0]
+        ++ (map each i among List.sequence of 1, 7
+          to (full_year of $90,000, $0, $90,000))
+        ++ [full_year of $90,000, $0, $60,000]
+      -- contracts_rd: $0
+      -- contract_reductions_rd: $0
+      -- contracts_precomm: $0
+      -- contract_reductions_precomm: $0
+      -- capital_rd: $280,000
+      -- capital_reductions_rd: $0
+      -- capital_precomm: $70,000
+      -- capital_reductions_precomm: $0
+    }
+  assertion res.eligible_wages_rd = $2,400,000
+  assertion res.eligible_wages_precomm = $600,000
+  assertion res.limit = $1,000,000
+  assertion res.increased_rate_rd = $1,000,000
+  assertion res.increased_rate_precomm = $0
+  assertion round of res.threshold = $619,033
+  assertion round of res.credit_total = $646,193
+  assertion round of res.credit_rd = $536,955
+  assertion round of res.credit_precomm = $109,239
+```
+
+## Table 6 with the other decision for the limit
+
+Not an official amount. When the limit goes to the pre-commercialization
+expenditures first (line 165 of the form), the total credit is the same and
+the two components change.
+
+```catala
+#[test]
+declaration scope BudgetTable6LimitToPrecomm:
+  output res content Cric.Cric
+
+scope BudgetTable6LimitToPrecomm:
+  definition res equals
+    output of Cric.Cric with {
+      -- tax_year_start: |2025-04-01|
+      -- days_in_tax_year: 365
+      -- employees:
+        (map each i among List.sequence of 1, 27
+          to (full_year of $90,000, $90,000, $0))
+        ++ [full_year of $90,000, $60,000, $0]
+        ++ (map each i among List.sequence of 1, 7
+          to (full_year of $90,000, $0, $90,000))
+        ++ [full_year of $90,000, $0, $60,000]
+      -- contracts_rd: $0
+      -- contract_reductions_rd: $0
+      -- contracts_precomm: $0
+      -- contract_reductions_precomm: $0
+      -- capital_rd: $280,000
+      -- capital_reductions_rd: $0
+      -- capital_precomm: $70,000
+      -- capital_reductions_precomm: $0
+      -- limit_to_precomm_first: true
+    }
+  assertion round of res.credit_total = $646,193
+  assertion round of res.increased_rate_precomm = $546,193
+  assertion round of res.increased_rate_rd = $453,807
+  assertion round of res.credit_rd = $482,335
+  assertion round of res.credit_precomm = $163,858
+```

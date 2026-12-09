@@ -1,0 +1,3303 @@
+> Using Sred_federal
+
+# Generated cases for the federal credit (do not edit; see oracle/gen_sweep.py)
+
+```catala
+#[test]
+declaration scope SweepFederal000:
+  output res content Sred_federal.SredFederal
+
+scope SweepFederal000:
+  definition res equals
+    output of Sred_federal.SredFederal with {
+      -- tax_year_start: |2025-01-01|
+      -- days_in_tax_year: 357
+      -- is_ccpc: false
+      -- is_associated: false
+      -- prior_year_taxable_capital: $74,999,999
+      -- prior_year_taxable_income: $0
+      -- salaries: $177,000
+      -- salary_base: $150,450
+      -- contracts_arm_length: $23,000
+      -- materials: $0
+      -- capital: $0
+      -- provincial_assistance: $470,750
+      -- other_assistance: $0
+    }
+  assertion (res.prescribed_proxy_amount - $82,747.50 <= $1 and $82,747.50 - res.prescribed_proxy_amount <= $1)
+  assertion (res.qualified_expenditures - $0 <= $1 and $0 - res.qualified_expenditures <= $1)
+  assertion (res.expenditure_limit - $0 <= $1 and $0 - res.expenditure_limit <= $1)
+  assertion (res.itc_enhanced - $0 <= $1 and $0 - res.itc_enhanced <= $1)
+  assertion (res.itc_basic - $0 <= $1 and $0 - res.itc_basic <= $1)
+  assertion (res.itc_total - $0 <= $1 and $0 - res.itc_total <= $1)
+  assertion (res.qualifying_income_limit - $0.01 <= $1 and $0.01 - res.qualifying_income_limit <= $1)
+  assertion (res.itc_refundable - $0 <= $1 and $0 - res.itc_refundable <= $1)
+  assertion not res.is_qualifying_corporation
+```
+
+```catala
+#[test]
+declaration scope SweepFederal001:
+  output res content Sred_federal.SredFederal
+
+scope SweepFederal001:
+  definition res equals
+    output of Sred_federal.SredFederal with {
+      -- tax_year_start: |2025-01-01|
+      -- days_in_tax_year: 365
+      -- is_ccpc: true
+      -- is_associated: false
+      -- prior_year_taxable_capital: $2,000,000
+      -- prior_year_taxable_income: $400,000
+      -- salaries: $274,000
+      -- salary_base: $164,400
+      -- contracts_arm_length: $922,000
+      -- materials: $0
+      -- capital: $0
+      -- provincial_assistance: $262,250
+      -- other_assistance: $67,000
+    }
+  assertion (res.prescribed_proxy_amount - $90,420 <= $1 and $90,420 - res.prescribed_proxy_amount <= $1)
+  assertion (res.qualified_expenditures - $772,770 <= $1 and $772,770 - res.qualified_expenditures <= $1)
+  assertion (res.expenditure_limit - $6,000,000 <= $1 and $6,000,000 - res.expenditure_limit <= $1)
+  assertion (res.itc_enhanced - $270,469.50 <= $1 and $270,469.50 - res.itc_enhanced <= $1)
+  assertion (res.itc_basic - $0 <= $1 and $0 - res.itc_basic <= $1)
+  assertion (res.itc_total - $270,469.50 <= $1 and $270,469.50 - res.itc_total <= $1)
+  assertion (res.qualifying_income_limit - $500,000 <= $1 and $500,000 - res.qualifying_income_limit <= $1)
+  assertion (res.itc_refundable - $270,469.50 <= $1 and $270,469.50 - res.itc_refundable <= $1)
+  assertion res.is_qualifying_corporation
+```
+
+```catala
+#[test]
+declaration scope SweepFederal002:
+  output res content Sred_federal.SredFederal
+
+scope SweepFederal002:
+  definition res equals
+    output of Sred_federal.SredFederal with {
+      -- tax_year_start: |2025-07-01|
+      -- days_in_tax_year: 200
+      -- is_ccpc: true
+      -- is_associated: false
+      -- prior_year_taxable_capital: $15,000,001
+      -- prior_year_taxable_income: $0
+      -- salaries: $18,000
+      -- salary_base: $15,300
+      -- contracts_arm_length: $0
+      -- materials: $0
+      -- capital: $0
+      -- provincial_assistance: $278,250
+      -- other_assistance: $0
+    }
+  assertion (res.prescribed_proxy_amount - $8,415 <= $1 and $8,415 - res.prescribed_proxy_amount <= $1)
+  assertion (res.qualified_expenditures - $0 <= $1 and $0 - res.qualified_expenditures <= $1)
+  assertion (res.expenditure_limit - $3,287,671.18 <= $1 and $3,287,671.18 - res.expenditure_limit <= $1)
+  assertion (res.itc_enhanced - $0 <= $1 and $0 - res.itc_enhanced <= $1)
+  assertion (res.itc_basic - $0 <= $1 and $0 - res.itc_basic <= $1)
+  assertion (res.itc_total - $0 <= $1 and $0 - res.itc_total <= $1)
+  assertion (res.qualifying_income_limit - $499,999.99 <= $1 and $499,999.99 - res.qualifying_income_limit <= $1)
+  assertion (res.itc_refundable - $0 <= $1 and $0 - res.itc_refundable <= $1)
+  assertion res.is_qualifying_corporation
+```
+
+```catala
+#[test]
+declaration scope SweepFederal003:
+  output res content Sred_federal.SredFederal
+
+scope SweepFederal003:
+  definition res equals
+    output of Sred_federal.SredFederal with {
+      -- tax_year_start: |2025-01-01|
+      -- days_in_tax_year: 365
+      -- is_ccpc: true
+      -- is_associated: false
+      -- prior_year_taxable_capital: $2,000,000
+      -- prior_year_taxable_income: $500,000
+      -- salaries: $277,000
+      -- salary_base: $166,200
+      -- contracts_arm_length: $27,000
+      -- materials: $0
+      -- capital: $0
+      -- provincial_assistance: $192,500
+      -- other_assistance: $0
+    }
+  assertion (res.prescribed_proxy_amount - $91,410 <= $1 and $91,410 - res.prescribed_proxy_amount <= $1)
+  assertion (res.qualified_expenditures - $197,510 <= $1 and $197,510 - res.qualified_expenditures <= $1)
+  assertion (res.expenditure_limit - $6,000,000 <= $1 and $6,000,000 - res.expenditure_limit <= $1)
+  assertion (res.itc_enhanced - $69,128.50 <= $1 and $69,128.50 - res.itc_enhanced <= $1)
+  assertion (res.itc_basic - $0 <= $1 and $0 - res.itc_basic <= $1)
+  assertion (res.itc_total - $69,128.50 <= $1 and $69,128.50 - res.itc_total <= $1)
+  assertion (res.qualifying_income_limit - $500,000 <= $1 and $500,000 - res.qualifying_income_limit <= $1)
+  assertion (res.itc_refundable - $69,128.50 <= $1 and $69,128.50 - res.itc_refundable <= $1)
+  assertion res.is_qualifying_corporation
+```
+
+```catala
+#[test]
+declaration scope SweepFederal004:
+  output res content Sred_federal.SredFederal
+
+scope SweepFederal004:
+  definition res equals
+    output of Sred_federal.SredFederal with {
+      -- tax_year_start: |2025-07-01|
+      -- days_in_tax_year: 357
+      -- is_ccpc: true
+      -- is_associated: false
+      -- prior_year_taxable_capital: $30,000,000
+      -- prior_year_taxable_income: $0
+      -- salaries: $67,000
+      -- salary_base: $40,200
+      -- contracts_arm_length: $0
+      -- materials: $0
+      -- capital: $0
+      -- provincial_assistance: $0
+      -- other_assistance: $0
+    }
+  assertion (res.prescribed_proxy_amount - $22,110 <= $1 and $22,110 - res.prescribed_proxy_amount <= $1)
+  assertion (res.qualified_expenditures - $89,110 <= $1 and $89,110 - res.qualified_expenditures <= $1)
+  assertion (res.expenditure_limit - $4,500,000 <= $1 and $4,500,000 - res.expenditure_limit <= $1)
+  assertion (res.itc_enhanced - $31,188.50 <= $1 and $31,188.50 - res.itc_enhanced <= $1)
+  assertion (res.itc_basic - $0 <= $1 and $0 - res.itc_basic <= $1)
+  assertion (res.itc_total - $31,188.50 <= $1 and $31,188.50 - res.itc_total <= $1)
+  assertion (res.qualifying_income_limit - $375,000 <= $1 and $375,000 - res.qualifying_income_limit <= $1)
+  assertion (res.itc_refundable - $31,188.50 <= $1 and $31,188.50 - res.itc_refundable <= $1)
+  assertion res.is_qualifying_corporation
+```
+
+```catala
+#[test]
+declaration scope SweepFederal005:
+  output res content Sred_federal.SredFederal
+
+scope SweepFederal005:
+  definition res equals
+    output of Sred_federal.SredFederal with {
+      -- tax_year_start: |2026-01-01|
+      -- days_in_tax_year: 356
+      -- is_ccpc: true
+      -- is_associated: false
+      -- prior_year_taxable_capital: $20,000,000
+      -- prior_year_taxable_income: $100,000
+      -- salaries: $6,614,000
+      -- salary_base: $6,614,000
+      -- contracts_arm_length: $836,000
+      -- materials: $0
+      -- capital: $0
+      -- provincial_assistance: $0
+      -- other_assistance: $2,500
+    }
+  assertion (res.prescribed_proxy_amount - $3,637,700 <= $1 and $3,637,700 - res.prescribed_proxy_amount <= $1)
+  assertion (res.qualified_expenditures - $10,918,000 <= $1 and $10,918,000 - res.qualified_expenditures <= $1)
+  assertion (res.expenditure_limit - $5,364,383.56 <= $1 and $5,364,383.56 - res.expenditure_limit <= $1)
+  assertion (res.itc_enhanced - $1,877,534.25 <= $1 and $1,877,534.25 - res.itc_enhanced <= $1)
+  assertion (res.itc_basic - $833,042.47 <= $1 and $833,042.47 - res.itc_basic <= $1)
+  assertion (res.itc_total - $2,710,576.71 <= $1 and $2,710,576.71 - res.itc_total <= $1)
+  assertion (res.qualifying_income_limit - $458,333.33 <= $1 and $458,333.33 - res.qualifying_income_limit <= $1)
+  assertion (res.itc_refundable - $2,210,751.23 <= $1 and $2,210,751.23 - res.itc_refundable <= $1)
+  assertion res.is_qualifying_corporation
+```
+
+```catala
+#[test]
+declaration scope SweepFederal006:
+  output res content Sred_federal.SredFederal
+
+scope SweepFederal006:
+  definition res equals
+    output of Sred_federal.SredFederal with {
+      -- tax_year_start: |2026-01-01|
+      -- days_in_tax_year: 364
+      -- is_ccpc: true
+      -- is_associated: false
+      -- prior_year_taxable_capital: $52,500,000
+      -- prior_year_taxable_income: $250,000
+      -- salaries: $5,372,000
+      -- salary_base: $5,372,000
+      -- contracts_arm_length: $0
+      -- materials: $64,500
+      -- capital: $0
+      -- provincial_assistance: $244,250
+      -- other_assistance: $60,500
+    }
+  assertion (res.prescribed_proxy_amount - $2,954,600 <= $1 and $2,954,600 - res.prescribed_proxy_amount <= $1)
+  assertion (res.qualified_expenditures - $8,086,350 <= $1 and $8,086,350 - res.qualified_expenditures <= $1)
+  assertion (res.expenditure_limit - $2,250,000 <= $1 and $2,250,000 - res.expenditure_limit <= $1)
+  assertion (res.itc_enhanced - $787,500 <= $1 and $787,500 - res.itc_enhanced <= $1)
+  assertion (res.itc_basic - $875,452.50 <= $1 and $875,452.50 - res.itc_basic <= $1)
+  assertion (res.itc_total - $1,662,952.50 <= $1 and $1,662,952.50 - res.itc_total <= $1)
+  assertion (res.qualifying_income_limit - $187,500 <= $1 and $187,500 - res.qualifying_income_limit <= $1)
+  assertion (res.itc_refundable - $787,500 <= $1 and $787,500 - res.itc_refundable <= $1)
+  assertion not res.is_qualifying_corporation
+```
+
+```catala
+#[test]
+declaration scope SweepFederal007:
+  output res content Sred_federal.SredFederal
+
+scope SweepFederal007:
+  definition res equals
+    output of Sred_federal.SredFederal with {
+      -- tax_year_start: |2026-01-01|
+      -- days_in_tax_year: 365
+      -- is_ccpc: true
+      -- is_associated: false
+      -- prior_year_taxable_capital: $15,000,000
+      -- prior_year_taxable_income: $100,000
+      -- salaries: $5,619,000
+      -- salary_base: $4,776,150
+      -- contracts_arm_length: $0
+      -- materials: $17,500
+      -- capital: $0
+      -- provincial_assistance: $24,000
+      -- other_assistance: $0
+    }
+  assertion (res.prescribed_proxy_amount - $2,626,882.50 <= $1 and $2,626,882.50 - res.prescribed_proxy_amount <= $1)
+  assertion (res.qualified_expenditures - $8,239,382.50 <= $1 and $8,239,382.50 - res.qualified_expenditures <= $1)
+  assertion (res.expenditure_limit - $6,000,000 <= $1 and $6,000,000 - res.expenditure_limit <= $1)
+  assertion (res.itc_enhanced - $2,100,000 <= $1 and $2,100,000 - res.itc_enhanced <= $1)
+  assertion (res.itc_basic - $335,907.38 <= $1 and $335,907.38 - res.itc_basic <= $1)
+  assertion (res.itc_total - $2,435,907.38 <= $1 and $2,435,907.38 - res.itc_total <= $1)
+  assertion (res.qualifying_income_limit - $500,000 <= $1 and $500,000 - res.qualifying_income_limit <= $1)
+  assertion (res.itc_refundable - $2,234,362.95 <= $1 and $2,234,362.95 - res.itc_refundable <= $1)
+  assertion res.is_qualifying_corporation
+```
+
+```catala
+#[test]
+declaration scope SweepFederal008:
+  output res content Sred_federal.SredFederal
+
+scope SweepFederal008:
+  definition res equals
+    output of Sred_federal.SredFederal with {
+      -- tax_year_start: |2025-01-01|
+      -- days_in_tax_year: 365
+      -- is_ccpc: false
+      -- is_associated: false
+      -- prior_year_taxable_capital: $2,000,000
+      -- prior_year_taxable_income: $500,000
+      -- salaries: $256,000
+      -- salary_base: $217,600
+      -- contracts_arm_length: $0
+      -- materials: $0
+      -- capital: $0
+      -- provincial_assistance: $0
+      -- other_assistance: $41,000
+    }
+  assertion (res.prescribed_proxy_amount - $119,680 <= $1 and $119,680 - res.prescribed_proxy_amount <= $1)
+  assertion (res.qualified_expenditures - $334,680 <= $1 and $334,680 - res.qualified_expenditures <= $1)
+  assertion (res.expenditure_limit - $0 <= $1 and $0 - res.expenditure_limit <= $1)
+  assertion (res.itc_enhanced - $0 <= $1 and $0 - res.itc_enhanced <= $1)
+  assertion (res.itc_basic - $50,202 <= $1 and $50,202 - res.itc_basic <= $1)
+  assertion (res.itc_total - $50,202 <= $1 and $50,202 - res.itc_total <= $1)
+  assertion (res.qualifying_income_limit - $500,000 <= $1 and $500,000 - res.qualifying_income_limit <= $1)
+  assertion (res.itc_refundable - $0 <= $1 and $0 - res.itc_refundable <= $1)
+  assertion not res.is_qualifying_corporation
+```
+
+```catala
+#[test]
+declaration scope SweepFederal009:
+  output res content Sred_federal.SredFederal
+
+scope SweepFederal009:
+  definition res equals
+    output of Sred_federal.SredFederal with {
+      -- tax_year_start: |2025-07-01|
+      -- days_in_tax_year: 200
+      -- is_ccpc: true
+      -- is_associated: false
+      -- prior_year_taxable_capital: $52,500,000
+      -- prior_year_taxable_income: $100,000
+      -- salaries: $62,000
+      -- salary_base: $37,200
+      -- contracts_arm_length: $0
+      -- materials: $0
+      -- capital: $0
+      -- provincial_assistance: $0
+      -- other_assistance: $0
+    }
+  assertion (res.prescribed_proxy_amount - $20,460 <= $1 and $20,460 - res.prescribed_proxy_amount <= $1)
+  assertion (res.qualified_expenditures - $82,460 <= $1 and $82,460 - res.qualified_expenditures <= $1)
+  assertion (res.expenditure_limit - $1,232,876.71 <= $1 and $1,232,876.71 - res.expenditure_limit <= $1)
+  assertion (res.itc_enhanced - $28,861 <= $1 and $28,861 - res.itc_enhanced <= $1)
+  assertion (res.itc_basic - $0 <= $1 and $0 - res.itc_basic <= $1)
+  assertion (res.itc_total - $28,861 <= $1 and $28,861 - res.itc_total <= $1)
+  assertion (res.qualifying_income_limit - $187,500 <= $1 and $187,500 - res.qualifying_income_limit <= $1)
+  assertion (res.itc_refundable - $28,861 <= $1 and $28,861 - res.itc_refundable <= $1)
+  assertion res.is_qualifying_corporation
+```
+
+```catala
+#[test]
+declaration scope SweepFederal010:
+  output res content Sred_federal.SredFederal
+
+scope SweepFederal010:
+  definition res equals
+    output of Sred_federal.SredFederal with {
+      -- tax_year_start: |2026-10-01|
+      -- days_in_tax_year: 90
+      -- is_ccpc: true
+      -- is_associated: false
+      -- prior_year_taxable_capital: $15,000,001
+      -- prior_year_taxable_income: $0
+      -- salaries: $6,855,000
+      -- salary_base: $6,855,000
+      -- contracts_arm_length: $0
+      -- materials: $0
+      -- capital: $0
+      -- provincial_assistance: $0
+      -- other_assistance: $0
+    }
+  assertion (res.prescribed_proxy_amount - $3,770,250 <= $1 and $3,770,250 - res.prescribed_proxy_amount <= $1)
+  assertion (res.qualified_expenditures - $10,625,250 <= $1 and $10,625,250 - res.qualified_expenditures <= $1)
+  assertion (res.expenditure_limit - $1,479,452.03 <= $1 and $1,479,452.03 - res.expenditure_limit <= $1)
+  assertion (res.itc_enhanced - $517,808.21 <= $1 and $517,808.21 - res.itc_enhanced <= $1)
+  assertion (res.itc_basic - $1,371,869.70 <= $1 and $1,371,869.70 - res.itc_basic <= $1)
+  assertion (res.itc_total - $1,889,677.91 <= $1 and $1,889,677.91 - res.itc_total <= $1)
+  assertion (res.qualifying_income_limit - $499,999.99 <= $1 and $499,999.99 - res.qualifying_income_limit <= $1)
+  assertion (res.itc_refundable - $1,066,556.09 <= $1 and $1,066,556.09 - res.itc_refundable <= $1)
+  assertion res.is_qualifying_corporation
+```
+
+```catala
+#[test]
+declaration scope SweepFederal011:
+  output res content Sred_federal.SredFederal
+
+scope SweepFederal011:
+  definition res equals
+    output of Sred_federal.SredFederal with {
+      -- tax_year_start: |2026-10-01|
+      -- days_in_tax_year: 356
+      -- is_ccpc: true
+      -- is_associated: false
+      -- prior_year_taxable_capital: $20,000,000
+      -- prior_year_taxable_income: $100,000
+      -- salaries: $381,000
+      -- salary_base: $381,000
+      -- contracts_arm_length: $0
+      -- materials: $147,000
+      -- capital: $0
+      -- provincial_assistance: $0
+      -- other_assistance: $0
+    }
+  assertion (res.prescribed_proxy_amount - $209,550 <= $1 and $209,550 - res.prescribed_proxy_amount <= $1)
+  assertion (res.qualified_expenditures - $737,550 <= $1 and $737,550 - res.qualified_expenditures <= $1)
+  assertion (res.expenditure_limit - $5,364,383.56 <= $1 and $5,364,383.56 - res.expenditure_limit <= $1)
+  assertion (res.itc_enhanced - $258,142.50 <= $1 and $258,142.50 - res.itc_enhanced <= $1)
+  assertion (res.itc_basic - $0 <= $1 and $0 - res.itc_basic <= $1)
+  assertion (res.itc_total - $258,142.50 <= $1 and $258,142.50 - res.itc_total <= $1)
+  assertion (res.qualifying_income_limit - $458,333.33 <= $1 and $458,333.33 - res.qualifying_income_limit <= $1)
+  assertion (res.itc_refundable - $258,142.50 <= $1 and $258,142.50 - res.itc_refundable <= $1)
+  assertion res.is_qualifying_corporation
+```
+
+```catala
+#[test]
+declaration scope SweepFederal012:
+  output res content Sred_federal.SredFederal
+
+scope SweepFederal012:
+  definition res equals
+    output of Sred_federal.SredFederal with {
+      -- tax_year_start: |2026-01-01|
+      -- days_in_tax_year: 90
+      -- is_ccpc: true
+      -- is_associated: false
+      -- prior_year_taxable_capital: $15,000,000
+      -- prior_year_taxable_income: $0
+      -- salaries: $2,467,000
+      -- salary_base: $1,480,200
+      -- contracts_arm_length: $0
+      -- materials: $0
+      -- capital: $0
+      -- provincial_assistance: $330,500
+      -- other_assistance: $0
+    }
+  assertion (res.prescribed_proxy_amount - $814,110 <= $1 and $814,110 - res.prescribed_proxy_amount <= $1)
+  assertion (res.qualified_expenditures - $2,950,610 <= $1 and $2,950,610 - res.qualified_expenditures <= $1)
+  assertion (res.expenditure_limit - $1,479,452.05 <= $1 and $1,479,452.05 - res.expenditure_limit <= $1)
+  assertion (res.itc_enhanced - $517,808.22 <= $1 and $517,808.22 - res.itc_enhanced <= $1)
+  assertion (res.itc_basic - $220,673.69 <= $1 and $220,673.69 - res.itc_basic <= $1)
+  assertion (res.itc_total - $738,481.91 <= $1 and $738,481.91 - res.itc_total <= $1)
+  assertion (res.qualifying_income_limit - $500,000 <= $1 and $500,000 - res.qualifying_income_limit <= $1)
+  assertion (res.itc_refundable - $606,077.70 <= $1 and $606,077.70 - res.itc_refundable <= $1)
+  assertion res.is_qualifying_corporation
+```
+
+```catala
+#[test]
+declaration scope SweepFederal013:
+  output res content Sred_federal.SredFederal
+
+scope SweepFederal013:
+  definition res equals
+    output of Sred_federal.SredFederal with {
+      -- tax_year_start: |2026-01-01|
+      -- days_in_tax_year: 90
+      -- is_ccpc: true
+      -- is_associated: false
+      -- prior_year_taxable_capital: $15,000,000
+      -- prior_year_taxable_income: $250,000
+      -- salaries: $7,696,000
+      -- salary_base: $4,617,600
+      -- contracts_arm_length: $0
+      -- materials: $78,000
+      -- capital: $0
+      -- provincial_assistance: $248,000
+      -- other_assistance: $0
+    }
+  assertion (res.prescribed_proxy_amount - $2,539,680 <= $1 and $2,539,680 - res.prescribed_proxy_amount <= $1)
+  assertion (res.qualified_expenditures - $10,065,680 <= $1 and $10,065,680 - res.qualified_expenditures <= $1)
+  assertion (res.expenditure_limit - $1,479,452.05 <= $1 and $1,479,452.05 - res.expenditure_limit <= $1)
+  assertion (res.itc_enhanced - $517,808.22 <= $1 and $517,808.22 - res.itc_enhanced <= $1)
+  assertion (res.itc_basic - $1,287,934.19 <= $1 and $1,287,934.19 - res.itc_basic <= $1)
+  assertion (res.itc_total - $1,805,742.41 <= $1 and $1,805,742.41 - res.itc_total <= $1)
+  assertion (res.qualifying_income_limit - $500,000 <= $1 and $500,000 - res.qualifying_income_limit <= $1)
+  assertion (res.itc_refundable - $1,032,981.90 <= $1 and $1,032,981.90 - res.itc_refundable <= $1)
+  assertion res.is_qualifying_corporation
+```
+
+```catala
+#[test]
+declaration scope SweepFederal014:
+  output res content Sred_federal.SredFederal
+
+scope SweepFederal014:
+  definition res equals
+    output of Sred_federal.SredFederal with {
+      -- tax_year_start: |2026-01-01|
+      -- days_in_tax_year: 365
+      -- is_ccpc: true
+      -- is_associated: false
+      -- prior_year_taxable_capital: $74,999,999
+      -- prior_year_taxable_income: $400,000
+      -- salaries: $7,000,000
+      -- salary_base: $5,950,000
+      -- contracts_arm_length: $247,000
+      -- materials: $0
+      -- capital: $0
+      -- provincial_assistance: $0
+      -- other_assistance: $0
+    }
+  assertion (res.prescribed_proxy_amount - $3,272,500 <= $1 and $3,272,500 - res.prescribed_proxy_amount <= $1)
+  assertion (res.qualified_expenditures - $10,470,100 <= $1 and $10,470,100 - res.qualified_expenditures <= $1)
+  assertion (res.expenditure_limit - $0.10 <= $1 and $0.10 - res.expenditure_limit <= $1)
+  assertion (res.itc_enhanced - $0.04 <= $1 and $0.04 - res.itc_enhanced <= $1)
+  assertion (res.itc_basic - $1,570,514.98 <= $1 and $1,570,514.98 - res.itc_basic <= $1)
+  assertion (res.itc_total - $1,570,515.02 <= $1 and $1,570,515.02 - res.itc_total <= $1)
+  assertion (res.qualifying_income_limit - $0.01 <= $1 and $0.01 - res.qualifying_income_limit <= $1)
+  assertion (res.itc_refundable - $0.04 <= $1 and $0.04 - res.itc_refundable <= $1)
+  assertion not res.is_qualifying_corporation
+```
+
+```catala
+#[test]
+declaration scope SweepFederal015:
+  output res content Sred_federal.SredFederal
+
+scope SweepFederal015:
+  definition res equals
+    output of Sred_federal.SredFederal with {
+      -- tax_year_start: |2025-01-01|
+      -- days_in_tax_year: 364
+      -- is_ccpc: true
+      -- is_associated: false
+      -- prior_year_taxable_capital: $0
+      -- prior_year_taxable_income: $250,001
+      -- salaries: $393,000
+      -- salary_base: $235,800
+      -- contracts_arm_length: $1,454,000
+      -- materials: $0
+      -- capital: $0
+      -- provincial_assistance: $0
+      -- other_assistance: $0
+    }
+  assertion (res.prescribed_proxy_amount - $129,690 <= $1 and $129,690 - res.prescribed_proxy_amount <= $1)
+  assertion (res.qualified_expenditures - $1,685,890 <= $1 and $1,685,890 - res.qualified_expenditures <= $1)
+  assertion (res.expenditure_limit - $6,000,000 <= $1 and $6,000,000 - res.expenditure_limit <= $1)
+  assertion (res.itc_enhanced - $590,061.50 <= $1 and $590,061.50 - res.itc_enhanced <= $1)
+  assertion (res.itc_basic - $0 <= $1 and $0 - res.itc_basic <= $1)
+  assertion (res.itc_total - $590,061.50 <= $1 and $590,061.50 - res.itc_total <= $1)
+  assertion (res.qualifying_income_limit - $500,000 <= $1 and $500,000 - res.qualifying_income_limit <= $1)
+  assertion (res.itc_refundable - $590,061.50 <= $1 and $590,061.50 - res.itc_refundable <= $1)
+  assertion res.is_qualifying_corporation
+```
+
+```catala
+#[test]
+declaration scope SweepFederal016:
+  output res content Sred_federal.SredFederal
+
+scope SweepFederal016:
+  definition res equals
+    output of Sred_federal.SredFederal with {
+      -- tax_year_start: |2025-01-01|
+      -- days_in_tax_year: 357
+      -- is_ccpc: true
+      -- is_associated: false
+      -- prior_year_taxable_capital: $2,000,000
+      -- prior_year_taxable_income: $0
+      -- salaries: $263,000
+      -- salary_base: $263,000
+      -- contracts_arm_length: $0
+      -- materials: $284,000
+      -- capital: $0
+      -- provincial_assistance: $181,000
+      -- other_assistance: $0
+    }
+  assertion (res.prescribed_proxy_amount - $144,650 <= $1 and $144,650 - res.prescribed_proxy_amount <= $1)
+  assertion (res.qualified_expenditures - $510,650 <= $1 and $510,650 - res.qualified_expenditures <= $1)
+  assertion (res.expenditure_limit - $6,000,000 <= $1 and $6,000,000 - res.expenditure_limit <= $1)
+  assertion (res.itc_enhanced - $178,727.50 <= $1 and $178,727.50 - res.itc_enhanced <= $1)
+  assertion (res.itc_basic - $0 <= $1 and $0 - res.itc_basic <= $1)
+  assertion (res.itc_total - $178,727.50 <= $1 and $178,727.50 - res.itc_total <= $1)
+  assertion (res.qualifying_income_limit - $500,000 <= $1 and $500,000 - res.qualifying_income_limit <= $1)
+  assertion (res.itc_refundable - $178,727.50 <= $1 and $178,727.50 - res.itc_refundable <= $1)
+  assertion res.is_qualifying_corporation
+```
+
+```catala
+#[test]
+declaration scope SweepFederal017:
+  output res content Sred_federal.SredFederal
+
+scope SweepFederal017:
+  definition res equals
+    output of Sred_federal.SredFederal with {
+      -- tax_year_start: |2025-07-01|
+      -- days_in_tax_year: 365
+      -- is_ccpc: true
+      -- is_associated: false
+      -- prior_year_taxable_capital: $2,000,000
+      -- prior_year_taxable_income: $500,000
+      -- salaries: $5,026,000
+      -- salary_base: $5,026,000
+      -- contracts_arm_length: $1,499,000
+      -- materials: $85,500
+      -- capital: $0
+      -- provincial_assistance: $403,750
+      -- other_assistance: $15,500
+    }
+  assertion (res.prescribed_proxy_amount - $2,764,300 <= $1 and $2,764,300 - res.prescribed_proxy_amount <= $1)
+  assertion (res.qualified_expenditures - $8,655,750 <= $1 and $8,655,750 - res.qualified_expenditures <= $1)
+  assertion (res.expenditure_limit - $6,000,000 <= $1 and $6,000,000 - res.expenditure_limit <= $1)
+  assertion (res.itc_enhanced - $2,100,000 <= $1 and $2,100,000 - res.itc_enhanced <= $1)
+  assertion (res.itc_basic - $398,362.50 <= $1 and $398,362.50 - res.itc_basic <= $1)
+  assertion (res.itc_total - $2,498,362.50 <= $1 and $2,498,362.50 - res.itc_total <= $1)
+  assertion (res.qualifying_income_limit - $500,000 <= $1 and $500,000 - res.qualifying_income_limit <= $1)
+  assertion (res.itc_refundable - $2,259,345 <= $1 and $2,259,345 - res.itc_refundable <= $1)
+  assertion res.is_qualifying_corporation
+```
+
+```catala
+#[test]
+declaration scope SweepFederal018:
+  output res content Sred_federal.SredFederal
+
+scope SweepFederal018:
+  definition res equals
+    output of Sred_federal.SredFederal with {
+      -- tax_year_start: |2025-07-01|
+      -- days_in_tax_year: 364
+      -- is_ccpc: true
+      -- is_associated: false
+      -- prior_year_taxable_capital: $90,000,000
+      -- prior_year_taxable_income: $100,000
+      -- salaries: $86,000
+      -- salary_base: $86,000
+      -- contracts_arm_length: $440,000
+      -- materials: $221,500
+      -- capital: $0
+      -- provincial_assistance: $0
+      -- other_assistance: $0
+    }
+  assertion (res.prescribed_proxy_amount - $47,300 <= $1 and $47,300 - res.prescribed_proxy_amount <= $1)
+  assertion (res.qualified_expenditures - $706,800 <= $1 and $706,800 - res.qualified_expenditures <= $1)
+  assertion (res.expenditure_limit - $0 <= $1 and $0 - res.expenditure_limit <= $1)
+  assertion (res.itc_enhanced - $0 <= $1 and $0 - res.itc_enhanced <= $1)
+  assertion (res.itc_basic - $106,020 <= $1 and $106,020 - res.itc_basic <= $1)
+  assertion (res.itc_total - $106,020 <= $1 and $106,020 - res.itc_total <= $1)
+  assertion (res.qualifying_income_limit - $0 <= $1 and $0 - res.qualifying_income_limit <= $1)
+  assertion (res.itc_refundable - $0 <= $1 and $0 - res.itc_refundable <= $1)
+  assertion not res.is_qualifying_corporation
+```
+
+```catala
+#[test]
+declaration scope SweepFederal019:
+  output res content Sred_federal.SredFederal
+
+scope SweepFederal019:
+  definition res equals
+    output of Sred_federal.SredFederal with {
+      -- tax_year_start: |2025-01-01|
+      -- days_in_tax_year: 371
+      -- is_ccpc: true
+      -- is_associated: false
+      -- prior_year_taxable_capital: $75,000,000
+      -- prior_year_taxable_income: $500,001
+      -- salaries: $2,509,000
+      -- salary_base: $2,132,650
+      -- contracts_arm_length: $0
+      -- materials: $144,000
+      -- capital: $0
+      -- provincial_assistance: $46,500
+      -- other_assistance: $0
+    }
+  assertion (res.prescribed_proxy_amount - $1,172,957.50 <= $1 and $1,172,957.50 - res.prescribed_proxy_amount <= $1)
+  assertion (res.qualified_expenditures - $3,779,457.50 <= $1 and $3,779,457.50 - res.qualified_expenditures <= $1)
+  assertion (res.expenditure_limit - $0 <= $1 and $0 - res.expenditure_limit <= $1)
+  assertion (res.itc_enhanced - $0 <= $1 and $0 - res.itc_enhanced <= $1)
+  assertion (res.itc_basic - $566,918.62 <= $1 and $566,918.62 - res.itc_basic <= $1)
+  assertion (res.itc_total - $566,918.62 <= $1 and $566,918.62 - res.itc_total <= $1)
+  assertion (res.qualifying_income_limit - $0 <= $1 and $0 - res.qualifying_income_limit <= $1)
+  assertion (res.itc_refundable - $0 <= $1 and $0 - res.itc_refundable <= $1)
+  assertion not res.is_qualifying_corporation
+```
+
+```catala
+#[test]
+declaration scope SweepFederal020:
+  output res content Sred_federal.SredFederal
+
+scope SweepFederal020:
+  definition res equals
+    output of Sred_federal.SredFederal with {
+      -- tax_year_start: |2025-01-01|
+      -- days_in_tax_year: 365
+      -- is_ccpc: true
+      -- is_associated: false
+      -- prior_year_taxable_capital: $2,000,000
+      -- prior_year_taxable_income: $400,000
+      -- salaries: $2,700,000
+      -- salary_base: $2,295,000
+      -- contracts_arm_length: $0
+      -- materials: $0
+      -- capital: $0
+      -- provincial_assistance: $0
+      -- other_assistance: $0
+    }
+  assertion (res.prescribed_proxy_amount - $1,262,250 <= $1 and $1,262,250 - res.prescribed_proxy_amount <= $1)
+  assertion (res.qualified_expenditures - $3,962,250 <= $1 and $3,962,250 - res.qualified_expenditures <= $1)
+  assertion (res.expenditure_limit - $6,000,000 <= $1 and $6,000,000 - res.expenditure_limit <= $1)
+  assertion (res.itc_enhanced - $1,386,787.50 <= $1 and $1,386,787.50 - res.itc_enhanced <= $1)
+  assertion (res.itc_basic - $0 <= $1 and $0 - res.itc_basic <= $1)
+  assertion (res.itc_total - $1,386,787.50 <= $1 and $1,386,787.50 - res.itc_total <= $1)
+  assertion (res.qualifying_income_limit - $500,000 <= $1 and $500,000 - res.qualifying_income_limit <= $1)
+  assertion (res.itc_refundable - $1,386,787.50 <= $1 and $1,386,787.50 - res.itc_refundable <= $1)
+  assertion res.is_qualifying_corporation
+```
+
+```catala
+#[test]
+declaration scope SweepFederal021:
+  output res content Sred_federal.SredFederal
+
+scope SweepFederal021:
+  definition res equals
+    output of Sred_federal.SredFederal with {
+      -- tax_year_start: |2026-10-01|
+      -- days_in_tax_year: 364
+      -- is_ccpc: true
+      -- is_associated: false
+      -- prior_year_taxable_capital: $15,000,001
+      -- prior_year_taxable_income: $900,000
+      -- salaries: $350,000
+      -- salary_base: $350,000
+      -- contracts_arm_length: $0
+      -- materials: $0
+      -- capital: $0
+      -- provincial_assistance: $142,500
+      -- other_assistance: $0
+    }
+  assertion (res.prescribed_proxy_amount - $192,500 <= $1 and $192,500 - res.prescribed_proxy_amount <= $1)
+  assertion (res.qualified_expenditures - $400,000 <= $1 and $400,000 - res.qualified_expenditures <= $1)
+  assertion (res.expenditure_limit - $5,999,999.90 <= $1 and $5,999,999.90 - res.expenditure_limit <= $1)
+  assertion (res.itc_enhanced - $140,000 <= $1 and $140,000 - res.itc_enhanced <= $1)
+  assertion (res.itc_basic - $0 <= $1 and $0 - res.itc_basic <= $1)
+  assertion (res.itc_total - $140,000 <= $1 and $140,000 - res.itc_total <= $1)
+  assertion (res.qualifying_income_limit - $499,999.99 <= $1 and $499,999.99 - res.qualifying_income_limit <= $1)
+  assertion (res.itc_refundable - $140,000 <= $1 and $140,000 - res.itc_refundable <= $1)
+  assertion not res.is_qualifying_corporation
+```
+
+```catala
+#[test]
+declaration scope SweepFederal022:
+  output res content Sred_federal.SredFederal
+
+scope SweepFederal022:
+  definition res equals
+    output of Sred_federal.SredFederal with {
+      -- tax_year_start: |2026-10-01|
+      -- days_in_tax_year: 357
+      -- is_ccpc: true
+      -- is_associated: false
+      -- prior_year_taxable_capital: $90,000,000
+      -- prior_year_taxable_income: $100,000
+      -- salaries: $4,869,000
+      -- salary_base: $4,869,000
+      -- contracts_arm_length: $0
+      -- materials: $22,000
+      -- capital: $0
+      -- provincial_assistance: $0
+      -- other_assistance: $0
+    }
+  assertion (res.prescribed_proxy_amount - $2,677,950 <= $1 and $2,677,950 - res.prescribed_proxy_amount <= $1)
+  assertion (res.qualified_expenditures - $7,568,950 <= $1 and $7,568,950 - res.qualified_expenditures <= $1)
+  assertion (res.expenditure_limit - $0 <= $1 and $0 - res.expenditure_limit <= $1)
+  assertion (res.itc_enhanced - $0 <= $1 and $0 - res.itc_enhanced <= $1)
+  assertion (res.itc_basic - $1,135,342.50 <= $1 and $1,135,342.50 - res.itc_basic <= $1)
+  assertion (res.itc_total - $1,135,342.50 <= $1 and $1,135,342.50 - res.itc_total <= $1)
+  assertion (res.qualifying_income_limit - $0 <= $1 and $0 - res.qualifying_income_limit <= $1)
+  assertion (res.itc_refundable - $0 <= $1 and $0 - res.itc_refundable <= $1)
+  assertion not res.is_qualifying_corporation
+```
+
+```catala
+#[test]
+declaration scope SweepFederal023:
+  output res content Sred_federal.SredFederal
+
+scope SweepFederal023:
+  definition res equals
+    output of Sred_federal.SredFederal with {
+      -- tax_year_start: |2025-07-01|
+      -- days_in_tax_year: 90
+      -- is_ccpc: false
+      -- is_associated: false
+      -- prior_year_taxable_capital: $74,999,999
+      -- prior_year_taxable_income: $0
+      -- salaries: $3,585,000
+      -- salary_base: $2,151,000
+      -- contracts_arm_length: $0
+      -- materials: $264,500
+      -- capital: $0
+      -- provincial_assistance: $423,000
+      -- other_assistance: $0
+    }
+  assertion (res.prescribed_proxy_amount - $1,183,050 <= $1 and $1,183,050 - res.prescribed_proxy_amount <= $1)
+  assertion (res.qualified_expenditures - $4,609,550 <= $1 and $4,609,550 - res.qualified_expenditures <= $1)
+  assertion (res.expenditure_limit - $0 <= $1 and $0 - res.expenditure_limit <= $1)
+  assertion (res.itc_enhanced - $0 <= $1 and $0 - res.itc_enhanced <= $1)
+  assertion (res.itc_basic - $691,432.50 <= $1 and $691,432.50 - res.itc_basic <= $1)
+  assertion (res.itc_total - $691,432.50 <= $1 and $691,432.50 - res.itc_total <= $1)
+  assertion (res.qualifying_income_limit - $0.01 <= $1 and $0.01 - res.qualifying_income_limit <= $1)
+  assertion (res.itc_refundable - $0 <= $1 and $0 - res.itc_refundable <= $1)
+  assertion not res.is_qualifying_corporation
+```
+
+```catala
+#[test]
+declaration scope SweepFederal024:
+  output res content Sred_federal.SredFederal
+
+scope SweepFederal024:
+  definition res equals
+    output of Sred_federal.SredFederal with {
+      -- tax_year_start: |2025-01-01|
+      -- days_in_tax_year: 200
+      -- is_ccpc: true
+      -- is_associated: false
+      -- prior_year_taxable_capital: $90,000,000
+      -- prior_year_taxable_income: $500,001
+      -- salaries: $376,000
+      -- salary_base: $319,600
+      -- contracts_arm_length: $0
+      -- materials: $0
+      -- capital: $0
+      -- provincial_assistance: $0
+      -- other_assistance: $5,500
+    }
+  assertion (res.prescribed_proxy_amount - $175,780 <= $1 and $175,780 - res.prescribed_proxy_amount <= $1)
+  assertion (res.qualified_expenditures - $546,280 <= $1 and $546,280 - res.qualified_expenditures <= $1)
+  assertion (res.expenditure_limit - $0 <= $1 and $0 - res.expenditure_limit <= $1)
+  assertion (res.itc_enhanced - $0 <= $1 and $0 - res.itc_enhanced <= $1)
+  assertion (res.itc_basic - $81,942 <= $1 and $81,942 - res.itc_basic <= $1)
+  assertion (res.itc_total - $81,942 <= $1 and $81,942 - res.itc_total <= $1)
+  assertion (res.qualifying_income_limit - $0 <= $1 and $0 - res.qualifying_income_limit <= $1)
+  assertion (res.itc_refundable - $0 <= $1 and $0 - res.itc_refundable <= $1)
+  assertion not res.is_qualifying_corporation
+```
+
+```catala
+#[test]
+declaration scope SweepFederal025:
+  output res content Sred_federal.SredFederal
+
+scope SweepFederal025:
+  definition res equals
+    output of Sred_federal.SredFederal with {
+      -- tax_year_start: |2026-10-01|
+      -- days_in_tax_year: 356
+      -- is_ccpc: true
+      -- is_associated: false
+      -- prior_year_taxable_capital: $2,000,000
+      -- prior_year_taxable_income: $100,000
+      -- salaries: $1,130,000
+      -- salary_base: $1,130,000
+      -- contracts_arm_length: $0
+      -- materials: $106,000
+      -- capital: $0
+      -- provincial_assistance: $302,500
+      -- other_assistance: $0
+    }
+  assertion (res.prescribed_proxy_amount - $621,500 <= $1 and $621,500 - res.prescribed_proxy_amount <= $1)
+  assertion (res.qualified_expenditures - $1,555,000 <= $1 and $1,555,000 - res.qualified_expenditures <= $1)
+  assertion (res.expenditure_limit - $5,852,054.79 <= $1 and $5,852,054.79 - res.expenditure_limit <= $1)
+  assertion (res.itc_enhanced - $544,250 <= $1 and $544,250 - res.itc_enhanced <= $1)
+  assertion (res.itc_basic - $0 <= $1 and $0 - res.itc_basic <= $1)
+  assertion (res.itc_total - $544,250 <= $1 and $544,250 - res.itc_total <= $1)
+  assertion (res.qualifying_income_limit - $500,000 <= $1 and $500,000 - res.qualifying_income_limit <= $1)
+  assertion (res.itc_refundable - $544,250 <= $1 and $544,250 - res.itc_refundable <= $1)
+  assertion res.is_qualifying_corporation
+```
+
+```catala
+#[test]
+declaration scope SweepFederal026:
+  output res content Sred_federal.SredFederal
+
+scope SweepFederal026:
+  definition res equals
+    output of Sred_federal.SredFederal with {
+      -- tax_year_start: |2026-10-01|
+      -- days_in_tax_year: 356
+      -- is_ccpc: true
+      -- is_associated: false
+      -- prior_year_taxable_capital: $90,000,000
+      -- prior_year_taxable_income: $0
+      -- salaries: $6,196,000
+      -- salary_base: $3,717,600
+      -- contracts_arm_length: $0
+      -- materials: $293,000
+      -- capital: $0
+      -- provincial_assistance: $0
+      -- other_assistance: $0
+    }
+  assertion (res.prescribed_proxy_amount - $2,044,680 <= $1 and $2,044,680 - res.prescribed_proxy_amount <= $1)
+  assertion (res.qualified_expenditures - $8,533,680 <= $1 and $8,533,680 - res.qualified_expenditures <= $1)
+  assertion (res.expenditure_limit - $0 <= $1 and $0 - res.expenditure_limit <= $1)
+  assertion (res.itc_enhanced - $0 <= $1 and $0 - res.itc_enhanced <= $1)
+  assertion (res.itc_basic - $1,280,052 <= $1 and $1,280,052 - res.itc_basic <= $1)
+  assertion (res.itc_total - $1,280,052 <= $1 and $1,280,052 - res.itc_total <= $1)
+  assertion (res.qualifying_income_limit - $0 <= $1 and $0 - res.qualifying_income_limit <= $1)
+  assertion (res.itc_refundable - $512,020.80 <= $1 and $512,020.80 - res.itc_refundable <= $1)
+  assertion res.is_qualifying_corporation
+```
+
+```catala
+#[test]
+declaration scope SweepFederal027:
+  output res content Sred_federal.SredFederal
+
+scope SweepFederal027:
+  definition res equals
+    output of Sred_federal.SredFederal with {
+      -- tax_year_start: |2026-10-01|
+      -- days_in_tax_year: 200
+      -- is_ccpc: true
+      -- is_associated: false
+      -- prior_year_taxable_capital: $45,000,000
+      -- prior_year_taxable_income: $0
+      -- salaries: $4,444,000
+      -- salary_base: $2,666,400
+      -- contracts_arm_length: $0
+      -- materials: $0
+      -- capital: $0
+      -- provincial_assistance: $0
+      -- other_assistance: $0
+    }
+  assertion (res.prescribed_proxy_amount - $1,466,520 <= $1 and $1,466,520 - res.prescribed_proxy_amount <= $1)
+  assertion (res.qualified_expenditures - $5,910,520 <= $1 and $5,910,520 - res.qualified_expenditures <= $1)
+  assertion (res.expenditure_limit - $1,643,835.62 <= $1 and $1,643,835.62 - res.expenditure_limit <= $1)
+  assertion (res.itc_enhanced - $575,342.47 <= $1 and $575,342.47 - res.itc_enhanced <= $1)
+  assertion (res.itc_basic - $640,002.66 <= $1 and $640,002.66 - res.itc_basic <= $1)
+  assertion (res.itc_total - $1,215,345.12 <= $1 and $1,215,345.12 - res.itc_total <= $1)
+  assertion (res.qualifying_income_limit - $250,000 <= $1 and $250,000 - res.qualifying_income_limit <= $1)
+  assertion (res.itc_refundable - $831,343.53 <= $1 and $831,343.53 - res.itc_refundable <= $1)
+  assertion res.is_qualifying_corporation
+```
+
+```catala
+#[test]
+declaration scope SweepFederal028:
+  output res content Sred_federal.SredFederal
+
+scope SweepFederal028:
+  definition res equals
+    output of Sred_federal.SredFederal with {
+      -- tax_year_start: |2025-07-01|
+      -- days_in_tax_year: 356
+      -- is_ccpc: false
+      -- is_associated: false
+      -- prior_year_taxable_capital: $75,000,000
+      -- prior_year_taxable_income: $250,000
+      -- salaries: $7,235,000
+      -- salary_base: $7,235,000
+      -- contracts_arm_length: $0
+      -- materials: $188,500
+      -- capital: $0
+      -- provincial_assistance: $178,750
+      -- other_assistance: $0
+    }
+  assertion (res.prescribed_proxy_amount - $3,979,250 <= $1 and $3,979,250 - res.prescribed_proxy_amount <= $1)
+  assertion (res.qualified_expenditures - $11,224,000 <= $1 and $11,224,000 - res.qualified_expenditures <= $1)
+  assertion (res.expenditure_limit - $0 <= $1 and $0 - res.expenditure_limit <= $1)
+  assertion (res.itc_enhanced - $0 <= $1 and $0 - res.itc_enhanced <= $1)
+  assertion (res.itc_basic - $1,683,600 <= $1 and $1,683,600 - res.itc_basic <= $1)
+  assertion (res.itc_total - $1,683,600 <= $1 and $1,683,600 - res.itc_total <= $1)
+  assertion (res.qualifying_income_limit - $0 <= $1 and $0 - res.qualifying_income_limit <= $1)
+  assertion (res.itc_refundable - $0 <= $1 and $0 - res.itc_refundable <= $1)
+  assertion not res.is_qualifying_corporation
+```
+
+```catala
+#[test]
+declaration scope SweepFederal029:
+  output res content Sred_federal.SredFederal
+
+scope SweepFederal029:
+  definition res equals
+    output of Sred_federal.SredFederal with {
+      -- tax_year_start: |2026-10-01|
+      -- days_in_tax_year: 365
+      -- is_ccpc: true
+      -- is_associated: false
+      -- prior_year_taxable_capital: $15,000,000
+      -- prior_year_taxable_income: $400,000
+      -- salaries: $1,766,000
+      -- salary_base: $1,501,100
+      -- contracts_arm_length: $0
+      -- materials: $0
+      -- capital: $0
+      -- provincial_assistance: $456,000
+      -- other_assistance: $70,500
+    }
+  assertion (res.prescribed_proxy_amount - $825,605 <= $1 and $825,605 - res.prescribed_proxy_amount <= $1)
+  assertion (res.qualified_expenditures - $2,065,105 <= $1 and $2,065,105 - res.qualified_expenditures <= $1)
+  assertion (res.expenditure_limit - $6,000,000 <= $1 and $6,000,000 - res.expenditure_limit <= $1)
+  assertion (res.itc_enhanced - $722,786.75 <= $1 and $722,786.75 - res.itc_enhanced <= $1)
+  assertion (res.itc_basic - $0 <= $1 and $0 - res.itc_basic <= $1)
+  assertion (res.itc_total - $722,786.75 <= $1 and $722,786.75 - res.itc_total <= $1)
+  assertion (res.qualifying_income_limit - $500,000 <= $1 and $500,000 - res.qualifying_income_limit <= $1)
+  assertion (res.itc_refundable - $722,786.75 <= $1 and $722,786.75 - res.itc_refundable <= $1)
+  assertion res.is_qualifying_corporation
+```
+
+```catala
+#[test]
+declaration scope SweepFederal030:
+  output res content Sred_federal.SredFederal
+
+scope SweepFederal030:
+  definition res equals
+    output of Sred_federal.SredFederal with {
+      -- tax_year_start: |2026-01-01|
+      -- days_in_tax_year: 371
+      -- is_ccpc: true
+      -- is_associated: false
+      -- prior_year_taxable_capital: $20,000,000
+      -- prior_year_taxable_income: $250,000
+      -- salaries: $7,189,000
+      -- salary_base: $7,189,000
+      -- contracts_arm_length: $653,000
+      -- materials: $0
+      -- capital: $0
+      -- provincial_assistance: $192,000
+      -- other_assistance: $17,000
+    }
+  assertion (res.prescribed_proxy_amount - $3,953,950 <= $1 and $3,953,950 - res.prescribed_proxy_amount <= $1)
+  assertion (res.qualified_expenditures - $11,456,350 <= $1 and $11,456,350 - res.qualified_expenditures <= $1)
+  assertion (res.expenditure_limit - $5,500,000 <= $1 and $5,500,000 - res.expenditure_limit <= $1)
+  assertion (res.itc_enhanced - $1,925,000 <= $1 and $1,925,000 - res.itc_enhanced <= $1)
+  assertion (res.itc_basic - $893,452.50 <= $1 and $893,452.50 - res.itc_basic <= $1)
+  assertion (res.itc_total - $2,818,452.50 <= $1 and $2,818,452.50 - res.itc_total <= $1)
+  assertion (res.qualifying_income_limit - $458,333.33 <= $1 and $458,333.33 - res.qualifying_income_limit <= $1)
+  assertion (res.itc_refundable - $2,282,381 <= $1 and $2,282,381 - res.itc_refundable <= $1)
+  assertion res.is_qualifying_corporation
+```
+
+```catala
+#[test]
+declaration scope SweepFederal031:
+  output res content Sred_federal.SredFederal
+
+scope SweepFederal031:
+  definition res equals
+    output of Sred_federal.SredFederal with {
+      -- tax_year_start: |2026-10-01|
+      -- days_in_tax_year: 365
+      -- is_ccpc: true
+      -- is_associated: false
+      -- prior_year_taxable_capital: $30,000,000
+      -- prior_year_taxable_income: $0
+      -- salaries: $1,136,000
+      -- salary_base: $1,136,000
+      -- contracts_arm_length: $0
+      -- materials: $0
+      -- capital: $0
+      -- provincial_assistance: $253,500
+      -- other_assistance: $0
+    }
+  assertion (res.prescribed_proxy_amount - $624,800 <= $1 and $624,800 - res.prescribed_proxy_amount <= $1)
+  assertion (res.qualified_expenditures - $1,507,300 <= $1 and $1,507,300 - res.qualified_expenditures <= $1)
+  assertion (res.expenditure_limit - $4,500,000 <= $1 and $4,500,000 - res.expenditure_limit <= $1)
+  assertion (res.itc_enhanced - $527,555 <= $1 and $527,555 - res.itc_enhanced <= $1)
+  assertion (res.itc_basic - $0 <= $1 and $0 - res.itc_basic <= $1)
+  assertion (res.itc_total - $527,555 <= $1 and $527,555 - res.itc_total <= $1)
+  assertion (res.qualifying_income_limit - $375,000 <= $1 and $375,000 - res.qualifying_income_limit <= $1)
+  assertion (res.itc_refundable - $527,555 <= $1 and $527,555 - res.itc_refundable <= $1)
+  assertion res.is_qualifying_corporation
+```
+
+```catala
+#[test]
+declaration scope SweepFederal032:
+  output res content Sred_federal.SredFederal
+
+scope SweepFederal032:
+  definition res equals
+    output of Sred_federal.SredFederal with {
+      -- tax_year_start: |2025-01-01|
+      -- days_in_tax_year: 365
+      -- is_ccpc: true
+      -- is_associated: false
+      -- prior_year_taxable_capital: $52,500,000
+      -- prior_year_taxable_income: $900,000
+      -- salaries: $4,150,000
+      -- salary_base: $2,490,000
+      -- contracts_arm_length: $0
+      -- materials: $244,000
+      -- capital: $0
+      -- provincial_assistance: $224,750
+      -- other_assistance: $153,500
+    }
+  assertion (res.prescribed_proxy_amount - $1,369,500 <= $1 and $1,369,500 - res.prescribed_proxy_amount <= $1)
+  assertion (res.qualified_expenditures - $5,385,250 <= $1 and $5,385,250 - res.qualified_expenditures <= $1)
+  assertion (res.expenditure_limit - $2,250,000 <= $1 and $2,250,000 - res.expenditure_limit <= $1)
+  assertion (res.itc_enhanced - $787,500 <= $1 and $787,500 - res.itc_enhanced <= $1)
+  assertion (res.itc_basic - $470,287.50 <= $1 and $470,287.50 - res.itc_basic <= $1)
+  assertion (res.itc_total - $1,257,787.50 <= $1 and $1,257,787.50 - res.itc_total <= $1)
+  assertion (res.qualifying_income_limit - $187,500 <= $1 and $187,500 - res.qualifying_income_limit <= $1)
+  assertion (res.itc_refundable - $787,500 <= $1 and $787,500 - res.itc_refundable <= $1)
+  assertion not res.is_qualifying_corporation
+```
+
+```catala
+#[test]
+declaration scope SweepFederal033:
+  output res content Sred_federal.SredFederal
+
+scope SweepFederal033:
+  definition res equals
+    output of Sred_federal.SredFederal with {
+      -- tax_year_start: |2026-01-01|
+      -- days_in_tax_year: 371
+      -- is_ccpc: true
+      -- is_associated: false
+      -- prior_year_taxable_capital: $45,000,000
+      -- prior_year_taxable_income: $500,000
+      -- salaries: $312,000
+      -- salary_base: $265,200
+      -- contracts_arm_length: $1,195,000
+      -- materials: $104,500
+      -- capital: $0
+      -- provincial_assistance: $0
+      -- other_assistance: $87,500
+    }
+  assertion (res.prescribed_proxy_amount - $145,860 <= $1 and $145,860 - res.prescribed_proxy_amount <= $1)
+  assertion (res.qualified_expenditures - $1,430,860 <= $1 and $1,430,860 - res.qualified_expenditures <= $1)
+  assertion (res.expenditure_limit - $3,000,000 <= $1 and $3,000,000 - res.expenditure_limit <= $1)
+  assertion (res.itc_enhanced - $500,801 <= $1 and $500,801 - res.itc_enhanced <= $1)
+  assertion (res.itc_basic - $0 <= $1 and $0 - res.itc_basic <= $1)
+  assertion (res.itc_total - $500,801 <= $1 and $500,801 - res.itc_total <= $1)
+  assertion (res.qualifying_income_limit - $250,000 <= $1 and $250,000 - res.qualifying_income_limit <= $1)
+  assertion (res.itc_refundable - $500,801 <= $1 and $500,801 - res.itc_refundable <= $1)
+  assertion not res.is_qualifying_corporation
+```
+
+```catala
+#[test]
+declaration scope SweepFederal034:
+  output res content Sred_federal.SredFederal
+
+scope SweepFederal034:
+  definition res equals
+    output of Sred_federal.SredFederal with {
+      -- tax_year_start: |2025-07-01|
+      -- days_in_tax_year: 365
+      -- is_ccpc: true
+      -- is_associated: false
+      -- prior_year_taxable_capital: $52,500,000
+      -- prior_year_taxable_income: $100,000
+      -- salaries: $237,000
+      -- salary_base: $142,200
+      -- contracts_arm_length: $0
+      -- materials: $0
+      -- capital: $0
+      -- provincial_assistance: $278,250
+      -- other_assistance: $0
+    }
+  assertion (res.prescribed_proxy_amount - $78,210 <= $1 and $78,210 - res.prescribed_proxy_amount <= $1)
+  assertion (res.qualified_expenditures - $36,960 <= $1 and $36,960 - res.qualified_expenditures <= $1)
+  assertion (res.expenditure_limit - $2,250,000 <= $1 and $2,250,000 - res.expenditure_limit <= $1)
+  assertion (res.itc_enhanced - $12,936 <= $1 and $12,936 - res.itc_enhanced <= $1)
+  assertion (res.itc_basic - $0 <= $1 and $0 - res.itc_basic <= $1)
+  assertion (res.itc_total - $12,936 <= $1 and $12,936 - res.itc_total <= $1)
+  assertion (res.qualifying_income_limit - $187,500 <= $1 and $187,500 - res.qualifying_income_limit <= $1)
+  assertion (res.itc_refundable - $12,936 <= $1 and $12,936 - res.itc_refundable <= $1)
+  assertion res.is_qualifying_corporation
+```
+
+```catala
+#[test]
+declaration scope SweepFederal035:
+  output res content Sred_federal.SredFederal
+
+scope SweepFederal035:
+  definition res equals
+    output of Sred_federal.SredFederal with {
+      -- tax_year_start: |2025-01-01|
+      -- days_in_tax_year: 90
+      -- is_ccpc: true
+      -- is_associated: false
+      -- prior_year_taxable_capital: $90,000,000
+      -- prior_year_taxable_income: $400,000
+      -- salaries: $1,709,000
+      -- salary_base: $1,452,650
+      -- contracts_arm_length: $1,263,000
+      -- materials: $0
+      -- capital: $0
+      -- provincial_assistance: $0
+      -- other_assistance: $0
+    }
+  assertion (res.prescribed_proxy_amount - $798,957.50 <= $1 and $798,957.50 - res.prescribed_proxy_amount <= $1)
+  assertion (res.qualified_expenditures - $3,518,357.50 <= $1 and $3,518,357.50 - res.qualified_expenditures <= $1)
+  assertion (res.expenditure_limit - $0 <= $1 and $0 - res.expenditure_limit <= $1)
+  assertion (res.itc_enhanced - $0 <= $1 and $0 - res.itc_enhanced <= $1)
+  assertion (res.itc_basic - $527,753.62 <= $1 and $527,753.62 - res.itc_basic <= $1)
+  assertion (res.itc_total - $527,753.62 <= $1 and $527,753.62 - res.itc_total <= $1)
+  assertion (res.qualifying_income_limit - $0 <= $1 and $0 - res.qualifying_income_limit <= $1)
+  assertion (res.itc_refundable - $0 <= $1 and $0 - res.itc_refundable <= $1)
+  assertion not res.is_qualifying_corporation
+```
+
+```catala
+#[test]
+declaration scope SweepFederal036:
+  output res content Sred_federal.SredFederal
+
+scope SweepFederal036:
+  definition res equals
+    output of Sred_federal.SredFederal with {
+      -- tax_year_start: |2025-07-01|
+      -- days_in_tax_year: 365
+      -- is_ccpc: true
+      -- is_associated: false
+      -- prior_year_taxable_capital: $90,000,000
+      -- prior_year_taxable_income: $900,000
+      -- salaries: $109,000
+      -- salary_base: $109,000
+      -- contracts_arm_length: $0
+      -- materials: $0
+      -- capital: $0
+      -- provincial_assistance: $0
+      -- other_assistance: $47,000
+    }
+  assertion (res.prescribed_proxy_amount - $59,950 <= $1 and $59,950 - res.prescribed_proxy_amount <= $1)
+  assertion (res.qualified_expenditures - $121,950 <= $1 and $121,950 - res.qualified_expenditures <= $1)
+  assertion (res.expenditure_limit - $0 <= $1 and $0 - res.expenditure_limit <= $1)
+  assertion (res.itc_enhanced - $0 <= $1 and $0 - res.itc_enhanced <= $1)
+  assertion (res.itc_basic - $18,292.50 <= $1 and $18,292.50 - res.itc_basic <= $1)
+  assertion (res.itc_total - $18,292.50 <= $1 and $18,292.50 - res.itc_total <= $1)
+  assertion (res.qualifying_income_limit - $0 <= $1 and $0 - res.qualifying_income_limit <= $1)
+  assertion (res.itc_refundable - $0 <= $1 and $0 - res.itc_refundable <= $1)
+  assertion not res.is_qualifying_corporation
+```
+
+```catala
+#[test]
+declaration scope SweepFederal037:
+  output res content Sred_federal.SredFederal
+
+scope SweepFederal037:
+  definition res equals
+    output of Sred_federal.SredFederal with {
+      -- tax_year_start: |2026-10-01|
+      -- days_in_tax_year: 365
+      -- is_ccpc: true
+      -- is_associated: false
+      -- prior_year_taxable_capital: $30,000,000
+      -- prior_year_taxable_income: $100,000
+      -- salaries: $2,864,000
+      -- salary_base: $2,864,000
+      -- contracts_arm_length: $1,396,000
+      -- materials: $0
+      -- capital: $0
+      -- provincial_assistance: $0
+      -- other_assistance: $0
+    }
+  assertion (res.prescribed_proxy_amount - $1,575,200 <= $1 and $1,575,200 - res.prescribed_proxy_amount <= $1)
+  assertion (res.qualified_expenditures - $5,556,000 <= $1 and $5,556,000 - res.qualified_expenditures <= $1)
+  assertion (res.expenditure_limit - $4,500,000 <= $1 and $4,500,000 - res.expenditure_limit <= $1)
+  assertion (res.itc_enhanced - $1,575,000 <= $1 and $1,575,000 - res.itc_enhanced <= $1)
+  assertion (res.itc_basic - $158,400 <= $1 and $158,400 - res.itc_basic <= $1)
+  assertion (res.itc_total - $1,733,400 <= $1 and $1,733,400 - res.itc_total <= $1)
+  assertion (res.qualifying_income_limit - $375,000 <= $1 and $375,000 - res.qualifying_income_limit <= $1)
+  assertion (res.itc_refundable - $1,638,360 <= $1 and $1,638,360 - res.itc_refundable <= $1)
+  assertion res.is_qualifying_corporation
+```
+
+```catala
+#[test]
+declaration scope SweepFederal038:
+  output res content Sred_federal.SredFederal
+
+scope SweepFederal038:
+  definition res equals
+    output of Sred_federal.SredFederal with {
+      -- tax_year_start: |2026-10-01|
+      -- days_in_tax_year: 365
+      -- is_ccpc: false
+      -- is_associated: false
+      -- prior_year_taxable_capital: $20,000,000
+      -- prior_year_taxable_income: $250,001
+      -- salaries: $175,000
+      -- salary_base: $175,000
+      -- contracts_arm_length: $0
+      -- materials: $0
+      -- capital: $0
+      -- provincial_assistance: $481,000
+      -- other_assistance: $39,500
+    }
+  assertion (res.prescribed_proxy_amount - $96,250 <= $1 and $96,250 - res.prescribed_proxy_amount <= $1)
+  assertion (res.qualified_expenditures - $0 <= $1 and $0 - res.qualified_expenditures <= $1)
+  assertion (res.expenditure_limit - $0 <= $1 and $0 - res.expenditure_limit <= $1)
+  assertion (res.itc_enhanced - $0 <= $1 and $0 - res.itc_enhanced <= $1)
+  assertion (res.itc_basic - $0 <= $1 and $0 - res.itc_basic <= $1)
+  assertion (res.itc_total - $0 <= $1 and $0 - res.itc_total <= $1)
+  assertion (res.qualifying_income_limit - $458,333.33 <= $1 and $458,333.33 - res.qualifying_income_limit <= $1)
+  assertion (res.itc_refundable - $0 <= $1 and $0 - res.itc_refundable <= $1)
+  assertion not res.is_qualifying_corporation
+```
+
+```catala
+#[test]
+declaration scope SweepFederal039:
+  output res content Sred_federal.SredFederal
+
+scope SweepFederal039:
+  definition res equals
+    output of Sred_federal.SredFederal with {
+      -- tax_year_start: |2026-01-01|
+      -- days_in_tax_year: 365
+      -- is_ccpc: true
+      -- is_associated: false
+      -- prior_year_taxable_capital: $2,000,000
+      -- prior_year_taxable_income: $250,000
+      -- salaries: $353,000
+      -- salary_base: $211,800
+      -- contracts_arm_length: $0
+      -- materials: $115,500
+      -- capital: $0
+      -- provincial_assistance: $247,750
+      -- other_assistance: $173,000
+    }
+  assertion (res.prescribed_proxy_amount - $116,490 <= $1 and $116,490 - res.prescribed_proxy_amount <= $1)
+  assertion (res.qualified_expenditures - $164,240 <= $1 and $164,240 - res.qualified_expenditures <= $1)
+  assertion (res.expenditure_limit - $6,000,000 <= $1 and $6,000,000 - res.expenditure_limit <= $1)
+  assertion (res.itc_enhanced - $57,484 <= $1 and $57,484 - res.itc_enhanced <= $1)
+  assertion (res.itc_basic - $0 <= $1 and $0 - res.itc_basic <= $1)
+  assertion (res.itc_total - $57,484 <= $1 and $57,484 - res.itc_total <= $1)
+  assertion (res.qualifying_income_limit - $500,000 <= $1 and $500,000 - res.qualifying_income_limit <= $1)
+  assertion (res.itc_refundable - $57,484 <= $1 and $57,484 - res.itc_refundable <= $1)
+  assertion res.is_qualifying_corporation
+```
+
+```catala
+#[test]
+declaration scope SweepFederal040:
+  output res content Sred_federal.SredFederal
+
+scope SweepFederal040:
+  definition res equals
+    output of Sred_federal.SredFederal with {
+      -- tax_year_start: |2025-01-01|
+      -- days_in_tax_year: 371
+      -- is_ccpc: false
+      -- is_associated: false
+      -- prior_year_taxable_capital: $0
+      -- prior_year_taxable_income: $900,000
+      -- salaries: $217,000
+      -- salary_base: $130,200
+      -- contracts_arm_length: $83,000
+      -- materials: $190,000
+      -- capital: $0
+      -- provincial_assistance: $337,000
+      -- other_assistance: $161,000
+    }
+  assertion (res.prescribed_proxy_amount - $71,610 <= $1 and $71,610 - res.prescribed_proxy_amount <= $1)
+  assertion (res.qualified_expenditures - $47,010 <= $1 and $47,010 - res.qualified_expenditures <= $1)
+  assertion (res.expenditure_limit - $0 <= $1 and $0 - res.expenditure_limit <= $1)
+  assertion (res.itc_enhanced - $0 <= $1 and $0 - res.itc_enhanced <= $1)
+  assertion (res.itc_basic - $7,051.50 <= $1 and $7,051.50 - res.itc_basic <= $1)
+  assertion (res.itc_total - $7,051.50 <= $1 and $7,051.50 - res.itc_total <= $1)
+  assertion (res.qualifying_income_limit - $500,000 <= $1 and $500,000 - res.qualifying_income_limit <= $1)
+  assertion (res.itc_refundable - $0 <= $1 and $0 - res.itc_refundable <= $1)
+  assertion not res.is_qualifying_corporation
+```
+
+```catala
+#[test]
+declaration scope SweepFederal041:
+  output res content Sred_federal.SredFederal
+
+scope SweepFederal041:
+  definition res equals
+    output of Sred_federal.SredFederal with {
+      -- tax_year_start: |2026-01-01|
+      -- days_in_tax_year: 90
+      -- is_ccpc: true
+      -- is_associated: false
+      -- prior_year_taxable_capital: $75,000,000
+      -- prior_year_taxable_income: $500,001
+      -- salaries: $23,000
+      -- salary_base: $19,550
+      -- contracts_arm_length: $0
+      -- materials: $155,500
+      -- capital: $0
+      -- provincial_assistance: $0
+      -- other_assistance: $0
+    }
+  assertion (res.prescribed_proxy_amount - $10,752.50 <= $1 and $10,752.50 - res.prescribed_proxy_amount <= $1)
+  assertion (res.qualified_expenditures - $189,252.50 <= $1 and $189,252.50 - res.qualified_expenditures <= $1)
+  assertion (res.expenditure_limit - $0 <= $1 and $0 - res.expenditure_limit <= $1)
+  assertion (res.itc_enhanced - $0 <= $1 and $0 - res.itc_enhanced <= $1)
+  assertion (res.itc_basic - $28,387.88 <= $1 and $28,387.88 - res.itc_basic <= $1)
+  assertion (res.itc_total - $28,387.88 <= $1 and $28,387.88 - res.itc_total <= $1)
+  assertion (res.qualifying_income_limit - $0 <= $1 and $0 - res.qualifying_income_limit <= $1)
+  assertion (res.itc_refundable - $0 <= $1 and $0 - res.itc_refundable <= $1)
+  assertion not res.is_qualifying_corporation
+```
+
+```catala
+#[test]
+declaration scope SweepFederal042:
+  output res content Sred_federal.SredFederal
+
+scope SweepFederal042:
+  definition res equals
+    output of Sred_federal.SredFederal with {
+      -- tax_year_start: |2026-10-01|
+      -- days_in_tax_year: 200
+      -- is_ccpc: false
+      -- is_associated: false
+      -- prior_year_taxable_capital: $52,500,000
+      -- prior_year_taxable_income: $0
+      -- salaries: $350,000
+      -- salary_base: $297,500
+      -- contracts_arm_length: $0
+      -- materials: $72,000
+      -- capital: $0
+      -- provincial_assistance: $0
+      -- other_assistance: $75,500
+    }
+  assertion (res.prescribed_proxy_amount - $163,625 <= $1 and $163,625 - res.prescribed_proxy_amount <= $1)
+  assertion (res.qualified_expenditures - $510,125 <= $1 and $510,125 - res.qualified_expenditures <= $1)
+  assertion (res.expenditure_limit - $0 <= $1 and $0 - res.expenditure_limit <= $1)
+  assertion (res.itc_enhanced - $0 <= $1 and $0 - res.itc_enhanced <= $1)
+  assertion (res.itc_basic - $76,518.75 <= $1 and $76,518.75 - res.itc_basic <= $1)
+  assertion (res.itc_total - $76,518.75 <= $1 and $76,518.75 - res.itc_total <= $1)
+  assertion (res.qualifying_income_limit - $187,500 <= $1 and $187,500 - res.qualifying_income_limit <= $1)
+  assertion (res.itc_refundable - $0 <= $1 and $0 - res.itc_refundable <= $1)
+  assertion not res.is_qualifying_corporation
+```
+
+```catala
+#[test]
+declaration scope SweepFederal043:
+  output res content Sred_federal.SredFederal
+
+scope SweepFederal043:
+  definition res equals
+    output of Sred_federal.SredFederal with {
+      -- tax_year_start: |2025-01-01|
+      -- days_in_tax_year: 356
+      -- is_ccpc: true
+      -- is_associated: false
+      -- prior_year_taxable_capital: $20,000,000
+      -- prior_year_taxable_income: $400,000
+      -- salaries: $7,704,000
+      -- salary_base: $4,622,400
+      -- contracts_arm_length: $0
+      -- materials: $0
+      -- capital: $0
+      -- provincial_assistance: $228,000
+      -- other_assistance: $0
+    }
+  assertion (res.prescribed_proxy_amount - $2,542,320 <= $1 and $2,542,320 - res.prescribed_proxy_amount <= $1)
+  assertion (res.qualified_expenditures - $10,018,320 <= $1 and $10,018,320 - res.qualified_expenditures <= $1)
+  assertion (res.expenditure_limit - $5,364,383.56 <= $1 and $5,364,383.56 - res.expenditure_limit <= $1)
+  assertion (res.itc_enhanced - $1,877,534.25 <= $1 and $1,877,534.25 - res.itc_enhanced <= $1)
+  assertion (res.itc_basic - $698,090.47 <= $1 and $698,090.47 - res.itc_basic <= $1)
+  assertion (res.itc_total - $2,575,624.71 <= $1 and $2,575,624.71 - res.itc_total <= $1)
+  assertion (res.qualifying_income_limit - $458,333.33 <= $1 and $458,333.33 - res.qualifying_income_limit <= $1)
+  assertion (res.itc_refundable - $2,156,770.43 <= $1 and $2,156,770.43 - res.itc_refundable <= $1)
+  assertion res.is_qualifying_corporation
+```
+
+```catala
+#[test]
+declaration scope SweepFederal044:
+  output res content Sred_federal.SredFederal
+
+scope SweepFederal044:
+  definition res equals
+    output of Sred_federal.SredFederal with {
+      -- tax_year_start: |2026-10-01|
+      -- days_in_tax_year: 365
+      -- is_ccpc: false
+      -- is_associated: false
+      -- prior_year_taxable_capital: $52,500,000
+      -- prior_year_taxable_income: $500,001
+      -- salaries: $127,000
+      -- salary_base: $127,000
+      -- contracts_arm_length: $0
+      -- materials: $0
+      -- capital: $0
+      -- provincial_assistance: $257,000
+      -- other_assistance: $0
+    }
+  assertion (res.prescribed_proxy_amount - $69,850 <= $1 and $69,850 - res.prescribed_proxy_amount <= $1)
+  assertion (res.qualified_expenditures - $0 <= $1 and $0 - res.qualified_expenditures <= $1)
+  assertion (res.expenditure_limit - $0 <= $1 and $0 - res.expenditure_limit <= $1)
+  assertion (res.itc_enhanced - $0 <= $1 and $0 - res.itc_enhanced <= $1)
+  assertion (res.itc_basic - $0 <= $1 and $0 - res.itc_basic <= $1)
+  assertion (res.itc_total - $0 <= $1 and $0 - res.itc_total <= $1)
+  assertion (res.qualifying_income_limit - $187,500 <= $1 and $187,500 - res.qualifying_income_limit <= $1)
+  assertion (res.itc_refundable - $0 <= $1 and $0 - res.itc_refundable <= $1)
+  assertion not res.is_qualifying_corporation
+```
+
+```catala
+#[test]
+declaration scope SweepFederal045:
+  output res content Sred_federal.SredFederal
+
+scope SweepFederal045:
+  definition res equals
+    output of Sred_federal.SredFederal with {
+      -- tax_year_start: |2025-01-01|
+      -- days_in_tax_year: 365
+      -- is_ccpc: true
+      -- is_associated: false
+      -- prior_year_taxable_capital: $20,000,000
+      -- prior_year_taxable_income: $900,000
+      -- salaries: $4,682,000
+      -- salary_base: $4,682,000
+      -- contracts_arm_length: $0
+      -- materials: $242,000
+      -- capital: $0
+      -- provincial_assistance: $0
+      -- other_assistance: $168,500
+    }
+  assertion (res.prescribed_proxy_amount - $2,575,100 <= $1 and $2,575,100 - res.prescribed_proxy_amount <= $1)
+  assertion (res.qualified_expenditures - $7,330,600 <= $1 and $7,330,600 - res.qualified_expenditures <= $1)
+  assertion (res.expenditure_limit - $5,500,000 <= $1 and $5,500,000 - res.expenditure_limit <= $1)
+  assertion (res.itc_enhanced - $1,925,000 <= $1 and $1,925,000 - res.itc_enhanced <= $1)
+  assertion (res.itc_basic - $274,590 <= $1 and $274,590 - res.itc_basic <= $1)
+  assertion (res.itc_total - $2,199,590 <= $1 and $2,199,590 - res.itc_total <= $1)
+  assertion (res.qualifying_income_limit - $458,333.33 <= $1 and $458,333.33 - res.qualifying_income_limit <= $1)
+  assertion (res.itc_refundable - $1,925,000 <= $1 and $1,925,000 - res.itc_refundable <= $1)
+  assertion not res.is_qualifying_corporation
+```
+
+```catala
+#[test]
+declaration scope SweepFederal046:
+  output res content Sred_federal.SredFederal
+
+scope SweepFederal046:
+  definition res equals
+    output of Sred_federal.SredFederal with {
+      -- tax_year_start: |2025-01-01|
+      -- days_in_tax_year: 365
+      -- is_ccpc: true
+      -- is_associated: false
+      -- prior_year_taxable_capital: $71,000,000
+      -- prior_year_taxable_income: $250,000
+      -- salaries: $360,000
+      -- salary_base: $360,000
+      -- contracts_arm_length: $0
+      -- materials: $171,500
+      -- capital: $0
+      -- provincial_assistance: $269,500
+      -- other_assistance: $0
+    }
+  assertion (res.prescribed_proxy_amount - $198,000 <= $1 and $198,000 - res.prescribed_proxy_amount <= $1)
+  assertion (res.qualified_expenditures - $460,000 <= $1 and $460,000 - res.qualified_expenditures <= $1)
+  assertion (res.expenditure_limit - $400,000 <= $1 and $400,000 - res.expenditure_limit <= $1)
+  assertion (res.itc_enhanced - $140,000 <= $1 and $140,000 - res.itc_enhanced <= $1)
+  assertion (res.itc_basic - $9,000 <= $1 and $9,000 - res.itc_basic <= $1)
+  assertion (res.itc_total - $149,000 <= $1 and $149,000 - res.itc_total <= $1)
+  assertion (res.qualifying_income_limit - $33,333.33 <= $1 and $33,333.33 - res.qualifying_income_limit <= $1)
+  assertion (res.itc_refundable - $140,000 <= $1 and $140,000 - res.itc_refundable <= $1)
+  assertion not res.is_qualifying_corporation
+```
+
+```catala
+#[test]
+declaration scope SweepFederal047:
+  output res content Sred_federal.SredFederal
+
+scope SweepFederal047:
+  definition res equals
+    output of Sred_federal.SredFederal with {
+      -- tax_year_start: |2026-10-01|
+      -- days_in_tax_year: 90
+      -- is_ccpc: true
+      -- is_associated: false
+      -- prior_year_taxable_capital: $52,500,000
+      -- prior_year_taxable_income: $0
+      -- salaries: $590,000
+      -- salary_base: $590,000
+      -- contracts_arm_length: $540,000
+      -- materials: $0
+      -- capital: $0
+      -- provincial_assistance: $0
+      -- other_assistance: $29,000
+    }
+  assertion (res.prescribed_proxy_amount - $324,500 <= $1 and $324,500 - res.prescribed_proxy_amount <= $1)
+  assertion (res.qualified_expenditures - $1,317,500 <= $1 and $1,317,500 - res.qualified_expenditures <= $1)
+  assertion (res.expenditure_limit - $554,794.52 <= $1 and $554,794.52 - res.expenditure_limit <= $1)
+  assertion (res.itc_enhanced - $194,178.08 <= $1 and $194,178.08 - res.itc_enhanced <= $1)
+  assertion (res.itc_basic - $114,405.82 <= $1 and $114,405.82 - res.itc_basic <= $1)
+  assertion (res.itc_total - $308,583.90 <= $1 and $308,583.90 - res.itc_total <= $1)
+  assertion (res.qualifying_income_limit - $187,500 <= $1 and $187,500 - res.qualifying_income_limit <= $1)
+  assertion (res.itc_refundable - $239,940.41 <= $1 and $239,940.41 - res.itc_refundable <= $1)
+  assertion res.is_qualifying_corporation
+```
+
+```catala
+#[test]
+declaration scope SweepFederal048:
+  output res content Sred_federal.SredFederal
+
+scope SweepFederal048:
+  definition res equals
+    output of Sred_federal.SredFederal with {
+      -- tax_year_start: |2026-10-01|
+      -- days_in_tax_year: 90
+      -- is_ccpc: true
+      -- is_associated: false
+      -- prior_year_taxable_capital: $15,000,000
+      -- prior_year_taxable_income: $100,000
+      -- salaries: $201,000
+      -- salary_base: $201,000
+      -- contracts_arm_length: $0
+      -- materials: $194,500
+      -- capital: $0
+      -- provincial_assistance: $562,000
+      -- other_assistance: $0
+    }
+  assertion (res.prescribed_proxy_amount - $110,550 <= $1 and $110,550 - res.prescribed_proxy_amount <= $1)
+  assertion (res.qualified_expenditures - $0 <= $1 and $0 - res.qualified_expenditures <= $1)
+  assertion (res.expenditure_limit - $1,479,452.05 <= $1 and $1,479,452.05 - res.expenditure_limit <= $1)
+  assertion (res.itc_enhanced - $0 <= $1 and $0 - res.itc_enhanced <= $1)
+  assertion (res.itc_basic - $0 <= $1 and $0 - res.itc_basic <= $1)
+  assertion (res.itc_total - $0 <= $1 and $0 - res.itc_total <= $1)
+  assertion (res.qualifying_income_limit - $500,000 <= $1 and $500,000 - res.qualifying_income_limit <= $1)
+  assertion (res.itc_refundable - $0 <= $1 and $0 - res.itc_refundable <= $1)
+  assertion res.is_qualifying_corporation
+```
+
+```catala
+#[test]
+declaration scope SweepFederal049:
+  output res content Sred_federal.SredFederal
+
+scope SweepFederal049:
+  definition res equals
+    output of Sred_federal.SredFederal with {
+      -- tax_year_start: |2026-01-01|
+      -- days_in_tax_year: 357
+      -- is_ccpc: true
+      -- is_associated: false
+      -- prior_year_taxable_capital: $0
+      -- prior_year_taxable_income: $500,001
+      -- salaries: $4,937,000
+      -- salary_base: $4,196,450
+      -- contracts_arm_length: $0
+      -- materials: $215,500
+      -- capital: $0
+      -- provincial_assistance: $0
+      -- other_assistance: $0
+    }
+  assertion (res.prescribed_proxy_amount - $2,308,047.50 <= $1 and $2,308,047.50 - res.prescribed_proxy_amount <= $1)
+  assertion (res.qualified_expenditures - $7,460,547.50 <= $1 and $7,460,547.50 - res.qualified_expenditures <= $1)
+  assertion (res.expenditure_limit - $6,000,000 <= $1 and $6,000,000 - res.expenditure_limit <= $1)
+  assertion (res.itc_enhanced - $2,100,000 <= $1 and $2,100,000 - res.itc_enhanced <= $1)
+  assertion (res.itc_basic - $219,082.12 <= $1 and $219,082.12 - res.itc_basic <= $1)
+  assertion (res.itc_total - $2,319,082.12 <= $1 and $2,319,082.12 - res.itc_total <= $1)
+  assertion (res.qualifying_income_limit - $500,000 <= $1 and $500,000 - res.qualifying_income_limit <= $1)
+  assertion (res.itc_refundable - $2,100,000 <= $1 and $2,100,000 - res.itc_refundable <= $1)
+  assertion not res.is_qualifying_corporation
+```
+
+```catala
+#[test]
+declaration scope SweepFederal050:
+  output res content Sred_federal.SredFederal
+
+scope SweepFederal050:
+  definition res equals
+    output of Sred_federal.SredFederal with {
+      -- tax_year_start: |2026-01-01|
+      -- days_in_tax_year: 90
+      -- is_ccpc: true
+      -- is_associated: false
+      -- prior_year_taxable_capital: $15,000,000
+      -- prior_year_taxable_income: $500,001
+      -- salaries: $321,000
+      -- salary_base: $321,000
+      -- contracts_arm_length: $751,000
+      -- materials: $140,000
+      -- capital: $0
+      -- provincial_assistance: $0
+      -- other_assistance: $0
+    }
+  assertion (res.prescribed_proxy_amount - $176,550 <= $1 and $176,550 - res.prescribed_proxy_amount <= $1)
+  assertion (res.qualified_expenditures - $1,238,350 <= $1 and $1,238,350 - res.qualified_expenditures <= $1)
+  assertion (res.expenditure_limit - $1,479,452.05 <= $1 and $1,479,452.05 - res.expenditure_limit <= $1)
+  assertion (res.itc_enhanced - $433,422.50 <= $1 and $433,422.50 - res.itc_enhanced <= $1)
+  assertion (res.itc_basic - $0 <= $1 and $0 - res.itc_basic <= $1)
+  assertion (res.itc_total - $433,422.50 <= $1 and $433,422.50 - res.itc_total <= $1)
+  assertion (res.qualifying_income_limit - $500,000 <= $1 and $500,000 - res.qualifying_income_limit <= $1)
+  assertion (res.itc_refundable - $433,422.50 <= $1 and $433,422.50 - res.itc_refundable <= $1)
+  assertion not res.is_qualifying_corporation
+```
+
+```catala
+#[test]
+declaration scope SweepFederal051:
+  output res content Sred_federal.SredFederal
+
+scope SweepFederal051:
+  definition res equals
+    output of Sred_federal.SredFederal with {
+      -- tax_year_start: |2025-07-01|
+      -- days_in_tax_year: 371
+      -- is_ccpc: true
+      -- is_associated: false
+      -- prior_year_taxable_capital: $2,000,000
+      -- prior_year_taxable_income: $250,001
+      -- salaries: $6,913,000
+      -- salary_base: $4,147,800
+      -- contracts_arm_length: $0
+      -- materials: $0
+      -- capital: $0
+      -- provincial_assistance: $0
+      -- other_assistance: $80,500
+    }
+  assertion (res.prescribed_proxy_amount - $2,281,290 <= $1 and $2,281,290 - res.prescribed_proxy_amount <= $1)
+  assertion (res.qualified_expenditures - $9,113,790 <= $1 and $9,113,790 - res.qualified_expenditures <= $1)
+  assertion (res.expenditure_limit - $6,000,000 <= $1 and $6,000,000 - res.expenditure_limit <= $1)
+  assertion (res.itc_enhanced - $2,100,000 <= $1 and $2,100,000 - res.itc_enhanced <= $1)
+  assertion (res.itc_basic - $467,068.50 <= $1 and $467,068.50 - res.itc_basic <= $1)
+  assertion (res.itc_total - $2,567,068.50 <= $1 and $2,567,068.50 - res.itc_total <= $1)
+  assertion (res.qualifying_income_limit - $500,000 <= $1 and $500,000 - res.qualifying_income_limit <= $1)
+  assertion (res.itc_refundable - $2,286,827.40 <= $1 and $2,286,827.40 - res.itc_refundable <= $1)
+  assertion res.is_qualifying_corporation
+```
+
+```catala
+#[test]
+declaration scope SweepFederal052:
+  output res content Sred_federal.SredFederal
+
+scope SweepFederal052:
+  definition res equals
+    output of Sred_federal.SredFederal with {
+      -- tax_year_start: |2026-10-01|
+      -- days_in_tax_year: 90
+      -- is_ccpc: false
+      -- is_associated: false
+      -- prior_year_taxable_capital: $15,000,001
+      -- prior_year_taxable_income: $0
+      -- salaries: $14,000
+      -- salary_base: $14,000
+      -- contracts_arm_length: $0
+      -- materials: $0
+      -- capital: $0
+      -- provincial_assistance: $0
+      -- other_assistance: $159,000
+    }
+  assertion (res.prescribed_proxy_amount - $7,700 <= $1 and $7,700 - res.prescribed_proxy_amount <= $1)
+  assertion (res.qualified_expenditures - $0 <= $1 and $0 - res.qualified_expenditures <= $1)
+  assertion (res.expenditure_limit - $0 <= $1 and $0 - res.expenditure_limit <= $1)
+  assertion (res.itc_enhanced - $0 <= $1 and $0 - res.itc_enhanced <= $1)
+  assertion (res.itc_basic - $0 <= $1 and $0 - res.itc_basic <= $1)
+  assertion (res.itc_total - $0 <= $1 and $0 - res.itc_total <= $1)
+  assertion (res.qualifying_income_limit - $499,999.99 <= $1 and $499,999.99 - res.qualifying_income_limit <= $1)
+  assertion (res.itc_refundable - $0 <= $1 and $0 - res.itc_refundable <= $1)
+  assertion not res.is_qualifying_corporation
+```
+
+```catala
+#[test]
+declaration scope SweepFederal053:
+  output res content Sred_federal.SredFederal
+
+scope SweepFederal053:
+  definition res equals
+    output of Sred_federal.SredFederal with {
+      -- tax_year_start: |2026-01-01|
+      -- days_in_tax_year: 365
+      -- is_ccpc: true
+      -- is_associated: false
+      -- prior_year_taxable_capital: $15,000,001
+      -- prior_year_taxable_income: $500,001
+      -- salaries: $260,000
+      -- salary_base: $260,000
+      -- contracts_arm_length: $0
+      -- materials: $0
+      -- capital: $0
+      -- provincial_assistance: $575,250
+      -- other_assistance: $0
+    }
+  assertion (res.prescribed_proxy_amount - $143,000 <= $1 and $143,000 - res.prescribed_proxy_amount <= $1)
+  assertion (res.qualified_expenditures - $0 <= $1 and $0 - res.qualified_expenditures <= $1)
+  assertion (res.expenditure_limit - $5,999,999.90 <= $1 and $5,999,999.90 - res.expenditure_limit <= $1)
+  assertion (res.itc_enhanced - $0 <= $1 and $0 - res.itc_enhanced <= $1)
+  assertion (res.itc_basic - $0 <= $1 and $0 - res.itc_basic <= $1)
+  assertion (res.itc_total - $0 <= $1 and $0 - res.itc_total <= $1)
+  assertion (res.qualifying_income_limit - $499,999.99 <= $1 and $499,999.99 - res.qualifying_income_limit <= $1)
+  assertion (res.itc_refundable - $0 <= $1 and $0 - res.itc_refundable <= $1)
+  assertion not res.is_qualifying_corporation
+```
+
+```catala
+#[test]
+declaration scope SweepFederal054:
+  output res content Sred_federal.SredFederal
+
+scope SweepFederal054:
+  definition res equals
+    output of Sred_federal.SredFederal with {
+      -- tax_year_start: |2025-01-01|
+      -- days_in_tax_year: 371
+      -- is_ccpc: true
+      -- is_associated: false
+      -- prior_year_taxable_capital: $0
+      -- prior_year_taxable_income: $250,000
+      -- salaries: $4,315,000
+      -- salary_base: $2,589,000
+      -- contracts_arm_length: $0
+      -- materials: $1,500
+      -- capital: $0
+      -- provincial_assistance: $0
+      -- other_assistance: $0
+    }
+  assertion (res.prescribed_proxy_amount - $1,423,950 <= $1 and $1,423,950 - res.prescribed_proxy_amount <= $1)
+  assertion (res.qualified_expenditures - $5,740,450 <= $1 and $5,740,450 - res.qualified_expenditures <= $1)
+  assertion (res.expenditure_limit - $6,000,000 <= $1 and $6,000,000 - res.expenditure_limit <= $1)
+  assertion (res.itc_enhanced - $2,009,157.50 <= $1 and $2,009,157.50 - res.itc_enhanced <= $1)
+  assertion (res.itc_basic - $0 <= $1 and $0 - res.itc_basic <= $1)
+  assertion (res.itc_total - $2,009,157.50 <= $1 and $2,009,157.50 - res.itc_total <= $1)
+  assertion (res.qualifying_income_limit - $500,000 <= $1 and $500,000 - res.qualifying_income_limit <= $1)
+  assertion (res.itc_refundable - $2,009,157.50 <= $1 and $2,009,157.50 - res.itc_refundable <= $1)
+  assertion res.is_qualifying_corporation
+```
+
+```catala
+#[test]
+declaration scope SweepFederal055:
+  output res content Sred_federal.SredFederal
+
+scope SweepFederal055:
+  definition res equals
+    output of Sred_federal.SredFederal with {
+      -- tax_year_start: |2025-07-01|
+      -- days_in_tax_year: 365
+      -- is_ccpc: true
+      -- is_associated: false
+      -- prior_year_taxable_capital: $74,999,999
+      -- prior_year_taxable_income: $500,000
+      -- salaries: $35,000
+      -- salary_base: $35,000
+      -- contracts_arm_length: $0
+      -- materials: $296,500
+      -- capital: $0
+      -- provincial_assistance: $95,750
+      -- other_assistance: $176,500
+    }
+  assertion (res.prescribed_proxy_amount - $19,250 <= $1 and $19,250 - res.prescribed_proxy_amount <= $1)
+  assertion (res.qualified_expenditures - $78,500 <= $1 and $78,500 - res.qualified_expenditures <= $1)
+  assertion (res.expenditure_limit - $0.10 <= $1 and $0.10 - res.expenditure_limit <= $1)
+  assertion (res.itc_enhanced - $0.04 <= $1 and $0.04 - res.itc_enhanced <= $1)
+  assertion (res.itc_basic - $11,774.98 <= $1 and $11,774.98 - res.itc_basic <= $1)
+  assertion (res.itc_total - $11,775.02 <= $1 and $11,775.02 - res.itc_total <= $1)
+  assertion (res.qualifying_income_limit - $0.01 <= $1 and $0.01 - res.qualifying_income_limit <= $1)
+  assertion (res.itc_refundable - $0.04 <= $1 and $0.04 - res.itc_refundable <= $1)
+  assertion not res.is_qualifying_corporation
+```
+
+```catala
+#[test]
+declaration scope SweepFederal056:
+  output res content Sred_federal.SredFederal
+
+scope SweepFederal056:
+  definition res equals
+    output of Sred_federal.SredFederal with {
+      -- tax_year_start: |2026-10-01|
+      -- days_in_tax_year: 365
+      -- is_ccpc: true
+      -- is_associated: false
+      -- prior_year_taxable_capital: $30,000,000
+      -- prior_year_taxable_income: $400,000
+      -- salaries: $26,000
+      -- salary_base: $15,600
+      -- contracts_arm_length: $230,000
+      -- materials: $0
+      -- capital: $0
+      -- provincial_assistance: $0
+      -- other_assistance: $0
+    }
+  assertion (res.prescribed_proxy_amount - $8,580 <= $1 and $8,580 - res.prescribed_proxy_amount <= $1)
+  assertion (res.qualified_expenditures - $218,580 <= $1 and $218,580 - res.qualified_expenditures <= $1)
+  assertion (res.expenditure_limit - $4,500,000 <= $1 and $4,500,000 - res.expenditure_limit <= $1)
+  assertion (res.itc_enhanced - $76,503 <= $1 and $76,503 - res.itc_enhanced <= $1)
+  assertion (res.itc_basic - $0 <= $1 and $0 - res.itc_basic <= $1)
+  assertion (res.itc_total - $76,503 <= $1 and $76,503 - res.itc_total <= $1)
+  assertion (res.qualifying_income_limit - $375,000 <= $1 and $375,000 - res.qualifying_income_limit <= $1)
+  assertion (res.itc_refundable - $76,503 <= $1 and $76,503 - res.itc_refundable <= $1)
+  assertion not res.is_qualifying_corporation
+```
+
+```catala
+#[test]
+declaration scope SweepFederal057:
+  output res content Sred_federal.SredFederal
+
+scope SweepFederal057:
+  definition res equals
+    output of Sred_federal.SredFederal with {
+      -- tax_year_start: |2026-10-01|
+      -- days_in_tax_year: 371
+      -- is_ccpc: false
+      -- is_associated: false
+      -- prior_year_taxable_capital: $15,000,001
+      -- prior_year_taxable_income: $500,000
+      -- salaries: $362,000
+      -- salary_base: $362,000
+      -- contracts_arm_length: $11,000
+      -- materials: $85,500
+      -- capital: $0
+      -- provincial_assistance: $198,500
+      -- other_assistance: $0
+    }
+  assertion (res.prescribed_proxy_amount - $199,100 <= $1 and $199,100 - res.prescribed_proxy_amount <= $1)
+  assertion (res.qualified_expenditures - $456,900 <= $1 and $456,900 - res.qualified_expenditures <= $1)
+  assertion (res.expenditure_limit - $0 <= $1 and $0 - res.expenditure_limit <= $1)
+  assertion (res.itc_enhanced - $0 <= $1 and $0 - res.itc_enhanced <= $1)
+  assertion (res.itc_basic - $68,535 <= $1 and $68,535 - res.itc_basic <= $1)
+  assertion (res.itc_total - $68,535 <= $1 and $68,535 - res.itc_total <= $1)
+  assertion (res.qualifying_income_limit - $499,999.99 <= $1 and $499,999.99 - res.qualifying_income_limit <= $1)
+  assertion (res.itc_refundable - $0 <= $1 and $0 - res.itc_refundable <= $1)
+  assertion not res.is_qualifying_corporation
+```
+
+```catala
+#[test]
+declaration scope SweepFederal058:
+  output res content Sred_federal.SredFederal
+
+scope SweepFederal058:
+  definition res equals
+    output of Sred_federal.SredFederal with {
+      -- tax_year_start: |2025-07-01|
+      -- days_in_tax_year: 357
+      -- is_ccpc: true
+      -- is_associated: false
+      -- prior_year_taxable_capital: $90,000,000
+      -- prior_year_taxable_income: $400,000
+      -- salaries: $7,817,000
+      -- salary_base: $7,817,000
+      -- contracts_arm_length: $0
+      -- materials: $0
+      -- capital: $0
+      -- provincial_assistance: $398,500
+      -- other_assistance: $95,500
+    }
+  assertion (res.prescribed_proxy_amount - $4,299,350 <= $1 and $4,299,350 - res.prescribed_proxy_amount <= $1)
+  assertion (res.qualified_expenditures - $11,622,350 <= $1 and $11,622,350 - res.qualified_expenditures <= $1)
+  assertion (res.expenditure_limit - $0 <= $1 and $0 - res.expenditure_limit <= $1)
+  assertion (res.itc_enhanced - $0 <= $1 and $0 - res.itc_enhanced <= $1)
+  assertion (res.itc_basic - $1,743,352.50 <= $1 and $1,743,352.50 - res.itc_basic <= $1)
+  assertion (res.itc_total - $1,743,352.50 <= $1 and $1,743,352.50 - res.itc_total <= $1)
+  assertion (res.qualifying_income_limit - $0 <= $1 and $0 - res.qualifying_income_limit <= $1)
+  assertion (res.itc_refundable - $0 <= $1 and $0 - res.itc_refundable <= $1)
+  assertion not res.is_qualifying_corporation
+```
+
+```catala
+#[test]
+declaration scope SweepFederal059:
+  output res content Sred_federal.SredFederal
+
+scope SweepFederal059:
+  definition res equals
+    output of Sred_federal.SredFederal with {
+      -- tax_year_start: |2025-07-01|
+      -- days_in_tax_year: 357
+      -- is_ccpc: true
+      -- is_associated: false
+      -- prior_year_taxable_capital: $0
+      -- prior_year_taxable_income: $250,000
+      -- salaries: $67,000
+      -- salary_base: $56,950
+      -- contracts_arm_length: $0
+      -- materials: $206,500
+      -- capital: $0
+      -- provincial_assistance: $0
+      -- other_assistance: $0
+    }
+  assertion (res.prescribed_proxy_amount - $31,322.50 <= $1 and $31,322.50 - res.prescribed_proxy_amount <= $1)
+  assertion (res.qualified_expenditures - $304,822.50 <= $1 and $304,822.50 - res.qualified_expenditures <= $1)
+  assertion (res.expenditure_limit - $6,000,000 <= $1 and $6,000,000 - res.expenditure_limit <= $1)
+  assertion (res.itc_enhanced - $106,687.88 <= $1 and $106,687.88 - res.itc_enhanced <= $1)
+  assertion (res.itc_basic - $0 <= $1 and $0 - res.itc_basic <= $1)
+  assertion (res.itc_total - $106,687.88 <= $1 and $106,687.88 - res.itc_total <= $1)
+  assertion (res.qualifying_income_limit - $500,000 <= $1 and $500,000 - res.qualifying_income_limit <= $1)
+  assertion (res.itc_refundable - $106,687.88 <= $1 and $106,687.88 - res.itc_refundable <= $1)
+  assertion res.is_qualifying_corporation
+```
+
+```catala
+#[test]
+declaration scope SweepFederal060:
+  output res content Sred_federal.SredFederal
+
+scope SweepFederal060:
+  definition res equals
+    output of Sred_federal.SredFederal with {
+      -- tax_year_start: |2025-01-01|
+      -- days_in_tax_year: 365
+      -- is_ccpc: true
+      -- is_associated: false
+      -- prior_year_taxable_capital: $15,000,001
+      -- prior_year_taxable_income: $0
+      -- salaries: $7,059,000
+      -- salary_base: $7,059,000
+      -- contracts_arm_length: $0
+      -- materials: $0
+      -- capital: $0
+      -- provincial_assistance: $0
+      -- other_assistance: $0
+    }
+  assertion (res.prescribed_proxy_amount - $3,882,450 <= $1 and $3,882,450 - res.prescribed_proxy_amount <= $1)
+  assertion (res.qualified_expenditures - $10,941,450 <= $1 and $10,941,450 - res.qualified_expenditures <= $1)
+  assertion (res.expenditure_limit - $5,999,999.90 <= $1 and $5,999,999.90 - res.expenditure_limit <= $1)
+  assertion (res.itc_enhanced - $2,099,999.96 <= $1 and $2,099,999.96 - res.itc_enhanced <= $1)
+  assertion (res.itc_basic - $741,217.52 <= $1 and $741,217.52 - res.itc_basic <= $1)
+  assertion (res.itc_total - $2,841,217.48 <= $1 and $2,841,217.48 - res.itc_total <= $1)
+  assertion (res.qualifying_income_limit - $499,999.99 <= $1 and $499,999.99 - res.qualifying_income_limit <= $1)
+  assertion (res.itc_refundable - $2,396,486.97 <= $1 and $2,396,486.97 - res.itc_refundable <= $1)
+  assertion res.is_qualifying_corporation
+```
+
+```catala
+#[test]
+declaration scope SweepFederal061:
+  output res content Sred_federal.SredFederal
+
+scope SweepFederal061:
+  definition res equals
+    output of Sred_federal.SredFederal with {
+      -- tax_year_start: |2025-07-01|
+      -- days_in_tax_year: 364
+      -- is_ccpc: true
+      -- is_associated: false
+      -- prior_year_taxable_capital: $90,000,000
+      -- prior_year_taxable_income: $0
+      -- salaries: $5,697,000
+      -- salary_base: $5,697,000
+      -- contracts_arm_length: $0
+      -- materials: $0
+      -- capital: $0
+      -- provincial_assistance: $0
+      -- other_assistance: $0
+    }
+  assertion (res.prescribed_proxy_amount - $3,133,350 <= $1 and $3,133,350 - res.prescribed_proxy_amount <= $1)
+  assertion (res.qualified_expenditures - $8,830,350 <= $1 and $8,830,350 - res.qualified_expenditures <= $1)
+  assertion (res.expenditure_limit - $0 <= $1 and $0 - res.expenditure_limit <= $1)
+  assertion (res.itc_enhanced - $0 <= $1 and $0 - res.itc_enhanced <= $1)
+  assertion (res.itc_basic - $1,324,552.50 <= $1 and $1,324,552.50 - res.itc_basic <= $1)
+  assertion (res.itc_total - $1,324,552.50 <= $1 and $1,324,552.50 - res.itc_total <= $1)
+  assertion (res.qualifying_income_limit - $0 <= $1 and $0 - res.qualifying_income_limit <= $1)
+  assertion (res.itc_refundable - $529,821 <= $1 and $529,821 - res.itc_refundable <= $1)
+  assertion res.is_qualifying_corporation
+```
+
+```catala
+#[test]
+declaration scope SweepFederal062:
+  output res content Sred_federal.SredFederal
+
+scope SweepFederal062:
+  definition res equals
+    output of Sred_federal.SredFederal with {
+      -- tax_year_start: |2025-07-01|
+      -- days_in_tax_year: 200
+      -- is_ccpc: true
+      -- is_associated: false
+      -- prior_year_taxable_capital: $75,000,000
+      -- prior_year_taxable_income: $500,000
+      -- salaries: $4,914,000
+      -- salary_base: $4,176,900
+      -- contracts_arm_length: $971,000
+      -- materials: $87,500
+      -- capital: $0
+      -- provincial_assistance: $0
+      -- other_assistance: $0
+    }
+  assertion (res.prescribed_proxy_amount - $2,297,295 <= $1 and $2,297,295 - res.prescribed_proxy_amount <= $1)
+  assertion (res.qualified_expenditures - $8,075,595 <= $1 and $8,075,595 - res.qualified_expenditures <= $1)
+  assertion (res.expenditure_limit - $0 <= $1 and $0 - res.expenditure_limit <= $1)
+  assertion (res.itc_enhanced - $0 <= $1 and $0 - res.itc_enhanced <= $1)
+  assertion (res.itc_basic - $1,211,339.25 <= $1 and $1,211,339.25 - res.itc_basic <= $1)
+  assertion (res.itc_total - $1,211,339.25 <= $1 and $1,211,339.25 - res.itc_total <= $1)
+  assertion (res.qualifying_income_limit - $0 <= $1 and $0 - res.qualifying_income_limit <= $1)
+  assertion (res.itc_refundable - $0 <= $1 and $0 - res.itc_refundable <= $1)
+  assertion not res.is_qualifying_corporation
+```
+
+```catala
+#[test]
+declaration scope SweepFederal063:
+  output res content Sred_federal.SredFederal
+
+scope SweepFederal063:
+  definition res equals
+    output of Sred_federal.SredFederal with {
+      -- tax_year_start: |2025-01-01|
+      -- days_in_tax_year: 365
+      -- is_ccpc: true
+      -- is_associated: false
+      -- prior_year_taxable_capital: $74,999,999
+      -- prior_year_taxable_income: $900,000
+      -- salaries: $155,000
+      -- salary_base: $131,750
+      -- contracts_arm_length: $0
+      -- materials: $259,500
+      -- capital: $0
+      -- provincial_assistance: $0
+      -- other_assistance: $0
+    }
+  assertion (res.prescribed_proxy_amount - $72,462.50 <= $1 and $72,462.50 - res.prescribed_proxy_amount <= $1)
+  assertion (res.qualified_expenditures - $486,962.50 <= $1 and $486,962.50 - res.qualified_expenditures <= $1)
+  assertion (res.expenditure_limit - $0.10 <= $1 and $0.10 - res.expenditure_limit <= $1)
+  assertion (res.itc_enhanced - $0.04 <= $1 and $0.04 - res.itc_enhanced <= $1)
+  assertion (res.itc_basic - $73,044.36 <= $1 and $73,044.36 - res.itc_basic <= $1)
+  assertion (res.itc_total - $73,044.40 <= $1 and $73,044.40 - res.itc_total <= $1)
+  assertion (res.qualifying_income_limit - $0.01 <= $1 and $0.01 - res.qualifying_income_limit <= $1)
+  assertion (res.itc_refundable - $0.04 <= $1 and $0.04 - res.itc_refundable <= $1)
+  assertion not res.is_qualifying_corporation
+```
+
+```catala
+#[test]
+declaration scope SweepFederal064:
+  output res content Sred_federal.SredFederal
+
+scope SweepFederal064:
+  definition res equals
+    output of Sred_federal.SredFederal with {
+      -- tax_year_start: |2026-01-01|
+      -- days_in_tax_year: 365
+      -- is_ccpc: false
+      -- is_associated: false
+      -- prior_year_taxable_capital: $90,000,000
+      -- prior_year_taxable_income: $900,000
+      -- salaries: $174,000
+      -- salary_base: $174,000
+      -- contracts_arm_length: $562,000
+      -- materials: $0
+      -- capital: $0
+      -- provincial_assistance: $498,750
+      -- other_assistance: $0
+    }
+  assertion (res.prescribed_proxy_amount - $95,700 <= $1 and $95,700 - res.prescribed_proxy_amount <= $1)
+  assertion (res.qualified_expenditures - $220,550 <= $1 and $220,550 - res.qualified_expenditures <= $1)
+  assertion (res.expenditure_limit - $0 <= $1 and $0 - res.expenditure_limit <= $1)
+  assertion (res.itc_enhanced - $0 <= $1 and $0 - res.itc_enhanced <= $1)
+  assertion (res.itc_basic - $33,082.50 <= $1 and $33,082.50 - res.itc_basic <= $1)
+  assertion (res.itc_total - $33,082.50 <= $1 and $33,082.50 - res.itc_total <= $1)
+  assertion (res.qualifying_income_limit - $0 <= $1 and $0 - res.qualifying_income_limit <= $1)
+  assertion (res.itc_refundable - $0 <= $1 and $0 - res.itc_refundable <= $1)
+  assertion not res.is_qualifying_corporation
+```
+
+```catala
+#[test]
+declaration scope SweepFederal065:
+  output res content Sred_federal.SredFederal
+
+scope SweepFederal065:
+  definition res equals
+    output of Sred_federal.SredFederal with {
+      -- tax_year_start: |2025-01-01|
+      -- days_in_tax_year: 365
+      -- is_ccpc: true
+      -- is_associated: false
+      -- prior_year_taxable_capital: $30,000,000
+      -- prior_year_taxable_income: $500,001
+      -- salaries: $307,000
+      -- salary_base: $260,950
+      -- contracts_arm_length: $468,000
+      -- materials: $0
+      -- capital: $0
+      -- provincial_assistance: $0
+      -- other_assistance: $96,000
+    }
+  assertion (res.prescribed_proxy_amount - $143,522.50 <= $1 and $143,522.50 - res.prescribed_proxy_amount <= $1)
+  assertion (res.qualified_expenditures - $728,922.50 <= $1 and $728,922.50 - res.qualified_expenditures <= $1)
+  assertion (res.expenditure_limit - $4,500,000 <= $1 and $4,500,000 - res.expenditure_limit <= $1)
+  assertion (res.itc_enhanced - $255,122.88 <= $1 and $255,122.88 - res.itc_enhanced <= $1)
+  assertion (res.itc_basic - $0 <= $1 and $0 - res.itc_basic <= $1)
+  assertion (res.itc_total - $255,122.88 <= $1 and $255,122.88 - res.itc_total <= $1)
+  assertion (res.qualifying_income_limit - $375,000 <= $1 and $375,000 - res.qualifying_income_limit <= $1)
+  assertion (res.itc_refundable - $255,122.88 <= $1 and $255,122.88 - res.itc_refundable <= $1)
+  assertion not res.is_qualifying_corporation
+```
+
+```catala
+#[test]
+declaration scope SweepFederal066:
+  output res content Sred_federal.SredFederal
+
+scope SweepFederal066:
+  definition res equals
+    output of Sred_federal.SredFederal with {
+      -- tax_year_start: |2026-10-01|
+      -- days_in_tax_year: 364
+      -- is_ccpc: true
+      -- is_associated: false
+      -- prior_year_taxable_capital: $15,000,000
+      -- prior_year_taxable_income: $100,000
+      -- salaries: $273,000
+      -- salary_base: $273,000
+      -- contracts_arm_length: $0
+      -- materials: $0
+      -- capital: $0
+      -- provincial_assistance: $0
+      -- other_assistance: $0
+    }
+  assertion (res.prescribed_proxy_amount - $150,150 <= $1 and $150,150 - res.prescribed_proxy_amount <= $1)
+  assertion (res.qualified_expenditures - $423,150 <= $1 and $423,150 - res.qualified_expenditures <= $1)
+  assertion (res.expenditure_limit - $6,000,000 <= $1 and $6,000,000 - res.expenditure_limit <= $1)
+  assertion (res.itc_enhanced - $148,102.50 <= $1 and $148,102.50 - res.itc_enhanced <= $1)
+  assertion (res.itc_basic - $0 <= $1 and $0 - res.itc_basic <= $1)
+  assertion (res.itc_total - $148,102.50 <= $1 and $148,102.50 - res.itc_total <= $1)
+  assertion (res.qualifying_income_limit - $500,000 <= $1 and $500,000 - res.qualifying_income_limit <= $1)
+  assertion (res.itc_refundable - $148,102.50 <= $1 and $148,102.50 - res.itc_refundable <= $1)
+  assertion res.is_qualifying_corporation
+```
+
+```catala
+#[test]
+declaration scope SweepFederal067:
+  output res content Sred_federal.SredFederal
+
+scope SweepFederal067:
+  definition res equals
+    output of Sred_federal.SredFederal with {
+      -- tax_year_start: |2026-01-01|
+      -- days_in_tax_year: 357
+      -- is_ccpc: true
+      -- is_associated: false
+      -- prior_year_taxable_capital: $45,000,000
+      -- prior_year_taxable_income: $500,000
+      -- salaries: $7,923,000
+      -- salary_base: $4,753,800
+      -- contracts_arm_length: $0
+      -- materials: $0
+      -- capital: $0
+      -- provincial_assistance: $491,000
+      -- other_assistance: $0
+    }
+  assertion (res.prescribed_proxy_amount - $2,614,590 <= $1 and $2,614,590 - res.prescribed_proxy_amount <= $1)
+  assertion (res.qualified_expenditures - $10,046,590 <= $1 and $10,046,590 - res.qualified_expenditures <= $1)
+  assertion (res.expenditure_limit - $3,000,000 <= $1 and $3,000,000 - res.expenditure_limit <= $1)
+  assertion (res.itc_enhanced - $1,050,000 <= $1 and $1,050,000 - res.itc_enhanced <= $1)
+  assertion (res.itc_basic - $1,056,988.50 <= $1 and $1,056,988.50 - res.itc_basic <= $1)
+  assertion (res.itc_total - $2,106,988.50 <= $1 and $2,106,988.50 - res.itc_total <= $1)
+  assertion (res.qualifying_income_limit - $250,000 <= $1 and $250,000 - res.qualifying_income_limit <= $1)
+  assertion (res.itc_refundable - $1,050,000 <= $1 and $1,050,000 - res.itc_refundable <= $1)
+  assertion not res.is_qualifying_corporation
+```
+
+```catala
+#[test]
+declaration scope SweepFederal068:
+  output res content Sred_federal.SredFederal
+
+scope SweepFederal068:
+  definition res equals
+    output of Sred_federal.SredFederal with {
+      -- tax_year_start: |2026-01-01|
+      -- days_in_tax_year: 364
+      -- is_ccpc: true
+      -- is_associated: false
+      -- prior_year_taxable_capital: $30,000,000
+      -- prior_year_taxable_income: $500,001
+      -- salaries: $23,000
+      -- salary_base: $13,800
+      -- contracts_arm_length: $1,487,000
+      -- materials: $0
+      -- capital: $0
+      -- provincial_assistance: $444,250
+      -- other_assistance: $127,000
+    }
+  assertion (res.prescribed_proxy_amount - $7,590 <= $1 and $7,590 - res.prescribed_proxy_amount <= $1)
+  assertion (res.qualified_expenditures - $648,940 <= $1 and $648,940 - res.qualified_expenditures <= $1)
+  assertion (res.expenditure_limit - $4,500,000 <= $1 and $4,500,000 - res.expenditure_limit <= $1)
+  assertion (res.itc_enhanced - $227,129 <= $1 and $227,129 - res.itc_enhanced <= $1)
+  assertion (res.itc_basic - $0 <= $1 and $0 - res.itc_basic <= $1)
+  assertion (res.itc_total - $227,129 <= $1 and $227,129 - res.itc_total <= $1)
+  assertion (res.qualifying_income_limit - $375,000 <= $1 and $375,000 - res.qualifying_income_limit <= $1)
+  assertion (res.itc_refundable - $227,129 <= $1 and $227,129 - res.itc_refundable <= $1)
+  assertion not res.is_qualifying_corporation
+```
+
+```catala
+#[test]
+declaration scope SweepFederal069:
+  output res content Sred_federal.SredFederal
+
+scope SweepFederal069:
+  definition res equals
+    output of Sred_federal.SredFederal with {
+      -- tax_year_start: |2026-10-01|
+      -- days_in_tax_year: 357
+      -- is_ccpc: true
+      -- is_associated: false
+      -- prior_year_taxable_capital: $15,000,001
+      -- prior_year_taxable_income: $0
+      -- salaries: $22,000
+      -- salary_base: $22,000
+      -- contracts_arm_length: $1,108,000
+      -- materials: $0
+      -- capital: $0
+      -- provincial_assistance: $527,250
+      -- other_assistance: $83,500
+    }
+  assertion (res.prescribed_proxy_amount - $12,100 <= $1 and $12,100 - res.prescribed_proxy_amount <= $1)
+  assertion (res.qualified_expenditures - $309,750 <= $1 and $309,750 - res.qualified_expenditures <= $1)
+  assertion (res.expenditure_limit - $5,999,999.90 <= $1 and $5,999,999.90 - res.expenditure_limit <= $1)
+  assertion (res.itc_enhanced - $108,412.50 <= $1 and $108,412.50 - res.itc_enhanced <= $1)
+  assertion (res.itc_basic - $0 <= $1 and $0 - res.itc_basic <= $1)
+  assertion (res.itc_total - $108,412.50 <= $1 and $108,412.50 - res.itc_total <= $1)
+  assertion (res.qualifying_income_limit - $499,999.99 <= $1 and $499,999.99 - res.qualifying_income_limit <= $1)
+  assertion (res.itc_refundable - $108,412.50 <= $1 and $108,412.50 - res.itc_refundable <= $1)
+  assertion res.is_qualifying_corporation
+```
+
+```catala
+#[test]
+declaration scope SweepFederal070:
+  output res content Sred_federal.SredFederal
+
+scope SweepFederal070:
+  definition res equals
+    output of Sred_federal.SredFederal with {
+      -- tax_year_start: |2026-01-01|
+      -- days_in_tax_year: 365
+      -- is_ccpc: true
+      -- is_associated: false
+      -- prior_year_taxable_capital: $0
+      -- prior_year_taxable_income: $0
+      -- salaries: $2,000
+      -- salary_base: $1,200
+      -- contracts_arm_length: $814,000
+      -- materials: $0
+      -- capital: $0
+      -- provincial_assistance: $496,500
+      -- other_assistance: $0
+    }
+  assertion (res.prescribed_proxy_amount - $660 <= $1 and $660 - res.prescribed_proxy_amount <= $1)
+  assertion (res.qualified_expenditures - $157,360 <= $1 and $157,360 - res.qualified_expenditures <= $1)
+  assertion (res.expenditure_limit - $6,000,000 <= $1 and $6,000,000 - res.expenditure_limit <= $1)
+  assertion (res.itc_enhanced - $55,076 <= $1 and $55,076 - res.itc_enhanced <= $1)
+  assertion (res.itc_basic - $0 <= $1 and $0 - res.itc_basic <= $1)
+  assertion (res.itc_total - $55,076 <= $1 and $55,076 - res.itc_total <= $1)
+  assertion (res.qualifying_income_limit - $500,000 <= $1 and $500,000 - res.qualifying_income_limit <= $1)
+  assertion (res.itc_refundable - $55,076 <= $1 and $55,076 - res.itc_refundable <= $1)
+  assertion res.is_qualifying_corporation
+```
+
+```catala
+#[test]
+declaration scope SweepFederal071:
+  output res content Sred_federal.SredFederal
+
+scope SweepFederal071:
+  definition res equals
+    output of Sred_federal.SredFederal with {
+      -- tax_year_start: |2026-01-01|
+      -- days_in_tax_year: 356
+      -- is_ccpc: true
+      -- is_associated: false
+      -- prior_year_taxable_capital: $90,000,000
+      -- prior_year_taxable_income: $100,000
+      -- salaries: $1,536,000
+      -- salary_base: $1,536,000
+      -- contracts_arm_length: $0
+      -- materials: $0
+      -- capital: $0
+      -- provincial_assistance: $0
+      -- other_assistance: $197,000
+    }
+  assertion (res.prescribed_proxy_amount - $844,800 <= $1 and $844,800 - res.prescribed_proxy_amount <= $1)
+  assertion (res.qualified_expenditures - $2,183,800 <= $1 and $2,183,800 - res.qualified_expenditures <= $1)
+  assertion (res.expenditure_limit - $0 <= $1 and $0 - res.expenditure_limit <= $1)
+  assertion (res.itc_enhanced - $0 <= $1 and $0 - res.itc_enhanced <= $1)
+  assertion (res.itc_basic - $327,570 <= $1 and $327,570 - res.itc_basic <= $1)
+  assertion (res.itc_total - $327,570 <= $1 and $327,570 - res.itc_total <= $1)
+  assertion (res.qualifying_income_limit - $0 <= $1 and $0 - res.qualifying_income_limit <= $1)
+  assertion (res.itc_refundable - $0 <= $1 and $0 - res.itc_refundable <= $1)
+  assertion not res.is_qualifying_corporation
+```
+
+```catala
+#[test]
+declaration scope SweepFederal072:
+  output res content Sred_federal.SredFederal
+
+scope SweepFederal072:
+  definition res equals
+    output of Sred_federal.SredFederal with {
+      -- tax_year_start: |2025-07-01|
+      -- days_in_tax_year: 365
+      -- is_ccpc: true
+      -- is_associated: false
+      -- prior_year_taxable_capital: $15,000,000
+      -- prior_year_taxable_income: $900,000
+      -- salaries: $3,331,000
+      -- salary_base: $3,331,000
+      -- contracts_arm_length: $0
+      -- materials: $80,500
+      -- capital: $0
+      -- provincial_assistance: $0
+      -- other_assistance: $0
+    }
+  assertion (res.prescribed_proxy_amount - $1,832,050 <= $1 and $1,832,050 - res.prescribed_proxy_amount <= $1)
+  assertion (res.qualified_expenditures - $5,243,550 <= $1 and $5,243,550 - res.qualified_expenditures <= $1)
+  assertion (res.expenditure_limit - $6,000,000 <= $1 and $6,000,000 - res.expenditure_limit <= $1)
+  assertion (res.itc_enhanced - $1,835,242.50 <= $1 and $1,835,242.50 - res.itc_enhanced <= $1)
+  assertion (res.itc_basic - $0 <= $1 and $0 - res.itc_basic <= $1)
+  assertion (res.itc_total - $1,835,242.50 <= $1 and $1,835,242.50 - res.itc_total <= $1)
+  assertion (res.qualifying_income_limit - $500,000 <= $1 and $500,000 - res.qualifying_income_limit <= $1)
+  assertion (res.itc_refundable - $1,835,242.50 <= $1 and $1,835,242.50 - res.itc_refundable <= $1)
+  assertion not res.is_qualifying_corporation
+```
+
+```catala
+#[test]
+declaration scope SweepFederal073:
+  output res content Sred_federal.SredFederal
+
+scope SweepFederal073:
+  definition res equals
+    output of Sred_federal.SredFederal with {
+      -- tax_year_start: |2025-01-01|
+      -- days_in_tax_year: 364
+      -- is_ccpc: false
+      -- is_associated: false
+      -- prior_year_taxable_capital: $30,000,000
+      -- prior_year_taxable_income: $500,001
+      -- salaries: $194,000
+      -- salary_base: $194,000
+      -- contracts_arm_length: $0
+      -- materials: $0
+      -- capital: $0
+      -- provincial_assistance: $0
+      -- other_assistance: $0
+    }
+  assertion (res.prescribed_proxy_amount - $106,700 <= $1 and $106,700 - res.prescribed_proxy_amount <= $1)
+  assertion (res.qualified_expenditures - $300,700 <= $1 and $300,700 - res.qualified_expenditures <= $1)
+  assertion (res.expenditure_limit - $0 <= $1 and $0 - res.expenditure_limit <= $1)
+  assertion (res.itc_enhanced - $0 <= $1 and $0 - res.itc_enhanced <= $1)
+  assertion (res.itc_basic - $45,105 <= $1 and $45,105 - res.itc_basic <= $1)
+  assertion (res.itc_total - $45,105 <= $1 and $45,105 - res.itc_total <= $1)
+  assertion (res.qualifying_income_limit - $375,000 <= $1 and $375,000 - res.qualifying_income_limit <= $1)
+  assertion (res.itc_refundable - $0 <= $1 and $0 - res.itc_refundable <= $1)
+  assertion not res.is_qualifying_corporation
+```
+
+```catala
+#[test]
+declaration scope SweepFederal074:
+  output res content Sred_federal.SredFederal
+
+scope SweepFederal074:
+  definition res equals
+    output of Sred_federal.SredFederal with {
+      -- tax_year_start: |2026-10-01|
+      -- days_in_tax_year: 365
+      -- is_ccpc: true
+      -- is_associated: false
+      -- prior_year_taxable_capital: $15,000,001
+      -- prior_year_taxable_income: $500,001
+      -- salaries: $2,801,000
+      -- salary_base: $2,801,000
+      -- contracts_arm_length: $0
+      -- materials: $79,000
+      -- capital: $0
+      -- provincial_assistance: $0
+      -- other_assistance: $0
+    }
+  assertion (res.prescribed_proxy_amount - $1,540,550 <= $1 and $1,540,550 - res.prescribed_proxy_amount <= $1)
+  assertion (res.qualified_expenditures - $4,420,550 <= $1 and $4,420,550 - res.qualified_expenditures <= $1)
+  assertion (res.expenditure_limit - $5,999,999.90 <= $1 and $5,999,999.90 - res.expenditure_limit <= $1)
+  assertion (res.itc_enhanced - $1,547,192.50 <= $1 and $1,547,192.50 - res.itc_enhanced <= $1)
+  assertion (res.itc_basic - $0 <= $1 and $0 - res.itc_basic <= $1)
+  assertion (res.itc_total - $1,547,192.50 <= $1 and $1,547,192.50 - res.itc_total <= $1)
+  assertion (res.qualifying_income_limit - $499,999.99 <= $1 and $499,999.99 - res.qualifying_income_limit <= $1)
+  assertion (res.itc_refundable - $1,547,192.50 <= $1 and $1,547,192.50 - res.itc_refundable <= $1)
+  assertion not res.is_qualifying_corporation
+```
+
+```catala
+#[test]
+declaration scope SweepFederal075:
+  output res content Sred_federal.SredFederal
+
+scope SweepFederal075:
+  definition res equals
+    output of Sred_federal.SredFederal with {
+      -- tax_year_start: |2026-10-01|
+      -- days_in_tax_year: 200
+      -- is_ccpc: true
+      -- is_associated: false
+      -- prior_year_taxable_capital: $0
+      -- prior_year_taxable_income: $500,000
+      -- salaries: $949,000
+      -- salary_base: $569,400
+      -- contracts_arm_length: $0
+      -- materials: $0
+      -- capital: $0
+      -- provincial_assistance: $222,000
+      -- other_assistance: $0
+    }
+  assertion (res.prescribed_proxy_amount - $313,170 <= $1 and $313,170 - res.prescribed_proxy_amount <= $1)
+  assertion (res.qualified_expenditures - $1,040,170 <= $1 and $1,040,170 - res.qualified_expenditures <= $1)
+  assertion (res.expenditure_limit - $3,287,671.23 <= $1 and $3,287,671.23 - res.expenditure_limit <= $1)
+  assertion (res.itc_enhanced - $364,059.50 <= $1 and $364,059.50 - res.itc_enhanced <= $1)
+  assertion (res.itc_basic - $0 <= $1 and $0 - res.itc_basic <= $1)
+  assertion (res.itc_total - $364,059.50 <= $1 and $364,059.50 - res.itc_total <= $1)
+  assertion (res.qualifying_income_limit - $500,000 <= $1 and $500,000 - res.qualifying_income_limit <= $1)
+  assertion (res.itc_refundable - $364,059.50 <= $1 and $364,059.50 - res.itc_refundable <= $1)
+  assertion res.is_qualifying_corporation
+```
+
+```catala
+#[test]
+declaration scope SweepFederal076:
+  output res content Sred_federal.SredFederal
+
+scope SweepFederal076:
+  definition res equals
+    output of Sred_federal.SredFederal with {
+      -- tax_year_start: |2026-10-01|
+      -- days_in_tax_year: 365
+      -- is_ccpc: true
+      -- is_associated: false
+      -- prior_year_taxable_capital: $0
+      -- prior_year_taxable_income: $100,000
+      -- salaries: $83,000
+      -- salary_base: $49,800
+      -- contracts_arm_length: $0
+      -- materials: $172,500
+      -- capital: $0
+      -- provincial_assistance: $0
+      -- other_assistance: $115,000
+    }
+  assertion (res.prescribed_proxy_amount - $27,390 <= $1 and $27,390 - res.prescribed_proxy_amount <= $1)
+  assertion (res.qualified_expenditures - $167,890 <= $1 and $167,890 - res.qualified_expenditures <= $1)
+  assertion (res.expenditure_limit - $6,000,000 <= $1 and $6,000,000 - res.expenditure_limit <= $1)
+  assertion (res.itc_enhanced - $58,761.50 <= $1 and $58,761.50 - res.itc_enhanced <= $1)
+  assertion (res.itc_basic - $0 <= $1 and $0 - res.itc_basic <= $1)
+  assertion (res.itc_total - $58,761.50 <= $1 and $58,761.50 - res.itc_total <= $1)
+  assertion (res.qualifying_income_limit - $500,000 <= $1 and $500,000 - res.qualifying_income_limit <= $1)
+  assertion (res.itc_refundable - $58,761.50 <= $1 and $58,761.50 - res.itc_refundable <= $1)
+  assertion res.is_qualifying_corporation
+```
+
+```catala
+#[test]
+declaration scope SweepFederal077:
+  output res content Sred_federal.SredFederal
+
+scope SweepFederal077:
+  definition res equals
+    output of Sred_federal.SredFederal with {
+      -- tax_year_start: |2026-01-01|
+      -- days_in_tax_year: 357
+      -- is_ccpc: true
+      -- is_associated: false
+      -- prior_year_taxable_capital: $52,500,000
+      -- prior_year_taxable_income: $0
+      -- salaries: $6,091,000
+      -- salary_base: $5,177,350
+      -- contracts_arm_length: $0
+      -- materials: $0
+      -- capital: $0
+      -- provincial_assistance: $0
+      -- other_assistance: $0
+    }
+  assertion (res.prescribed_proxy_amount - $2,847,542.50 <= $1 and $2,847,542.50 - res.prescribed_proxy_amount <= $1)
+  assertion (res.qualified_expenditures - $8,938,542.50 <= $1 and $8,938,542.50 - res.qualified_expenditures <= $1)
+  assertion (res.expenditure_limit - $2,250,000 <= $1 and $2,250,000 - res.expenditure_limit <= $1)
+  assertion (res.itc_enhanced - $787,500 <= $1 and $787,500 - res.itc_enhanced <= $1)
+  assertion (res.itc_basic - $1,003,281.38 <= $1 and $1,003,281.38 - res.itc_basic <= $1)
+  assertion (res.itc_total - $1,790,781.38 <= $1 and $1,790,781.38 - res.itc_total <= $1)
+  assertion (res.qualifying_income_limit - $187,500 <= $1 and $187,500 - res.qualifying_income_limit <= $1)
+  assertion (res.itc_refundable - $1,188,812.55 <= $1 and $1,188,812.55 - res.itc_refundable <= $1)
+  assertion res.is_qualifying_corporation
+```
+
+```catala
+#[test]
+declaration scope SweepFederal078:
+  output res content Sred_federal.SredFederal
+
+scope SweepFederal078:
+  definition res equals
+    output of Sred_federal.SredFederal with {
+      -- tax_year_start: |2026-01-01|
+      -- days_in_tax_year: 371
+      -- is_ccpc: true
+      -- is_associated: false
+      -- prior_year_taxable_capital: $90,000,000
+      -- prior_year_taxable_income: $0
+      -- salaries: $7,204,000
+      -- salary_base: $4,322,400
+      -- contracts_arm_length: $0
+      -- materials: $0
+      -- capital: $0
+      -- provincial_assistance: $367,000
+      -- other_assistance: $0
+    }
+  assertion (res.prescribed_proxy_amount - $2,377,320 <= $1 and $2,377,320 - res.prescribed_proxy_amount <= $1)
+  assertion (res.qualified_expenditures - $9,214,320 <= $1 and $9,214,320 - res.qualified_expenditures <= $1)
+  assertion (res.expenditure_limit - $0 <= $1 and $0 - res.expenditure_limit <= $1)
+  assertion (res.itc_enhanced - $0 <= $1 and $0 - res.itc_enhanced <= $1)
+  assertion (res.itc_basic - $1,382,148 <= $1 and $1,382,148 - res.itc_basic <= $1)
+  assertion (res.itc_total - $1,382,148 <= $1 and $1,382,148 - res.itc_total <= $1)
+  assertion (res.qualifying_income_limit - $0 <= $1 and $0 - res.qualifying_income_limit <= $1)
+  assertion (res.itc_refundable - $552,859.20 <= $1 and $552,859.20 - res.itc_refundable <= $1)
+  assertion res.is_qualifying_corporation
+```
+
+```catala
+#[test]
+declaration scope SweepFederal079:
+  output res content Sred_federal.SredFederal
+
+scope SweepFederal079:
+  definition res equals
+    output of Sred_federal.SredFederal with {
+      -- tax_year_start: |2025-07-01|
+      -- days_in_tax_year: 357
+      -- is_ccpc: true
+      -- is_associated: false
+      -- prior_year_taxable_capital: $75,000,000
+      -- prior_year_taxable_income: $0
+      -- salaries: $2,853,000
+      -- salary_base: $1,711,800
+      -- contracts_arm_length: $614,000
+      -- materials: $0
+      -- capital: $0
+      -- provincial_assistance: $0
+      -- other_assistance: $0
+    }
+  assertion (res.prescribed_proxy_amount - $941,490 <= $1 and $941,490 - res.prescribed_proxy_amount <= $1)
+  assertion (res.qualified_expenditures - $4,285,690 <= $1 and $4,285,690 - res.qualified_expenditures <= $1)
+  assertion (res.expenditure_limit - $0 <= $1 and $0 - res.expenditure_limit <= $1)
+  assertion (res.itc_enhanced - $0 <= $1 and $0 - res.itc_enhanced <= $1)
+  assertion (res.itc_basic - $642,853.50 <= $1 and $642,853.50 - res.itc_basic <= $1)
+  assertion (res.itc_total - $642,853.50 <= $1 and $642,853.50 - res.itc_total <= $1)
+  assertion (res.qualifying_income_limit - $0 <= $1 and $0 - res.qualifying_income_limit <= $1)
+  assertion (res.itc_refundable - $257,141.40 <= $1 and $257,141.40 - res.itc_refundable <= $1)
+  assertion res.is_qualifying_corporation
+```
+
+```catala
+#[test]
+declaration scope SweepFederal080:
+  output res content Sred_federal.SredFederal
+
+scope SweepFederal080:
+  definition res equals
+    output of Sred_federal.SredFederal with {
+      -- tax_year_start: |2026-10-01|
+      -- days_in_tax_year: 357
+      -- is_ccpc: true
+      -- is_associated: false
+      -- prior_year_taxable_capital: $71,000,000
+      -- prior_year_taxable_income: $250,000
+      -- salaries: $373,000
+      -- salary_base: $223,800
+      -- contracts_arm_length: $0
+      -- materials: $212,500
+      -- capital: $0
+      -- provincial_assistance: $0
+      -- other_assistance: $0
+    }
+  assertion (res.prescribed_proxy_amount - $123,090 <= $1 and $123,090 - res.prescribed_proxy_amount <= $1)
+  assertion (res.qualified_expenditures - $708,590 <= $1 and $708,590 - res.qualified_expenditures <= $1)
+  assertion (res.expenditure_limit - $400,000 <= $1 and $400,000 - res.expenditure_limit <= $1)
+  assertion (res.itc_enhanced - $140,000 <= $1 and $140,000 - res.itc_enhanced <= $1)
+  assertion (res.itc_basic - $46,288.50 <= $1 and $46,288.50 - res.itc_basic <= $1)
+  assertion (res.itc_total - $186,288.50 <= $1 and $186,288.50 - res.itc_total <= $1)
+  assertion (res.qualifying_income_limit - $33,333.33 <= $1 and $33,333.33 - res.qualifying_income_limit <= $1)
+  assertion (res.itc_refundable - $140,000 <= $1 and $140,000 - res.itc_refundable <= $1)
+  assertion not res.is_qualifying_corporation
+```
+
+```catala
+#[test]
+declaration scope SweepFederal081:
+  output res content Sred_federal.SredFederal
+
+scope SweepFederal081:
+  definition res equals
+    output of Sred_federal.SredFederal with {
+      -- tax_year_start: |2026-10-01|
+      -- days_in_tax_year: 365
+      -- is_ccpc: false
+      -- is_associated: false
+      -- prior_year_taxable_capital: $0
+      -- prior_year_taxable_income: $100,000
+      -- salaries: $4,762,000
+      -- salary_base: $4,047,700
+      -- contracts_arm_length: $0
+      -- materials: $0
+      -- capital: $0
+      -- provincial_assistance: $514,500
+      -- other_assistance: $0
+    }
+  assertion (res.prescribed_proxy_amount - $2,226,235 <= $1 and $2,226,235 - res.prescribed_proxy_amount <= $1)
+  assertion (res.qualified_expenditures - $6,473,735 <= $1 and $6,473,735 - res.qualified_expenditures <= $1)
+  assertion (res.expenditure_limit - $0 <= $1 and $0 - res.expenditure_limit <= $1)
+  assertion (res.itc_enhanced - $0 <= $1 and $0 - res.itc_enhanced <= $1)
+  assertion (res.itc_basic - $971,060.25 <= $1 and $971,060.25 - res.itc_basic <= $1)
+  assertion (res.itc_total - $971,060.25 <= $1 and $971,060.25 - res.itc_total <= $1)
+  assertion (res.qualifying_income_limit - $500,000 <= $1 and $500,000 - res.qualifying_income_limit <= $1)
+  assertion (res.itc_refundable - $0 <= $1 and $0 - res.itc_refundable <= $1)
+  assertion not res.is_qualifying_corporation
+```
+
+```catala
+#[test]
+declaration scope SweepFederal082:
+  output res content Sred_federal.SredFederal
+
+scope SweepFederal082:
+  definition res equals
+    output of Sred_federal.SredFederal with {
+      -- tax_year_start: |2026-01-01|
+      -- days_in_tax_year: 90
+      -- is_ccpc: true
+      -- is_associated: false
+      -- prior_year_taxable_capital: $0
+      -- prior_year_taxable_income: $0
+      -- salaries: $334,000
+      -- salary_base: $334,000
+      -- contracts_arm_length: $84,000
+      -- materials: $0
+      -- capital: $0
+      -- provincial_assistance: $0
+      -- other_assistance: $0
+    }
+  assertion (res.prescribed_proxy_amount - $183,700 <= $1 and $183,700 - res.prescribed_proxy_amount <= $1)
+  assertion (res.qualified_expenditures - $584,900 <= $1 and $584,900 - res.qualified_expenditures <= $1)
+  assertion (res.expenditure_limit - $1,479,452.05 <= $1 and $1,479,452.05 - res.expenditure_limit <= $1)
+  assertion (res.itc_enhanced - $204,715 <= $1 and $204,715 - res.itc_enhanced <= $1)
+  assertion (res.itc_basic - $0 <= $1 and $0 - res.itc_basic <= $1)
+  assertion (res.itc_total - $204,715 <= $1 and $204,715 - res.itc_total <= $1)
+  assertion (res.qualifying_income_limit - $500,000 <= $1 and $500,000 - res.qualifying_income_limit <= $1)
+  assertion (res.itc_refundable - $204,715 <= $1 and $204,715 - res.itc_refundable <= $1)
+  assertion res.is_qualifying_corporation
+```
+
+```catala
+#[test]
+declaration scope SweepFederal083:
+  output res content Sred_federal.SredFederal
+
+scope SweepFederal083:
+  definition res equals
+    output of Sred_federal.SredFederal with {
+      -- tax_year_start: |2026-01-01|
+      -- days_in_tax_year: 365
+      -- is_ccpc: true
+      -- is_associated: false
+      -- prior_year_taxable_capital: $75,000,000
+      -- prior_year_taxable_income: $400,000
+      -- salaries: $3,949,000
+      -- salary_base: $3,356,650
+      -- contracts_arm_length: $0
+      -- materials: $0
+      -- capital: $0
+      -- provincial_assistance: $0
+      -- other_assistance: $0
+    }
+  assertion (res.prescribed_proxy_amount - $1,846,157.50 <= $1 and $1,846,157.50 - res.prescribed_proxy_amount <= $1)
+  assertion (res.qualified_expenditures - $5,795,157.50 <= $1 and $5,795,157.50 - res.qualified_expenditures <= $1)
+  assertion (res.expenditure_limit - $0 <= $1 and $0 - res.expenditure_limit <= $1)
+  assertion (res.itc_enhanced - $0 <= $1 and $0 - res.itc_enhanced <= $1)
+  assertion (res.itc_basic - $869,273.62 <= $1 and $869,273.62 - res.itc_basic <= $1)
+  assertion (res.itc_total - $869,273.62 <= $1 and $869,273.62 - res.itc_total <= $1)
+  assertion (res.qualifying_income_limit - $0 <= $1 and $0 - res.qualifying_income_limit <= $1)
+  assertion (res.itc_refundable - $0 <= $1 and $0 - res.itc_refundable <= $1)
+  assertion not res.is_qualifying_corporation
+```
+
+```catala
+#[test]
+declaration scope SweepFederal084:
+  output res content Sred_federal.SredFederal
+
+scope SweepFederal084:
+  definition res equals
+    output of Sred_federal.SredFederal with {
+      -- tax_year_start: |2025-01-01|
+      -- days_in_tax_year: 365
+      -- is_ccpc: true
+      -- is_associated: false
+      -- prior_year_taxable_capital: $45,000,000
+      -- prior_year_taxable_income: $400,000
+      -- salaries: $159,000
+      -- salary_base: $95,400
+      -- contracts_arm_length: $0
+      -- materials: $0
+      -- capital: $0
+      -- provincial_assistance: $0
+      -- other_assistance: $0
+    }
+  assertion (res.prescribed_proxy_amount - $52,470 <= $1 and $52,470 - res.prescribed_proxy_amount <= $1)
+  assertion (res.qualified_expenditures - $211,470 <= $1 and $211,470 - res.qualified_expenditures <= $1)
+  assertion (res.expenditure_limit - $3,000,000 <= $1 and $3,000,000 - res.expenditure_limit <= $1)
+  assertion (res.itc_enhanced - $74,014.50 <= $1 and $74,014.50 - res.itc_enhanced <= $1)
+  assertion (res.itc_basic - $0 <= $1 and $0 - res.itc_basic <= $1)
+  assertion (res.itc_total - $74,014.50 <= $1 and $74,014.50 - res.itc_total <= $1)
+  assertion (res.qualifying_income_limit - $250,000 <= $1 and $250,000 - res.qualifying_income_limit <= $1)
+  assertion (res.itc_refundable - $74,014.50 <= $1 and $74,014.50 - res.itc_refundable <= $1)
+  assertion not res.is_qualifying_corporation
+```
+
+```catala
+#[test]
+declaration scope SweepFederal085:
+  output res content Sred_federal.SredFederal
+
+scope SweepFederal085:
+  definition res equals
+    output of Sred_federal.SredFederal with {
+      -- tax_year_start: |2025-01-01|
+      -- days_in_tax_year: 90
+      -- is_ccpc: true
+      -- is_associated: false
+      -- prior_year_taxable_capital: $45,000,000
+      -- prior_year_taxable_income: $250,000
+      -- salaries: $142,000
+      -- salary_base: $142,000
+      -- contracts_arm_length: $1,181,000
+      -- materials: $0
+      -- capital: $0
+      -- provincial_assistance: $333,250
+      -- other_assistance: $87,500
+    }
+  assertion (res.prescribed_proxy_amount - $78,100 <= $1 and $78,100 - res.prescribed_proxy_amount <= $1)
+  assertion (res.qualified_expenditures - $744,150 <= $1 and $744,150 - res.qualified_expenditures <= $1)
+  assertion (res.expenditure_limit - $739,726.03 <= $1 and $739,726.03 - res.expenditure_limit <= $1)
+  assertion (res.itc_enhanced - $258,904.11 <= $1 and $258,904.11 - res.itc_enhanced <= $1)
+  assertion (res.itc_basic - $663.60 <= $1 and $663.60 - res.itc_basic <= $1)
+  assertion (res.itc_total - $259,567.71 <= $1 and $259,567.71 - res.itc_total <= $1)
+  assertion (res.qualifying_income_limit - $250,000 <= $1 and $250,000 - res.qualifying_income_limit <= $1)
+  assertion (res.itc_refundable - $259,169.55 <= $1 and $259,169.55 - res.itc_refundable <= $1)
+  assertion res.is_qualifying_corporation
+```
+
+```catala
+#[test]
+declaration scope SweepFederal086:
+  output res content Sred_federal.SredFederal
+
+scope SweepFederal086:
+  definition res equals
+    output of Sred_federal.SredFederal with {
+      -- tax_year_start: |2026-01-01|
+      -- days_in_tax_year: 371
+      -- is_ccpc: true
+      -- is_associated: false
+      -- prior_year_taxable_capital: $71,000,000
+      -- prior_year_taxable_income: $0
+      -- salaries: $276,000
+      -- salary_base: $276,000
+      -- contracts_arm_length: $0
+      -- materials: $0
+      -- capital: $0
+      -- provincial_assistance: $375,750
+      -- other_assistance: $0
+    }
+  assertion (res.prescribed_proxy_amount - $151,800 <= $1 and $151,800 - res.prescribed_proxy_amount <= $1)
+  assertion (res.qualified_expenditures - $52,050 <= $1 and $52,050 - res.qualified_expenditures <= $1)
+  assertion (res.expenditure_limit - $400,000 <= $1 and $400,000 - res.expenditure_limit <= $1)
+  assertion (res.itc_enhanced - $18,217.50 <= $1 and $18,217.50 - res.itc_enhanced <= $1)
+  assertion (res.itc_basic - $0 <= $1 and $0 - res.itc_basic <= $1)
+  assertion (res.itc_total - $18,217.50 <= $1 and $18,217.50 - res.itc_total <= $1)
+  assertion (res.qualifying_income_limit - $33,333.33 <= $1 and $33,333.33 - res.qualifying_income_limit <= $1)
+  assertion (res.itc_refundable - $18,217.50 <= $1 and $18,217.50 - res.itc_refundable <= $1)
+  assertion res.is_qualifying_corporation
+```
+
+```catala
+#[test]
+declaration scope SweepFederal087:
+  output res content Sred_federal.SredFederal
+
+scope SweepFederal087:
+  definition res equals
+    output of Sred_federal.SredFederal with {
+      -- tax_year_start: |2025-01-01|
+      -- days_in_tax_year: 364
+      -- is_ccpc: true
+      -- is_associated: false
+      -- prior_year_taxable_capital: $0
+      -- prior_year_taxable_income: $100,000
+      -- salaries: $336,000
+      -- salary_base: $285,600
+      -- contracts_arm_length: $476,000
+      -- materials: $0
+      -- capital: $0
+      -- provincial_assistance: $44,750
+      -- other_assistance: $0
+    }
+  assertion (res.prescribed_proxy_amount - $157,080 <= $1 and $157,080 - res.prescribed_proxy_amount <= $1)
+  assertion (res.qualified_expenditures - $829,130 <= $1 and $829,130 - res.qualified_expenditures <= $1)
+  assertion (res.expenditure_limit - $6,000,000 <= $1 and $6,000,000 - res.expenditure_limit <= $1)
+  assertion (res.itc_enhanced - $290,195.50 <= $1 and $290,195.50 - res.itc_enhanced <= $1)
+  assertion (res.itc_basic - $0 <= $1 and $0 - res.itc_basic <= $1)
+  assertion (res.itc_total - $290,195.50 <= $1 and $290,195.50 - res.itc_total <= $1)
+  assertion (res.qualifying_income_limit - $500,000 <= $1 and $500,000 - res.qualifying_income_limit <= $1)
+  assertion (res.itc_refundable - $290,195.50 <= $1 and $290,195.50 - res.itc_refundable <= $1)
+  assertion res.is_qualifying_corporation
+```
+
+```catala
+#[test]
+declaration scope SweepFederal088:
+  output res content Sred_federal.SredFederal
+
+scope SweepFederal088:
+  definition res equals
+    output of Sred_federal.SredFederal with {
+      -- tax_year_start: |2025-07-01|
+      -- days_in_tax_year: 371
+      -- is_ccpc: true
+      -- is_associated: false
+      -- prior_year_taxable_capital: $0
+      -- prior_year_taxable_income: $250,001
+      -- salaries: $37,000
+      -- salary_base: $37,000
+      -- contracts_arm_length: $0
+      -- materials: $0
+      -- capital: $0
+      -- provincial_assistance: $0
+      -- other_assistance: $0
+    }
+  assertion (res.prescribed_proxy_amount - $20,350 <= $1 and $20,350 - res.prescribed_proxy_amount <= $1)
+  assertion (res.qualified_expenditures - $57,350 <= $1 and $57,350 - res.qualified_expenditures <= $1)
+  assertion (res.expenditure_limit - $6,000,000 <= $1 and $6,000,000 - res.expenditure_limit <= $1)
+  assertion (res.itc_enhanced - $20,072.50 <= $1 and $20,072.50 - res.itc_enhanced <= $1)
+  assertion (res.itc_basic - $0 <= $1 and $0 - res.itc_basic <= $1)
+  assertion (res.itc_total - $20,072.50 <= $1 and $20,072.50 - res.itc_total <= $1)
+  assertion (res.qualifying_income_limit - $500,000 <= $1 and $500,000 - res.qualifying_income_limit <= $1)
+  assertion (res.itc_refundable - $20,072.50 <= $1 and $20,072.50 - res.itc_refundable <= $1)
+  assertion res.is_qualifying_corporation
+```
+
+```catala
+#[test]
+declaration scope SweepFederal089:
+  output res content Sred_federal.SredFederal
+
+scope SweepFederal089:
+  definition res equals
+    output of Sred_federal.SredFederal with {
+      -- tax_year_start: |2026-10-01|
+      -- days_in_tax_year: 200
+      -- is_ccpc: false
+      -- is_associated: false
+      -- prior_year_taxable_capital: $71,000,000
+      -- prior_year_taxable_income: $500,001
+      -- salaries: $350,000
+      -- salary_base: $350,000
+      -- contracts_arm_length: $0
+      -- materials: $208,000
+      -- capital: $0
+      -- provincial_assistance: $278,500
+      -- other_assistance: $0
+    }
+  assertion (res.prescribed_proxy_amount - $192,500 <= $1 and $192,500 - res.prescribed_proxy_amount <= $1)
+  assertion (res.qualified_expenditures - $472,000 <= $1 and $472,000 - res.qualified_expenditures <= $1)
+  assertion (res.expenditure_limit - $0 <= $1 and $0 - res.expenditure_limit <= $1)
+  assertion (res.itc_enhanced - $0 <= $1 and $0 - res.itc_enhanced <= $1)
+  assertion (res.itc_basic - $70,800 <= $1 and $70,800 - res.itc_basic <= $1)
+  assertion (res.itc_total - $70,800 <= $1 and $70,800 - res.itc_total <= $1)
+  assertion (res.qualifying_income_limit - $33,333.33 <= $1 and $33,333.33 - res.qualifying_income_limit <= $1)
+  assertion (res.itc_refundable - $0 <= $1 and $0 - res.itc_refundable <= $1)
+  assertion not res.is_qualifying_corporation
+```
+
+```catala
+#[test]
+declaration scope SweepFederal090:
+  output res content Sred_federal.SredFederal
+
+scope SweepFederal090:
+  definition res equals
+    output of Sred_federal.SredFederal with {
+      -- tax_year_start: |2025-07-01|
+      -- days_in_tax_year: 365
+      -- is_ccpc: true
+      -- is_associated: false
+      -- prior_year_taxable_capital: $45,000,000
+      -- prior_year_taxable_income: $0
+      -- salaries: $6,434,000
+      -- salary_base: $5,468,900
+      -- contracts_arm_length: $1,157,000
+      -- materials: $49,000
+      -- capital: $0
+      -- provincial_assistance: $581,750
+      -- other_assistance: $94,500
+    }
+  assertion (res.prescribed_proxy_amount - $3,007,895 <= $1 and $3,007,895 - res.prescribed_proxy_amount <= $1)
+  assertion (res.qualified_expenditures - $9,740,245 <= $1 and $9,740,245 - res.qualified_expenditures <= $1)
+  assertion (res.expenditure_limit - $3,000,000 <= $1 and $3,000,000 - res.expenditure_limit <= $1)
+  assertion (res.itc_enhanced - $1,050,000 <= $1 and $1,050,000 - res.itc_enhanced <= $1)
+  assertion (res.itc_basic - $1,011,036.75 <= $1 and $1,011,036.75 - res.itc_basic <= $1)
+  assertion (res.itc_total - $2,061,036.75 <= $1 and $2,061,036.75 - res.itc_total <= $1)
+  assertion (res.qualifying_income_limit - $250,000 <= $1 and $250,000 - res.qualifying_income_limit <= $1)
+  assertion (res.itc_refundable - $1,454,414.70 <= $1 and $1,454,414.70 - res.itc_refundable <= $1)
+  assertion res.is_qualifying_corporation
+```
+
+```catala
+#[test]
+declaration scope SweepFederal091:
+  output res content Sred_federal.SredFederal
+
+scope SweepFederal091:
+  definition res equals
+    output of Sred_federal.SredFederal with {
+      -- tax_year_start: |2025-07-01|
+      -- days_in_tax_year: 200
+      -- is_ccpc: true
+      -- is_associated: false
+      -- prior_year_taxable_capital: $30,000,000
+      -- prior_year_taxable_income: $0
+      -- salaries: $3,746,000
+      -- salary_base: $2,247,600
+      -- contracts_arm_length: $0
+      -- materials: $92,000
+      -- capital: $0
+      -- provincial_assistance: $201,500
+      -- other_assistance: $151,000
+    }
+  assertion (res.prescribed_proxy_amount - $1,236,180 <= $1 and $1,236,180 - res.prescribed_proxy_amount <= $1)
+  assertion (res.qualified_expenditures - $4,721,680 <= $1 and $4,721,680 - res.qualified_expenditures <= $1)
+  assertion (res.expenditure_limit - $2,465,753.42 <= $1 and $2,465,753.42 - res.expenditure_limit <= $1)
+  assertion (res.itc_enhanced - $863,013.70 <= $1 and $863,013.70 - res.itc_enhanced <= $1)
+  assertion (res.itc_basic - $338,388.99 <= $1 and $338,388.99 - res.itc_basic <= $1)
+  assertion (res.itc_total - $1,201,402.68 <= $1 and $1,201,402.68 - res.itc_total <= $1)
+  assertion (res.qualifying_income_limit - $375,000 <= $1 and $375,000 - res.qualifying_income_limit <= $1)
+  assertion (res.itc_refundable - $998,369.29 <= $1 and $998,369.29 - res.itc_refundable <= $1)
+  assertion res.is_qualifying_corporation
+```
+
+```catala
+#[test]
+declaration scope SweepFederal092:
+  output res content Sred_federal.SredFederal
+
+scope SweepFederal092:
+  definition res equals
+    output of Sred_federal.SredFederal with {
+      -- tax_year_start: |2025-07-01|
+      -- days_in_tax_year: 365
+      -- is_ccpc: false
+      -- is_associated: false
+      -- prior_year_taxable_capital: $20,000,000
+      -- prior_year_taxable_income: $250,000
+      -- salaries: $17,000
+      -- salary_base: $14,450
+      -- contracts_arm_length: $0
+      -- materials: $0
+      -- capital: $0
+      -- provincial_assistance: $0
+      -- other_assistance: $22,000
+    }
+  assertion (res.prescribed_proxy_amount - $7,947.50 <= $1 and $7,947.50 - res.prescribed_proxy_amount <= $1)
+  assertion (res.qualified_expenditures - $2,947.50 <= $1 and $2,947.50 - res.qualified_expenditures <= $1)
+  assertion (res.expenditure_limit - $0 <= $1 and $0 - res.expenditure_limit <= $1)
+  assertion (res.itc_enhanced - $0 <= $1 and $0 - res.itc_enhanced <= $1)
+  assertion (res.itc_basic - $442.12 <= $1 and $442.12 - res.itc_basic <= $1)
+  assertion (res.itc_total - $442.12 <= $1 and $442.12 - res.itc_total <= $1)
+  assertion (res.qualifying_income_limit - $458,333.33 <= $1 and $458,333.33 - res.qualifying_income_limit <= $1)
+  assertion (res.itc_refundable - $0 <= $1 and $0 - res.itc_refundable <= $1)
+  assertion not res.is_qualifying_corporation
+```
+
+```catala
+#[test]
+declaration scope SweepFederal093:
+  output res content Sred_federal.SredFederal
+
+scope SweepFederal093:
+  definition res equals
+    output of Sred_federal.SredFederal with {
+      -- tax_year_start: |2025-07-01|
+      -- days_in_tax_year: 365
+      -- is_ccpc: false
+      -- is_associated: false
+      -- prior_year_taxable_capital: $90,000,000
+      -- prior_year_taxable_income: $500,001
+      -- salaries: $281,000
+      -- salary_base: $238,850
+      -- contracts_arm_length: $428,000
+      -- materials: $290,000
+      -- capital: $0
+      -- provincial_assistance: $0
+      -- other_assistance: $114,000
+    }
+  assertion (res.prescribed_proxy_amount - $131,367.50 <= $1 and $131,367.50 - res.prescribed_proxy_amount <= $1)
+  assertion (res.qualified_expenditures - $930,767.50 <= $1 and $930,767.50 - res.qualified_expenditures <= $1)
+  assertion (res.expenditure_limit - $0 <= $1 and $0 - res.expenditure_limit <= $1)
+  assertion (res.itc_enhanced - $0 <= $1 and $0 - res.itc_enhanced <= $1)
+  assertion (res.itc_basic - $139,615.12 <= $1 and $139,615.12 - res.itc_basic <= $1)
+  assertion (res.itc_total - $139,615.12 <= $1 and $139,615.12 - res.itc_total <= $1)
+  assertion (res.qualifying_income_limit - $0 <= $1 and $0 - res.qualifying_income_limit <= $1)
+  assertion (res.itc_refundable - $0 <= $1 and $0 - res.itc_refundable <= $1)
+  assertion not res.is_qualifying_corporation
+```
+
+```catala
+#[test]
+declaration scope SweepFederal094:
+  output res content Sred_federal.SredFederal
+
+scope SweepFederal094:
+  definition res equals
+    output of Sred_federal.SredFederal with {
+      -- tax_year_start: |2026-01-01|
+      -- days_in_tax_year: 365
+      -- is_ccpc: true
+      -- is_associated: false
+      -- prior_year_taxable_capital: $20,000,000
+      -- prior_year_taxable_income: $500,001
+      -- salaries: $5,200,000
+      -- salary_base: $3,120,000
+      -- contracts_arm_length: $0
+      -- materials: $152,500
+      -- capital: $0
+      -- provincial_assistance: $86,500
+      -- other_assistance: $0
+    }
+  assertion (res.prescribed_proxy_amount - $1,716,000 <= $1 and $1,716,000 - res.prescribed_proxy_amount <= $1)
+  assertion (res.qualified_expenditures - $6,982,000 <= $1 and $6,982,000 - res.qualified_expenditures <= $1)
+  assertion (res.expenditure_limit - $5,500,000 <= $1 and $5,500,000 - res.expenditure_limit <= $1)
+  assertion (res.itc_enhanced - $1,925,000 <= $1 and $1,925,000 - res.itc_enhanced <= $1)
+  assertion (res.itc_basic - $222,300 <= $1 and $222,300 - res.itc_basic <= $1)
+  assertion (res.itc_total - $2,147,300 <= $1 and $2,147,300 - res.itc_total <= $1)
+  assertion (res.qualifying_income_limit - $458,333.33 <= $1 and $458,333.33 - res.qualifying_income_limit <= $1)
+  assertion (res.itc_refundable - $1,925,000 <= $1 and $1,925,000 - res.itc_refundable <= $1)
+  assertion not res.is_qualifying_corporation
+```
+
+```catala
+#[test]
+declaration scope SweepFederal095:
+  output res content Sred_federal.SredFederal
+
+scope SweepFederal095:
+  definition res equals
+    output of Sred_federal.SredFederal with {
+      -- tax_year_start: |2026-01-01|
+      -- days_in_tax_year: 357
+      -- is_ccpc: true
+      -- is_associated: false
+      -- prior_year_taxable_capital: $20,000,000
+      -- prior_year_taxable_income: $500,000
+      -- salaries: $249,000
+      -- salary_base: $149,400
+      -- contracts_arm_length: $0
+      -- materials: $160,000
+      -- capital: $0
+      -- provincial_assistance: $0
+      -- other_assistance: $0
+    }
+  assertion (res.prescribed_proxy_amount - $82,170 <= $1 and $82,170 - res.prescribed_proxy_amount <= $1)
+  assertion (res.qualified_expenditures - $491,170 <= $1 and $491,170 - res.qualified_expenditures <= $1)
+  assertion (res.expenditure_limit - $5,500,000 <= $1 and $5,500,000 - res.expenditure_limit <= $1)
+  assertion (res.itc_enhanced - $171,909.50 <= $1 and $171,909.50 - res.itc_enhanced <= $1)
+  assertion (res.itc_basic - $0 <= $1 and $0 - res.itc_basic <= $1)
+  assertion (res.itc_total - $171,909.50 <= $1 and $171,909.50 - res.itc_total <= $1)
+  assertion (res.qualifying_income_limit - $458,333.33 <= $1 and $458,333.33 - res.qualifying_income_limit <= $1)
+  assertion (res.itc_refundable - $171,909.50 <= $1 and $171,909.50 - res.itc_refundable <= $1)
+  assertion not res.is_qualifying_corporation
+```
+
+```catala
+#[test]
+declaration scope SweepFederal096:
+  output res content Sred_federal.SredFederal
+
+scope SweepFederal096:
+  definition res equals
+    output of Sred_federal.SredFederal with {
+      -- tax_year_start: |2026-10-01|
+      -- days_in_tax_year: 200
+      -- is_ccpc: true
+      -- is_associated: false
+      -- prior_year_taxable_capital: $0
+      -- prior_year_taxable_income: $900,000
+      -- salaries: $44,000
+      -- salary_base: $44,000
+      -- contracts_arm_length: $92,000
+      -- materials: $0
+      -- capital: $0
+      -- provincial_assistance: $523,000
+      -- other_assistance: $89,000
+    }
+  assertion (res.prescribed_proxy_amount - $24,200 <= $1 and $24,200 - res.prescribed_proxy_amount <= $1)
+  assertion (res.qualified_expenditures - $0 <= $1 and $0 - res.qualified_expenditures <= $1)
+  assertion (res.expenditure_limit - $3,287,671.23 <= $1 and $3,287,671.23 - res.expenditure_limit <= $1)
+  assertion (res.itc_enhanced - $0 <= $1 and $0 - res.itc_enhanced <= $1)
+  assertion (res.itc_basic - $0 <= $1 and $0 - res.itc_basic <= $1)
+  assertion (res.itc_total - $0 <= $1 and $0 - res.itc_total <= $1)
+  assertion (res.qualifying_income_limit - $500,000 <= $1 and $500,000 - res.qualifying_income_limit <= $1)
+  assertion (res.itc_refundable - $0 <= $1 and $0 - res.itc_refundable <= $1)
+  assertion not res.is_qualifying_corporation
+```
+
+```catala
+#[test]
+declaration scope SweepFederal097:
+  output res content Sred_federal.SredFederal
+
+scope SweepFederal097:
+  definition res equals
+    output of Sred_federal.SredFederal with {
+      -- tax_year_start: |2026-10-01|
+      -- days_in_tax_year: 365
+      -- is_ccpc: true
+      -- is_associated: false
+      -- prior_year_taxable_capital: $45,000,000
+      -- prior_year_taxable_income: $250,000
+      -- salaries: $7,337,000
+      -- salary_base: $7,337,000
+      -- contracts_arm_length: $740,000
+      -- materials: $0
+      -- capital: $0
+      -- provincial_assistance: $449,750
+      -- other_assistance: $155,000
+    }
+  assertion (res.prescribed_proxy_amount - $4,035,350 <= $1 and $4,035,350 - res.prescribed_proxy_amount <= $1)
+  assertion (res.qualified_expenditures - $11,359,600 <= $1 and $11,359,600 - res.qualified_expenditures <= $1)
+  assertion (res.expenditure_limit - $3,000,000 <= $1 and $3,000,000 - res.expenditure_limit <= $1)
+  assertion (res.itc_enhanced - $1,050,000 <= $1 and $1,050,000 - res.itc_enhanced <= $1)
+  assertion (res.itc_basic - $1,253,940 <= $1 and $1,253,940 - res.itc_basic <= $1)
+  assertion (res.itc_total - $2,303,940 <= $1 and $2,303,940 - res.itc_total <= $1)
+  assertion (res.qualifying_income_limit - $250,000 <= $1 and $250,000 - res.qualifying_income_limit <= $1)
+  assertion (res.itc_refundable - $1,551,576 <= $1 and $1,551,576 - res.itc_refundable <= $1)
+  assertion res.is_qualifying_corporation
+```
+
+```catala
+#[test]
+declaration scope SweepFederal098:
+  output res content Sred_federal.SredFederal
+
+scope SweepFederal098:
+  definition res equals
+    output of Sred_federal.SredFederal with {
+      -- tax_year_start: |2026-01-01|
+      -- days_in_tax_year: 371
+      -- is_ccpc: true
+      -- is_associated: false
+      -- prior_year_taxable_capital: $75,000,000
+      -- prior_year_taxable_income: $400,000
+      -- salaries: $5,629,000
+      -- salary_base: $5,629,000
+      -- contracts_arm_length: $65,000
+      -- materials: $0
+      -- capital: $0
+      -- provincial_assistance: $0
+      -- other_assistance: $0
+    }
+  assertion (res.prescribed_proxy_amount - $3,095,950 <= $1 and $3,095,950 - res.prescribed_proxy_amount <= $1)
+  assertion (res.qualified_expenditures - $8,776,950 <= $1 and $8,776,950 - res.qualified_expenditures <= $1)
+  assertion (res.expenditure_limit - $0 <= $1 and $0 - res.expenditure_limit <= $1)
+  assertion (res.itc_enhanced - $0 <= $1 and $0 - res.itc_enhanced <= $1)
+  assertion (res.itc_basic - $1,316,542.50 <= $1 and $1,316,542.50 - res.itc_basic <= $1)
+  assertion (res.itc_total - $1,316,542.50 <= $1 and $1,316,542.50 - res.itc_total <= $1)
+  assertion (res.qualifying_income_limit - $0 <= $1 and $0 - res.qualifying_income_limit <= $1)
+  assertion (res.itc_refundable - $0 <= $1 and $0 - res.itc_refundable <= $1)
+  assertion not res.is_qualifying_corporation
+```
+
+```catala
+#[test]
+declaration scope SweepFederal099:
+  output res content Sred_federal.SredFederal
+
+scope SweepFederal099:
+  definition res equals
+    output of Sred_federal.SredFederal with {
+      -- tax_year_start: |2025-01-01|
+      -- days_in_tax_year: 200
+      -- is_ccpc: true
+      -- is_associated: false
+      -- prior_year_taxable_capital: $90,000,000
+      -- prior_year_taxable_income: $250,001
+      -- salaries: $2,114,000
+      -- salary_base: $1,796,900
+      -- contracts_arm_length: $1,237,000
+      -- materials: $56,500
+      -- capital: $0
+      -- provincial_assistance: $0
+      -- other_assistance: $0
+    }
+  assertion (res.prescribed_proxy_amount - $988,295 <= $1 and $988,295 - res.prescribed_proxy_amount <= $1)
+  assertion (res.qualified_expenditures - $4,148,395 <= $1 and $4,148,395 - res.qualified_expenditures <= $1)
+  assertion (res.expenditure_limit - $0 <= $1 and $0 - res.expenditure_limit <= $1)
+  assertion (res.itc_enhanced - $0 <= $1 and $0 - res.itc_enhanced <= $1)
+  assertion (res.itc_basic - $622,259.25 <= $1 and $622,259.25 - res.itc_basic <= $1)
+  assertion (res.itc_total - $622,259.25 <= $1 and $622,259.25 - res.itc_total <= $1)
+  assertion (res.qualifying_income_limit - $0 <= $1 and $0 - res.qualifying_income_limit <= $1)
+  assertion (res.itc_refundable - $0 <= $1 and $0 - res.itc_refundable <= $1)
+  assertion not res.is_qualifying_corporation
+```

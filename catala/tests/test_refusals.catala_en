@@ -1,0 +1,554 @@
+> Using Cric
+
+> Using Sred_federal
+
+> Using Rd_credits
+
+# Refusals: a case outside the limits gives an error, not an amount
+
+Each scope here must fail. The expected error is recorded after each scope.
+The record contains line numbers of the source files. After an edit of a
+source file, run `clerk test --reset` and read the difference: each case must
+fail at the rule that its text names.
+
+```catala
+declaration scope CricCase:
+  input tax_year_start content date
+  input days_in_tax_year content integer
+  input wages_total content money
+  input contract_reductions_rd content money
+  input expenditure_limit content money
+  output res content Cric.Cric
+
+scope CricCase:
+  definition res equals
+    output of Cric.Cric with {
+      -- tax_year_start: tax_year_start
+      -- days_in_tax_year: days_in_tax_year
+      -- employees:
+        [Cric.Employee {
+           -- wages_total: wages_total
+           -- days_employed: 100
+           -- wages_rd: $70,000
+           -- reductions_rd: $0
+           -- wages_precomm: $20,000
+           -- reductions_precomm: $0
+         }]
+      -- contracts_rd: $50,000
+      -- contract_reductions_rd: contract_reductions_rd
+      -- contracts_precomm: $0
+      -- contract_reductions_precomm: $0
+      -- capital_rd: $0
+      -- capital_reductions_rd: $0
+      -- capital_precomm: $0
+      -- capital_reductions_precomm: $0
+      -- expenditure_limit: expenditure_limit
+    }
+
+declaration scope FederalCase:
+  input tax_year_start content date
+  input is_associated content boolean
+  input salaries content money
+  input capital content money
+  output res content Sred_federal.SredFederal
+
+scope FederalCase:
+  definition res equals
+    output of Sred_federal.SredFederal with {
+      -- tax_year_start: tax_year_start
+      -- days_in_tax_year: 365
+      -- is_ccpc: true
+      -- is_associated: is_associated
+      -- prior_year_taxable_capital: $0
+      -- prior_year_taxable_income: $0
+      -- salaries: salaries
+      -- salary_base: $100,000
+      -- contracts_arm_length: $0
+      -- materials: $0
+      -- capital: capital
+      -- provincial_assistance: $0
+      -- other_assistance: $0
+    }
+```
+
+## 0. The reference cases are accepted
+
+The same helper scopes with inputs inside the limits give an amount. This
+shows that each refusal below comes from the one input that is changed.
+
+```catala
+#[test]
+declaration scope AcceptedCricCase:
+  output res content Cric.Cric
+
+scope AcceptedCricCase:
+  definition res equals
+    (output of CricCase with {
+      -- tax_year_start: |2026-01-01|
+      -- days_in_tax_year: 365
+      -- wages_total: $100,000
+      -- contract_reductions_rd: $0
+      -- expenditure_limit: $1,000,000
+    }).res
+  assertion res.credit_total = $19,500
+
+#[test]
+declaration scope AcceptedFederalCase:
+  output res content Sred_federal.SredFederal
+
+scope AcceptedFederalCase:
+  definition res equals
+    (output of FederalCase with {
+      -- tax_year_start: |2026-01-01|
+      -- is_associated: false
+      -- salaries: $100,000
+      -- capital: $0
+    }).res
+  assertion res.itc_total = $54,250
+```
+
+## 1. CRIC: taxation year that begins on 25 March 2025
+
+The CRIC applies to taxation years that begin after 25 March 2025.
+
+```catala
+declaration scope OldRegimeYear:
+  output res content Cric.Cric
+
+scope OldRegimeYear:
+  definition res equals
+    (output of CricCase with {
+      -- tax_year_start: |2025-03-25|
+      -- days_in_tax_year: 365
+      -- wages_total: $100,000
+      -- contract_reductions_rd: $0
+      -- expenditure_limit: $1,000,000
+    }).res
+```
+
+```catala-test-cli
+$ catala interpret -s OldRegimeYear
+tax_year_start = |2025-03-25|
+┌─[ERROR]─
+│
+│  During evaluation: an assertion doesn't hold.
+│
+├─➤ src/cric.catala_en:172.3-42:
+│     │
+│ 172 │   assertion tax_year_start > |2025-03-25|
+│     │   ‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾
+└─ CRIC: tax credit for R&D and pre-commercialization (Québec)
+   └─ 4. Limits of this version
+#return code 123#
+```
+
+## 2. CRIC: taxation year that begins in 2027
+
+The basic personal amount for 2027 is not encoded. The error is a missing rule, not a failed assertion.
+
+```catala
+declaration scope NoParameterYet:
+  output res content Cric.Cric
+
+scope NoParameterYet:
+  definition res equals
+    (output of CricCase with {
+      -- tax_year_start: |2027-01-01|
+      -- days_in_tax_year: 365
+      -- wages_total: $100,000
+      -- contract_reductions_rd: $0
+      -- expenditure_limit: $1,000,000
+    }).res
+```
+
+```catala-test-cli
+$ catala interpret -s NoParameterYet
+┌─[ERROR]─
+│
+│  During evaluation: no applicable rule to define this variable in this
+│  situation.
+│
+├─➤ src/cric.catala_en:116.10-21:
+│     │
+│ 116 │   output base_amount content money
+│     │          ‾‾‾‾‾‾‾‾‾‾‾
+└─ CRIC: tax credit for R&D and pre-commercialization (Québec)
+   └─ 3. The scope
+#return code 123#
+```
+
+## 3. CRIC: wages for the activities above the total wages
+
+The employee has $70,000 for R&D and $20,000 for pre-commercialization, with total wages of $80,000.
+
+```catala
+declaration scope IncoherentEmployee:
+  output res content Cric.Cric
+
+scope IncoherentEmployee:
+  definition res equals
+    (output of CricCase with {
+      -- tax_year_start: |2026-01-01|
+      -- days_in_tax_year: 365
+      -- wages_total: $80,000
+      -- contract_reductions_rd: $0
+      -- expenditure_limit: $1,000,000
+    }).res
+```
+
+```catala-test-cli
+$ catala interpret -s IncoherentEmployee
+employees = [
+              Employee {
+                -- wages_total: $80,000.00
+                -- days_employed: 100
+                -- wages_rd: $70,000.00
+                -- reductions_rd: $0.00
+                -- wages_precomm: $20,000.00
+                -- reductions_precomm: $0.00
+              };
+            ]
+days_in_tax_year = 365
+┌─[ERROR]─
+│
+│  During evaluation: an assertion doesn't hold.
+│
+├─➤ src/cric.catala_en:184.3-192.56:
+│     │
+│ 184 │   assertion
+│     │   ‾‾‾‾‾‾‾‾‾
+│ 185 │     for all e among employees we have
+│     │     ‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾
+│ 186 │       e.days_employed >= 0
+│     │       ‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾
+│ 187 │       and e.days_employed <= days_in_tax_year
+│     │       ‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾
+│ 188 │       and e.wages_rd >= $0 and e.reductions_rd >= $0
+│     │       ‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾
+│ 189 │       and e.reductions_rd <= e.wages_rd
+│     │       ‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾
+│ 190 │       and e.wages_precomm >= $0 and e.reductions_precomm >= $0
+│     │       ‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾
+│ 191 │       and e.reductions_precomm <= e.wages_precomm
+│     │       ‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾
+│ 192 │       and e.wages_rd + e.wages_precomm <= e.wages_total
+│     │       ‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾
+└─ CRIC: tax credit for R&D and pre-commercialization (Québec)
+   └─ 4. Limits of this version
+#return code 123#
+```
+
+## 4. CRIC: reduction above the amount
+
+The contracts are $50,000 and their reduction is $60,000.
+
+```catala
+declaration scope ReductionAboveAmount:
+  output res content Cric.Cric
+
+scope ReductionAboveAmount:
+  definition res equals
+    (output of CricCase with {
+      -- tax_year_start: |2026-01-01|
+      -- days_in_tax_year: 365
+      -- wages_total: $100,000
+      -- contract_reductions_rd: $60,000
+      -- expenditure_limit: $1,000,000
+    }).res
+```
+
+```catala-test-cli
+$ catala interpret -s ReductionAboveAmount
+capital_reductions_precomm = $0.00
+capital_precomm = $0.00
+capital_reductions_rd = $0.00
+capital_rd = $0.00
+contract_reductions_precomm = $0.00
+contracts_precomm = $0.00
+contract_reductions_rd = $60,000.00
+contracts_rd = $50,000.00
+┌─[ERROR]─
+│
+│  During evaluation: an assertion doesn't hold.
+│
+├─➤ src/cric.catala_en:175.3-183.54:
+│     │
+│ 175 │   assertion
+│     │   ‾‾‾‾‾‾‾‾‾
+│ 176 │     contracts_rd >= $0 and contract_reductions_rd >= $0
+│     │     ‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾
+│ 177 │     and contract_reductions_rd <= contracts_rd
+│     │     ‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾
+│ 178 │     and contracts_precomm >= $0 and contract_reductions_precomm >= $0
+│     │     ‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾
+│ 179 │     and contract_reductions_precomm <= contracts_precomm
+│     │     ‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾
+│ 180 │     and capital_rd >= $0 and capital_reductions_rd >= $0
+│     │     ‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾
+│ 181 │     and capital_reductions_rd <= capital_rd
+│     │     ‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾
+│ 182 │     and capital_precomm >= $0 and capital_reductions_precomm >= $0
+│     │     ‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾
+│ 183 │     and capital_reductions_precomm <= capital_precomm
+│     │     ‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾
+└─ CRIC: tax credit for R&D and pre-commercialization (Québec)
+   └─ 4. Limits of this version
+#return code 123#
+```
+
+## 5. CRIC: taxation year of 372 days
+
+A taxation year has 371 days (53 weeks) at most.
+
+```catala
+declaration scope TooManyDays:
+  output res content Cric.Cric
+
+scope TooManyDays:
+  definition res equals
+    (output of CricCase with {
+      -- tax_year_start: |2026-01-01|
+      -- days_in_tax_year: 372
+      -- wages_total: $100,000
+      -- contract_reductions_rd: $0
+      -- expenditure_limit: $1,000,000
+    }).res
+```
+
+```catala-test-cli
+$ catala interpret -s TooManyDays
+days_in_tax_year = 372
+┌─[ERROR]─
+│
+│  During evaluation: an assertion doesn't hold.
+│
+├─➤ src/cric.catala_en:173.3-62:
+│     │
+│ 173 │   assertion days_in_tax_year >= 1 and days_in_tax_year <= 371
+│     │   ‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾
+└─ CRIC: tax credit for R&D and pre-commercialization (Québec)
+   └─ 4. Limits of this version
+#return code 123#
+```
+
+## 6. CRIC: expenditure limit above $1,000,000
+
+The share of the limit on line 160 cannot be more than $1,000,000.
+
+```catala
+declaration scope LimitAboveMaximum:
+  output res content Cric.Cric
+
+scope LimitAboveMaximum:
+  definition res equals
+    (output of CricCase with {
+      -- tax_year_start: |2026-01-01|
+      -- days_in_tax_year: 365
+      -- wages_total: $100,000
+      -- contract_reductions_rd: $0
+      -- expenditure_limit: $1,000,001
+    }).res
+```
+
+```catala-test-cli
+$ catala interpret -s LimitAboveMaximum
+expenditure_limit = Present content ($1,000,001.00, tests/test_refusals.catala_en:45.29-45-46)
+┌─[ERROR]─
+│
+│  During evaluation: an assertion doesn't hold.
+│
+├─➤ src/cric.catala_en:174.3-72:
+│     │
+│ 174 │   assertion expenditure_limit >= $0 and expenditure_limit <= $1,000,000
+│     │   ‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾
+└─ CRIC: tax credit for R&D and pre-commercialization (Québec)
+   └─ 4. Limits of this version
+#return code 123#
+```
+
+## 7. Federal: capital expenditure
+
+Capital expenditures are not covered.
+
+```catala
+declaration scope FederalCapital:
+  output res content Sred_federal.SredFederal
+
+scope FederalCapital:
+  definition res equals
+    (output of FederalCase with {
+      -- tax_year_start: |2026-01-01|
+      -- is_associated: false
+      -- salaries: $100,000
+      -- capital: $10,000
+    }).res
+```
+
+```catala-test-cli
+$ catala interpret -s FederalCapital
+capital = $10,000.00
+┌─[ERROR]─
+│
+│  During evaluation: an assertion doesn't hold.
+│
+├─➤ src/sred_federal.catala_en:105.3-25:
+│     │
+│ 105 │   assertion capital = $0
+│     │   ‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾
+└─ SR&ED investment tax credit (federal), proxy method
+   └─ 2. Limits of this version
+#return code 123#
+```
+
+## 8. Federal: taxation year that begins on 15 December 2024
+
+The encoded limit applies to taxation years that begin after 15 December 2024.
+
+```catala
+declaration scope FederalOldYear:
+  output res content Sred_federal.SredFederal
+
+scope FederalOldYear:
+  definition res equals
+    (output of FederalCase with {
+      -- tax_year_start: |2024-12-15|
+      -- is_associated: false
+      -- salaries: $100,000
+      -- capital: $0
+    }).res
+```
+
+```catala-test-cli
+$ catala interpret -s FederalOldYear
+tax_year_start = |2024-12-15|
+┌─[ERROR]─
+│
+│  During evaluation: an assertion doesn't hold.
+│
+├─➤ src/sred_federal.catala_en:102.3-42:
+│     │
+│ 102 │   assertion tax_year_start > |2024-12-15|
+│     │   ‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾
+└─ SR&ED investment tax credit (federal), proxy method
+   └─ 2. Limits of this version
+#return code 123#
+```
+
+## 9. Federal: associated corporation
+
+The division of the limit in an associated group is not covered.
+
+```catala
+declaration scope FederalAssociated:
+  output res content Sred_federal.SredFederal
+
+scope FederalAssociated:
+  definition res equals
+    (output of FederalCase with {
+      -- tax_year_start: |2026-01-01|
+      -- is_associated: true
+      -- salaries: $100,000
+      -- capital: $0
+    }).res
+```
+
+```catala-test-cli
+$ catala interpret -s FederalAssociated
+is_associated = true
+┌─[ERROR]─
+│
+│  During evaluation: an assertion doesn't hold.
+│
+├─➤ src/sred_federal.catala_en:104.3-30:
+│     │
+│ 104 │   assertion not is_associated
+│     │   ‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾
+└─ SR&ED investment tax credit (federal), proxy method
+   └─ 2. Limits of this version
+#return code 123#
+```
+
+## 10. Federal: salary base above the salary expenditure
+
+The salary base is $100,000 and the salary expenditure is $90,000. The base is a part of the expenditure.
+
+```catala
+declaration scope FederalBaseAboveSalaries:
+  output res content Sred_federal.SredFederal
+
+scope FederalBaseAboveSalaries:
+  definition res equals
+    (output of FederalCase with {
+      -- tax_year_start: |2026-01-01|
+      -- is_associated: false
+      -- salaries: $90,000
+      -- capital: $0
+    }).res
+```
+
+```catala-test-cli
+$ catala interpret -s FederalBaseAboveSalaries
+salary_base = $100,000.00
+salaries = $90,000.00
+┌─[ERROR]─
+│
+│  During evaluation: an assertion doesn't hold.
+│
+├─➤ src/sred_federal.catala_en:106.3-58:
+│     │
+│ 106 │   assertion salary_base >= $0 and salary_base <= salaries
+│     │   ‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾
+└─ SR&ED investment tax credit (federal), proxy method
+   └─ 2. Limits of this version
+#return code 123#
+```
+
+## 11. The two credits: associated corporation
+
+The combined scope uses the full limits. It refuses an associated corporation.
+
+```catala
+declaration scope BothAssociated:
+  output res content Rd_credits.QuebecCcpcRdCredits
+
+scope BothAssociated:
+  definition res equals
+    output of Rd_credits.QuebecCcpcRdCredits with {
+      -- tax_year_start: |2026-01-01|
+      -- days_in_tax_year: 365
+      -- is_associated: true
+      -- employees: []
+      -- contracts_rd: $300,000
+      -- contract_reductions_rd: $0
+      -- contracts_precomm: $0
+      -- contract_reductions_precomm: $0
+      -- capital_rd: $0
+      -- capital_reductions_rd: $0
+      -- capital_precomm: $0
+      -- capital_reductions_precomm: $0
+      -- federal_salaries: $0
+      -- federal_salary_base: $0
+      -- federal_contracts_arm_length: $300,000
+      -- federal_materials: $0
+      -- federal_capital: $0
+      -- federal_other_assistance: $0
+      -- prior_year_taxable_capital: $0
+      -- prior_year_taxable_income: $0
+    }
+```
+
+```catala-test-cli
+$ catala interpret -s BothAssociated
+is_associated = true
+┌─[ERROR]─
+│
+│  During evaluation: an assertion doesn't hold.
+│
+├─➤ src/sred_federal.catala_en:104.3-30:
+│     │
+│ 104 │   assertion not is_associated
+│     │   ‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾
+└─ SR&ED investment tax credit (federal), proxy method
+   └─ 2. Limits of this version
+#return code 123#
+```

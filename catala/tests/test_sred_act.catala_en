@@ -1,0 +1,485 @@
+> Using Sred_federal
+
+# Federal credit: cases worked by hand from the Income Tax Act
+
+These are not official examples. Each case is a hand calculation from
+sections 127 and 127.1 of the Act.
+
+In sections 1 to 3 the salary base is $2,400,000. The proxy amount is
+$1,320,000 and the qualified expenditures are $3,720,000.
+
+```catala
+declaration scope Base:
+  input days_in_tax_year content integer
+  input is_ccpc content boolean
+  input prior_year_taxable_capital content money
+  input prior_year_taxable_income content money
+  output res content Sred_federal.SredFederal
+
+scope Base:
+  definition res equals
+    output of Sred_federal.SredFederal with {
+      -- tax_year_start: |2026-01-01|
+      -- days_in_tax_year: days_in_tax_year
+      -- is_ccpc: is_ccpc
+      -- is_associated: false
+      -- prior_year_taxable_capital: prior_year_taxable_capital
+      -- prior_year_taxable_income: prior_year_taxable_income
+      -- salaries: $2,400,000
+      -- salary_base: $2,400,000
+      -- contracts_arm_length: $0
+      -- materials: $0
+      -- capital: $0
+      -- provincial_assistance: $0
+      -- other_assistance: $0
+    }
+```
+
+## 1. Expenditure limit, s. 127(10.2)
+
+Limit = $6,000,000 x ($60,000,000 - A) / $60,000,000.
+
+| Taxable capital | A | Limit | 35% part | 15% part | Credit |
+|---:|---:|---:|---:|---:|---:|
+| $0 | $0 | $6,000,000 | $1,302,000 | $0 | $1,302,000 |
+| $15,000,000 | $0 | $6,000,000 | $1,302,000 | $0 | $1,302,000 |
+| $16,000,000 | $1,000,000 | $5,900,000 | $1,302,000 | $0 | $1,302,000 |
+| $45,000,000 | $30,000,000 | $3,000,000 | $1,050,000 | $108,000 | $1,158,000 |
+| $71,000,000 | $56,000,000 | $400,000 | $140,000 | $498,000 | $638,000 |
+| $75,000,000 | $60,000,000 | $0 | $0 | $558,000 | $558,000 |
+| $90,000,000 | $60,000,000 | $0 | $0 | $558,000 | $558,000 |
+
+```catala
+#[test]
+declaration scope LimitNoCapital:
+  output res content Sred_federal.SredFederal
+
+scope LimitNoCapital:
+  definition res equals
+    (output of Base with {
+      -- days_in_tax_year: 365
+      -- is_ccpc: true
+      -- prior_year_taxable_capital: $0
+      -- prior_year_taxable_income: $0
+    }).res
+  assertion res.prescribed_proxy_amount = $1,320,000
+  assertion res.qualified_expenditures = $3,720,000
+  assertion res.expenditure_limit = $6,000,000
+  assertion res.itc_enhanced = $1,302,000
+  assertion res.itc_basic = $0
+  assertion res.itc_total = $1,302,000
+
+#[test]
+declaration scope LimitAt15Million:
+  output res content Sred_federal.SredFederal
+
+scope LimitAt15Million:
+  definition res equals
+    (output of Base with {
+      -- days_in_tax_year: 365
+      -- is_ccpc: true
+      -- prior_year_taxable_capital: $15,000,000
+      -- prior_year_taxable_income: $0
+    }).res
+  assertion res.expenditure_limit = $6,000,000
+  assertion res.qualifying_income_limit = $500,000
+  assertion res.itc_total = $1,302,000
+
+#[test]
+declaration scope LimitAt16Million:
+  output res content Sred_federal.SredFederal
+
+scope LimitAt16Million:
+  definition res equals
+    (output of Base with {
+      -- days_in_tax_year: 365
+      -- is_ccpc: true
+      -- prior_year_taxable_capital: $16,000,000
+      -- prior_year_taxable_income: $0
+    }).res
+  assertion res.expenditure_limit = $5,900,000
+  assertion res.qualifying_income_limit = $491,666.67
+  assertion res.itc_total = $1,302,000
+
+#[test]
+declaration scope LimitAt45Million:
+  output res content Sred_federal.SredFederal
+
+scope LimitAt45Million:
+  definition res equals
+    (output of Base with {
+      -- days_in_tax_year: 365
+      -- is_ccpc: true
+      -- prior_year_taxable_capital: $45,000,000
+      -- prior_year_taxable_income: $0
+    }).res
+  assertion res.expenditure_limit = $3,000,000
+  assertion res.itc_enhanced = $1,050,000
+  assertion res.itc_basic = $108,000
+  assertion res.itc_total = $1,158,000
+
+#[test]
+declaration scope LimitAt71Million:
+  output res content Sred_federal.SredFederal
+
+scope LimitAt71Million:
+  definition res equals
+    (output of Base with {
+      -- days_in_tax_year: 365
+      -- is_ccpc: true
+      -- prior_year_taxable_capital: $71,000,000
+      -- prior_year_taxable_income: $0
+    }).res
+  assertion res.expenditure_limit = $400,000
+  assertion res.qualifying_income_limit = $33,333.33
+  assertion res.itc_enhanced = $140,000
+  assertion res.itc_basic = $498,000
+  assertion res.itc_total = $638,000
+
+#[test]
+declaration scope LimitAt75Million:
+  output res content Sred_federal.SredFederal
+
+scope LimitAt75Million:
+  definition res equals
+    (output of Base with {
+      -- days_in_tax_year: 365
+      -- is_ccpc: true
+      -- prior_year_taxable_capital: $75,000,000
+      -- prior_year_taxable_income: $0
+    }).res
+  assertion res.expenditure_limit = $0
+  assertion res.itc_enhanced = $0
+  assertion res.itc_total = $558,000
+
+#[test]
+declaration scope LimitAt90Million:
+  output res content Sred_federal.SredFederal
+
+scope LimitAt90Million:
+  definition res equals
+    (output of Base with {
+      -- days_in_tax_year: 365
+      -- is_ccpc: true
+      -- prior_year_taxable_capital: $90,000,000
+      -- prior_year_taxable_income: $0
+    }).res
+  assertion res.expenditure_limit = $0
+  assertion res.itc_total = $558,000
+```
+
+## 2. Refundable part, s. 127.1(2) and (2.01)
+
+Qualifying income limit = $500,000 x ($60,000,000 - A) / $60,000,000.
+
+- Taxable capital $45,000,000: the limit for the income is $250,000.
+  With an income of $250,000, the corporation is a qualifying corporation:
+  $1,050,000 + 40% of $108,000 = $1,093,200. With one cent more, it is not:
+  $1,050,000.
+- No taxable capital: the credit is below the expenditure limit. The
+  refundable part is $1,302,000 with an income of $500,000 and with an income
+  of $600,000.
+- Taxable capital $75,000,000: the limit for the income is $0. With no income,
+  40% of $558,000 = $223,200. With an income of $1, nothing is refundable.
+- A corporation that is not a CCPC: nothing is refundable in this module.
+
+```catala
+#[test]
+declaration scope RefundQualifying:
+  output res content Sred_federal.SredFederal
+
+scope RefundQualifying:
+  definition res equals
+    (output of Base with {
+      -- days_in_tax_year: 365
+      -- is_ccpc: true
+      -- prior_year_taxable_capital: $45,000,000
+      -- prior_year_taxable_income: $250,000
+    }).res
+  assertion res.qualifying_income_limit = $250,000
+  assertion res.is_qualifying_corporation
+  assertion res.itc_total = $1,158,000
+  assertion res.itc_refundable = $1,093,200
+
+#[test]
+declaration scope RefundNotQualifying:
+  output res content Sred_federal.SredFederal
+
+scope RefundNotQualifying:
+  definition res equals
+    (output of Base with {
+      -- days_in_tax_year: 365
+      -- is_ccpc: true
+      -- prior_year_taxable_capital: $45,000,000
+      -- prior_year_taxable_income: $250,000.01
+    }).res
+  assertion not res.is_qualifying_corporation
+  assertion res.itc_total = $1,158,000
+  assertion res.itc_refundable = $1,050,000
+
+#[test]
+declaration scope RefundBelowLimitLowIncome:
+  output res content Sred_federal.SredFederal
+
+scope RefundBelowLimitLowIncome:
+  definition res equals
+    (output of Base with {
+      -- days_in_tax_year: 365
+      -- is_ccpc: true
+      -- prior_year_taxable_capital: $0
+      -- prior_year_taxable_income: $500,000
+    }).res
+  assertion res.is_qualifying_corporation
+  assertion res.itc_refundable = $1,302,000
+
+#[test]
+declaration scope RefundBelowLimitHighIncome:
+  output res content Sred_federal.SredFederal
+
+scope RefundBelowLimitHighIncome:
+  definition res equals
+    (output of Base with {
+      -- days_in_tax_year: 365
+      -- is_ccpc: true
+      -- prior_year_taxable_capital: $0
+      -- prior_year_taxable_income: $600,000
+    }).res
+  assertion not res.is_qualifying_corporation
+  assertion res.itc_refundable = $1,302,000
+
+#[test]
+declaration scope RefundNoLimitNoIncome:
+  output res content Sred_federal.SredFederal
+
+scope RefundNoLimitNoIncome:
+  definition res equals
+    (output of Base with {
+      -- days_in_tax_year: 365
+      -- is_ccpc: true
+      -- prior_year_taxable_capital: $75,000,000
+      -- prior_year_taxable_income: $0
+    }).res
+  assertion res.qualifying_income_limit = $0
+  assertion res.is_qualifying_corporation
+  assertion res.itc_refundable = $223,200
+
+#[test]
+declaration scope RefundNoLimitSomeIncome:
+  output res content Sred_federal.SredFederal
+
+scope RefundNoLimitSomeIncome:
+  definition res equals
+    (output of Base with {
+      -- days_in_tax_year: 365
+      -- is_ccpc: true
+      -- prior_year_taxable_capital: $75,000,000
+      -- prior_year_taxable_income: $1
+    }).res
+  assertion not res.is_qualifying_corporation
+  assertion res.itc_total = $558,000
+  assertion res.itc_refundable = $0
+
+#[test]
+declaration scope NotACcpc:
+  output res content Sred_federal.SredFederal
+
+scope NotACcpc:
+  definition res equals
+    (output of Base with {
+      -- days_in_tax_year: 365
+      -- is_ccpc: false
+      -- prior_year_taxable_capital: $0
+      -- prior_year_taxable_income: $0
+    }).res
+  assertion res.expenditure_limit = $0
+  assertion not res.is_qualifying_corporation
+  assertion res.itc_total = $558,000
+  assertion res.itc_refundable = $0
+```
+
+## 3. Taxation year of less than 51 weeks, s. 127(10.5)(b)
+
+The limit is multiplied by the days of the year and divided by 365 when the
+year has less than 357 days.
+
+- 200 days, no taxable capital: $6,000,000 x 200 / 365 = $3,287,671.23.
+  35% of $3,287,671.23 = $1,150,684.93. 15% of $432,328.77 = $64,849.32.
+  Credit: $1,215,534.25.
+- 200 days, taxable capital $45,000,000: $3,000,000 x 200 / 365
+  = $1,643,835.62. 35% of $1,643,835.62 = $575,342.47. 15% of $2,076,164.38
+  = $311,424.66. Credit: $886,767.13. The limit for the income is not
+  changed: $250,000.
+- 356 days: $6,000,000 x 356 / 365 = $5,852,054.79.
+- 357 days: $6,000,000.
+
+```catala
+#[test]
+declaration scope ShortYear200Days:
+  output res content Sred_federal.SredFederal
+
+scope ShortYear200Days:
+  definition res equals
+    (output of Base with {
+      -- days_in_tax_year: 200
+      -- is_ccpc: true
+      -- prior_year_taxable_capital: $0
+      -- prior_year_taxable_income: $0
+    }).res
+  assertion res.expenditure_limit = $3,287,671.23
+  assertion res.itc_enhanced = $1,150,684.93
+  assertion res.itc_basic = $64,849.32
+  assertion res.itc_total = $1,215,534.25
+
+#[test]
+declaration scope ShortYear200DaysReducedLimit:
+  output res content Sred_federal.SredFederal
+
+scope ShortYear200DaysReducedLimit:
+  definition res equals
+    (output of Base with {
+      -- days_in_tax_year: 200
+      -- is_ccpc: true
+      -- prior_year_taxable_capital: $45,000,000
+      -- prior_year_taxable_income: $0
+    }).res
+  assertion res.expenditure_limit = $1,643,835.62
+  assertion res.qualifying_income_limit = $250,000
+  assertion res.itc_enhanced = $575,342.47
+  assertion res.itc_basic = $311,424.66
+  assertion res.itc_total = $886,767.13
+
+#[test]
+declaration scope Year356DaysFederal:
+  output res content Sred_federal.SredFederal
+
+scope Year356DaysFederal:
+  definition res equals
+    (output of Base with {
+      -- days_in_tax_year: 356
+      -- is_ccpc: true
+      -- prior_year_taxable_capital: $0
+      -- prior_year_taxable_income: $0
+    }).res
+  assertion res.expenditure_limit = $5,852,054.79
+  assertion res.itc_total = $1,302,000
+
+#[test]
+declaration scope Year357DaysFederal:
+  output res content Sred_federal.SredFederal
+
+scope Year357DaysFederal:
+  definition res equals
+    (output of Base with {
+      -- days_in_tax_year: 357
+      -- is_ccpc: true
+      -- prior_year_taxable_capital: $0
+      -- prior_year_taxable_income: $0
+    }).res
+  assertion res.expenditure_limit = $6,000,000
+  assertion res.itc_total = $1,302,000
+```
+
+## 4. Contracts, materials and assistance
+
+Salary base $100,000, arm's-length contracts $50,000, materials $10,000, other
+assistance $5,000.
+
+- Proxy amount: $55,000. Contracts: 80% of $50,000 = $40,000.
+- Qualified expenditures: $100,000 + $55,000 + $40,000 + $10,000 - $5,000
+  = $200,000. Credit: 35% of $200,000 = $70,000.
+
+```catala
+#[test]
+declaration scope ContractsAndMaterials:
+  output res content Sred_federal.SredFederal
+
+scope ContractsAndMaterials:
+  definition res equals
+    output of Sred_federal.SredFederal with {
+      -- tax_year_start: |2026-01-01|
+      -- days_in_tax_year: 365
+      -- is_ccpc: true
+      -- is_associated: false
+      -- prior_year_taxable_capital: $0
+      -- prior_year_taxable_income: $0
+      -- salaries: $100,000
+      -- salary_base: $100,000
+      -- contracts_arm_length: $50,000
+      -- materials: $10,000
+      -- capital: $0
+      -- provincial_assistance: $0
+      -- other_assistance: $5,000
+    }
+  assertion res.prescribed_proxy_amount = $55,000
+  assertion res.qualified_expenditures = $200,000
+  assertion res.itc_total = $70,000
+  assertion res.itc_refundable = $70,000
+```
+
+## 5. Assistance that is more than the expenditures
+
+Salary base $10,000 (proxy amount $5,500) and assistance of $20,000. The
+qualified expenditures cannot be less than zero.
+
+```catala
+#[test]
+declaration scope AssistanceAboveExpenditures:
+  output res content Sred_federal.SredFederal
+
+scope AssistanceAboveExpenditures:
+  definition res equals
+    output of Sred_federal.SredFederal with {
+      -- tax_year_start: |2026-01-01|
+      -- days_in_tax_year: 365
+      -- is_ccpc: true
+      -- is_associated: false
+      -- prior_year_taxable_capital: $0
+      -- prior_year_taxable_income: $0
+      -- salaries: $10,000
+      -- salary_base: $10,000
+      -- contracts_arm_length: $0
+      -- materials: $0
+      -- capital: $0
+      -- provincial_assistance: $0
+      -- other_assistance: $20,000
+    }
+  assertion res.qualified_expenditures = $0
+  assertion res.itc_total = $0
+```
+
+## 6. A salary expenditure that is more than the salary base
+
+Salary expenditure $300,000. A bonus of $40,000 is in the expenditure and not
+in the base of the proxy amount: the salary base is $260,000 (CRA, Prescribed
+Proxy Amount Policy, s. 4.0).
+
+- Proxy amount: 55% of $260,000 = $143,000.
+- Qualified expenditures: $300,000 + $143,000 = $443,000.
+- Credit: 35% of $443,000 = $155,050.
+
+```catala
+#[test]
+declaration scope SalaryBaseBelowSalaries:
+  output res content Sred_federal.SredFederal
+
+scope SalaryBaseBelowSalaries:
+  definition res equals
+    output of Sred_federal.SredFederal with {
+      -- tax_year_start: |2026-01-01|
+      -- days_in_tax_year: 365
+      -- is_ccpc: true
+      -- is_associated: false
+      -- prior_year_taxable_capital: $0
+      -- prior_year_taxable_income: $0
+      -- salaries: $300,000
+      -- salary_base: $260,000
+      -- contracts_arm_length: $0
+      -- materials: $0
+      -- capital: $0
+      -- provincial_assistance: $0
+      -- other_assistance: $0
+    }
+  assertion res.prescribed_proxy_amount = $143,000
+  assertion res.qualified_expenditures = $443,000
+  assertion res.itc_total = $155,050
+```

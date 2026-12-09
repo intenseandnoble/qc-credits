@@ -1,0 +1,386 @@
+> Module Cric
+
+# CRIC: tax credit for R&D and pre-commercialization (Québec)
+
+This module follows form RD-1029.8.CR (version 2026-09) line by line, for a
+qualified corporation that claims the credit for itself.
+
+Sources (official text is NOT copied here; paste it under each heading before a
+tax specialist reviews the file):
+
+- [F] Revenu Québec, form RD-1029.8.CR (2026-09), and its courtesy
+  translation RD-1029.8.CR-T. "F 153" means line 153 of the form.
+- [TA] Taxation Act, sections 1029.8.21.16.1 to 1029.8.21.16.31, inserted by
+  S.Q. 2025, chapter 35, section 94. The French text was read through an
+  automated summary, not line by line: check each pinpoint against the text.
+- [RA] Budget 2025-2026, Renseignements additionnels, section A.
+- [IP] Budget 2025-2026, Innover pour prospérer, tables 5 and 6 (the two
+  official worked examples).
+- [MF] Ministère des Finances du Québec, parameters of the personal income
+  tax system for 2026 (basic personal amount for 2025 and 2026).
+- [RQ] Revenu Québec, principal changes for 2026 (employers).
+
+## 1. Data: one record for each line of tables 2.1 and 2.2
+
+A record gives the wages of one employee for the year [F 20, F 25]. The same
+record holds the R&D columns (table 2.1) and the pre-commercialization columns
+(table 2.2). The employee can be an employee of the corporation or of a
+subcontractor that is not at arm's length [F part 2, note 3].
+
+The form asks for a separate line when an employee has wages from two
+employers, or wages for direct activities and for support activities
+[F part 2]. Give one record for each of these lines, with the same
+`wages_total` and `days_employed`.
+
+- `wages_total`: column N, total wages paid to the employee for the year.
+- `days_employed`: column J, days of the taxation year in which the employee
+  was employed.
+- `wages_rd`, `wages_precomm`: column E of each table.
+- `reductions_rd`, `reductions_precomm`: columns F and G of each table
+  (assistance, benefit or advantage, contract payment, and the part of the
+  wages that gives entitlement to another tax credit).
+
+```catala-metadata
+declaration structure Employee:
+  data wages_total content money
+  data days_employed content integer
+  data wages_rd content money
+  data reductions_rd content money
+  data wages_precomm content money
+  data reductions_precomm content money
+```
+
+## 2. Determined amount for one employee (column O)
+
+Rule [F columns I to O], [TA s. 1029.8.21.16.11 and 1029.8.21.16.12]:
+
+- column L = basic personal amount x days employed / 365;
+- column O = column L x wages for the activity / total wages, and not more
+  than column H (the wages for the activity less the reductions).
+
+The divisor is 365 in all cases [F column K]. An employee who is employed for
+all the days of a taxation year of 53 weeks (371 days) thus gets 371/365 of the
+basic personal amount.
+
+Point to check, I-4 [TA s. 1029.8.21.16.11, 1029.8.21.16.12 and
+1029.8.21.16.16]: on the form, the ratio uses the wages for the activity before
+the reductions (column M is column E), and the result cannot be more than the
+wages after the reductions (column H). In the Act, as read through a summary,
+the amount for an employee is the lesser of the wages "taken into account" in
+the expenditure and the result of the formula, and the reductions for
+assistance are in a different section. The two readings can differ for an
+employee whose wages have large reductions. The module follows the form.
+
+```catala-metadata
+declaration determined_amount content money
+  depends on
+    wages_activity content money,
+    reductions content money,
+    wages_total content money,
+    days_employed content integer,
+    base_amount content money
+  equals
+    if wages_total <= $0 or wages_activity <= $0 then $0
+    else
+      Money.min of
+        (wages_activity - reductions),
+        ((base_amount * (days_employed / 365))
+          * (wages_activity / wages_total))
+```
+
+## 3. The scope
+
+Inputs for contracts are the totals of lines 110 to 112 (line 113) and the
+reductions of line 114. Inputs for equipment are lines 125 and 126.
+
+```catala-metadata
+declaration scope Cric:
+  input tax_year_start content date
+  input days_in_tax_year content integer
+  input employees content list of Employee
+  input contracts_rd content money
+  input contract_reductions_rd content money
+  input contracts_precomm content money
+  input contract_reductions_precomm content money
+  input capital_rd content money
+  input capital_reductions_rd content money
+  input capital_precomm content money
+  input capital_reductions_precomm content money
+  context expenditure_limit content money
+  context minimum_to_rd_first content boolean
+  context limit_to_precomm_first content boolean
+
+  internal start_year content integer
+  internal determined_applies content boolean
+
+  output base_amount content money
+  output eligible_wages_rd content money
+  output eligible_wages_precomm content money
+  output determined_rd content money
+  output determined_precomm content money
+  output before_threshold_rd content money
+  output before_threshold_precomm content money
+  output minimum_amount content money
+  output threshold content money
+  output threshold_rd content money
+  output threshold_precomm content money
+  output expenditures_rd content money
+  output expenditures_precomm content money
+  output limit content money
+  output increased_rate_rd content money
+  output increased_rate_precomm content money
+  output credit_rd content money
+  output credit_precomm content money
+  output credit_total content money
+```
+
+Form lines of the outputs:
+
+| Output | Line |
+|---|---|
+| `eligible_wages_rd`, `eligible_wages_precomm` | 59, 60 |
+| `determined_rd`, `determined_precomm` | 79, 80 |
+| `before_threshold_rd`, `before_threshold_precomm` | 138 A, 138 B |
+| `minimum_amount` | 149 |
+| `threshold` | 151 |
+| `threshold_rd`, `threshold_precomm` | 153 A, 153 B |
+| `expenditures_rd`, `expenditures_precomm` | 156 A, 156 B |
+| `limit` | 164 |
+| `increased_rate_rd`, `increased_rate_precomm` | 167 A, 167 B |
+| `credit_rd` | 178. It is line 180 (amount V.1, code 112) when line 179 is nil |
+| `credit_precomm` | 198. It is line 200 (amount V.2, code 113) when line 199 is nil |
+
+## 4. Limits of this version
+
+The scope refuses the inputs that are not coherent. A refusal is better than a
+wrong number.
+
+- Application date [F page 1], [TA, S.Q. 2025, c. 35, s. 94, par. 2]: taxation
+  years that begin after 25 March 2025.
+- A taxation year has 371 days (53 weeks) at most.
+- Not covered, and not detected: a corporation that claims as a member of a
+  partnership [F part 4], the credit for assistance repaid in the year
+  [F 179, F 199], [TA s. 1029.8.21.16.17 to 1029.8.21.16.21], excluded
+  corporations [F note 2], and the sharing of the basic personal amount
+  between several credits [F note 9].
+- The conditions for a qualified corporation, for the activities and for each
+  expenditure [TA s. 1029.8.21.16.1 and 1029.8.21.16.22 to 1029.8.21.16.31]
+  are not checked: the inputs are amounts that already meet these conditions.
+
+```catala
+scope Cric:
+  assertion tax_year_start > |2025-03-25|
+  assertion days_in_tax_year >= 1 and days_in_tax_year <= 371
+  assertion expenditure_limit >= $0 and expenditure_limit <= $1,000,000
+  assertion
+    contracts_rd >= $0 and contract_reductions_rd >= $0
+    and contract_reductions_rd <= contracts_rd
+    and contracts_precomm >= $0 and contract_reductions_precomm >= $0
+    and contract_reductions_precomm <= contracts_precomm
+    and capital_rd >= $0 and capital_reductions_rd >= $0
+    and capital_reductions_rd <= capital_rd
+    and capital_precomm >= $0 and capital_reductions_precomm >= $0
+    and capital_reductions_precomm <= capital_precomm
+  assertion
+    for all e among employees we have
+      e.days_employed >= 0
+      and e.days_employed <= days_in_tax_year
+      and e.wages_rd >= $0 and e.reductions_rd >= $0
+      and e.reductions_rd <= e.wages_rd
+      and e.wages_precomm >= $0 and e.reductions_precomm >= $0
+      and e.reductions_precomm <= e.wages_precomm
+      and e.wages_rd + e.wages_precomm <= e.wages_total
+```
+
+## 5. Basic personal amount (column I)
+
+Rule [TA s. 1029.8.21.16.11], [RA p. A.16]: the amount of the calendar year in
+which the taxation year begins. 2025: $18,571 [RA p. A.5], [MF]. 2026: $18,952
+[MF], [RQ]. A year with no rule gives an error: the parameter must be added
+each year.
+
+```catala
+scope Cric:
+  definition start_year equals Date.get_year of tax_year_start
+
+  definition base_amount
+    under condition start_year = 2025
+    consequence equals $18,571
+
+  definition base_amount
+    under condition start_year = 2026
+    consequence equals $18,952
+```
+
+## 6. Eligible wages and determined amounts (parts 2 and 3)
+
+Rule [F 21, F 26, F 59 to F 81]: add column H and column O of each table.
+
+```catala
+scope Cric:
+  definition eligible_wages_rd equals
+    Money.sum of
+      (map each e among employees to (e.wages_rd - e.reductions_rd))
+
+  definition eligible_wages_precomm equals
+    Money.sum of
+      (map each e among employees to (e.wages_precomm - e.reductions_precomm))
+
+  definition determined_rd equals
+    Money.sum of
+      (map each e among employees to
+        (determined_amount of
+          e.wages_rd, e.reductions_rd, e.wages_total, e.days_employed,
+          base_amount))
+
+  definition determined_precomm equals
+    Money.sum of
+      (map each e among employees to
+        (determined_amount of
+          e.wages_precomm, e.reductions_precomm, e.wages_total,
+          e.days_employed, base_amount))
+```
+
+## 7. Expenditures before the threshold (part 5)
+
+Rule [F 110 to F 121]: the reductions are subtracted from the consideration
+paid to arm's-length subcontractors and research organizations, and half of
+the result counts.
+
+Rule [F 125 to F 131]: the cost of equipment less its reductions counts in
+full. The conditions for equipment are in note 28 of the form.
+
+Rule [F 135 to F 138]: add wages, contracts and equipment for each component.
+
+```catala
+scope Cric:
+  definition before_threshold_rd equals
+    eligible_wages_rd
+    + (contracts_rd - contract_reductions_rd) * 50%
+    + (capital_rd - capital_reductions_rd)
+
+  definition before_threshold_precomm equals
+    eligible_wages_precomm
+    + (contracts_precomm - contract_reductions_precomm) * 50%
+    + (capital_precomm - capital_reductions_precomm)
+```
+
+## 8. Exclusion threshold (part 6.1)
+
+Rule [F 145 to F 151], [TA s. 1029.8.21.16.11]: the greater of the determined
+amounts and of $50,000 multiplied by the days of the taxation year and divided
+by 365.
+
+Line 146 has no note: the days are the real days of the taxation year, also
+for a year of 357 to 371 days. The limit of section 10 has a different rule.
+When the two amounts are equal, the module uses the determined amounts.
+
+```catala
+scope Cric:
+  definition minimum_amount equals $50,000 * (days_in_tax_year / 365)
+
+  definition determined_applies equals
+    determined_rd + determined_precomm >= minimum_amount
+
+  definition threshold equals
+    Money.max of minimum_amount, (determined_rd + determined_precomm)
+```
+
+## 9. Threshold for each component (line 153)
+
+Rule [F 153]: when the determined amounts are the threshold, each component
+takes its own determined amounts (lines 79 and 80).
+
+Rule [F 153], [TA s. 1029.8.21.16.11]: when the minimum is the threshold, the
+corporation divides it between the two components on the form. The amount for
+a component cannot be more than its expenditures on line 152.
+
+The corporation's decision is an input. Two decisions are encoded: R&D first
+(`minimum_to_rd_first`, the default) or pre-commercialization first.
+
+```catala
+scope Cric:
+  definition minimum_to_rd_first equals true
+
+  definition threshold_rd equals
+    if determined_applies then determined_rd
+    else if minimum_to_rd_first then
+      Money.min of minimum_amount, before_threshold_rd
+    else
+      Money.min of
+        (minimum_amount
+          - (Money.min of minimum_amount, before_threshold_precomm)),
+        before_threshold_rd
+
+  definition threshold_precomm equals
+    if determined_applies then determined_precomm
+    else if minimum_to_rd_first then
+      Money.min of
+        (minimum_amount - (Money.min of minimum_amount, before_threshold_rd)),
+        before_threshold_precomm
+    else Money.min of minimum_amount, before_threshold_precomm
+
+  definition expenditures_rd equals before_threshold_rd - threshold_rd
+
+  definition expenditures_precomm equals
+    before_threshold_precomm - threshold_precomm
+```
+
+## 10. Expenditures at the increased rate (part 7)
+
+Rule [F 160 to F 164, note 33], [TA s. 1029.8.21.16.6 to 1029.8.21.16.9]: the
+limit is $1,000,000, or the share of the corporation in an associated group
+(form RD-1029.8.EN). For a taxation year of less than 357 days (51 weeks), the
+limit is multiplied by the days of the year and divided by 365.
+
+Rule [F 165 to F 167], [TA s. 1029.8.21.16.13]: the corporation divides the
+limit between the two components on the form. The amount for a component
+cannot be more than its expenditures on line 156.
+
+Two decisions are encoded: R&D first (the default, and the decision in the
+official tables of [IP]) or pre-commercialization first
+(`limit_to_precomm_first`).
+
+```catala
+scope Cric:
+  definition expenditure_limit equals $1,000,000
+
+  definition limit_to_precomm_first equals false
+
+  definition limit equals
+    if days_in_tax_year >= 357 then expenditure_limit
+    else expenditure_limit * (days_in_tax_year / 365)
+
+  definition increased_rate_rd equals
+    if limit_to_precomm_first then
+      Money.min of
+        (limit - (Money.min of limit, expenditures_precomm)),
+        expenditures_rd
+    else Money.min of limit, expenditures_rd
+
+  definition increased_rate_precomm equals
+    if limit_to_precomm_first then Money.min of limit, expenditures_precomm
+    else
+      Money.min of
+        (limit - (Money.min of limit, expenditures_rd)),
+        expenditures_precomm
+```
+
+## 11. Credit (part 8)
+
+Rule [F 170 to F 178] and [F 190 to F 198], [TA s. 1029.8.21.16.13]: for each
+component, 30% of the expenditures at the increased rate and 20% of the other
+expenditures. Table 6 of [IP] confirms that the limit is counted after the
+threshold. Lines 179 and 199 (assistance repaid in the year) are not covered.
+
+```catala
+scope Cric:
+  definition credit_rd equals
+    increased_rate_rd * 30% + (expenditures_rd - increased_rate_rd) * 20%
+
+  definition credit_precomm equals
+    increased_rate_precomm * 30%
+    + (expenditures_precomm - increased_rate_precomm) * 20%
+
+  definition credit_total equals credit_rd + credit_precomm
+```

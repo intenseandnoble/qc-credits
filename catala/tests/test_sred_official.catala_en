@@ -1,0 +1,71 @@
+> Using Sred_federal
+
+# Federal credit: the two official worked examples
+
+Source: CRA, Assistance and Contract Payments Policy, appendix A.1 and
+example 6.1. The examples have no date: the tests use a taxation year that
+begins in 2026.
+
+## Appendix A.1
+
+Printed amounts: salary base $800,000, proxy amount $440,000, provincial tax
+credit $124,000, qualified expenditures $1,116,000, investment tax credit at
+35% $390,600.
+
+```catala
+#[test]
+declaration scope CraAppendixA1:
+  output res content Sred_federal.SredFederal
+
+scope CraAppendixA1:
+  definition res equals
+    output of Sred_federal.SredFederal with {
+      -- tax_year_start: |2026-01-01|
+      -- days_in_tax_year: 365
+      -- is_ccpc: true
+      -- is_associated: false
+      -- prior_year_taxable_capital: $0
+      -- prior_year_taxable_income: $0
+      -- salaries: $800,000
+      -- salary_base: $800,000
+      -- contracts_arm_length: $0
+      -- materials: $0
+      -- capital: $0
+      -- provincial_assistance: $124,000
+      -- other_assistance: $0
+    }
+  assertion res.prescribed_proxy_amount = $440,000
+  assertion res.qualified_expenditures = $1,116,000
+  assertion res.itc_total = $390,600
+```
+
+## Example 6.1
+
+Printed amounts: salary base $100,000, proxy amount $55,000, provincial tax
+credit $15,500, qualified expenditures $139,500.
+
+```catala
+#[test]
+declaration scope CraExample61:
+  output res content Sred_federal.SredFederal
+
+scope CraExample61:
+  definition res equals
+    output of Sred_federal.SredFederal with {
+      -- tax_year_start: |2026-01-01|
+      -- days_in_tax_year: 365
+      -- is_ccpc: true
+      -- is_associated: false
+      -- prior_year_taxable_capital: $0
+      -- prior_year_taxable_income: $0
+      -- salaries: $100,000
+      -- salary_base: $100,000
+      -- contracts_arm_length: $0
+      -- materials: $0
+      -- capital: $0
+      -- provincial_assistance: $15,500
+      -- other_assistance: $0
+    }
+  assertion res.prescribed_proxy_amount = $55,000
+  assertion res.qualified_expenditures = $139,500
+```

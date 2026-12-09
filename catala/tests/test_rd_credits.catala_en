@@ -1,0 +1,324 @@
+> Using Rd_credits
+
+> Using Cric
+
+> Using Sred_federal
+
+# The two credits together: cases worked by hand
+
+These are not official examples. The Québec part of cases 2 and 3 is in
+`test_cric_form.catala_en` (cases 4 and 10).
+
+```catala
+declaration employee content Cric.Employee
+  depends on
+    wages_total content money,
+    days_employed content integer,
+    wages_rd content money,
+    wages_precomm content money
+  equals
+    Cric.Employee {
+      -- wages_total: wages_total
+      -- days_employed: days_employed
+      -- wages_rd: wages_rd
+      -- reductions_rd: $0
+      -- wages_precomm: wages_precomm
+      -- reductions_precomm: $0
+    }
+
+declaration scope WagesOnly:
+  input days_in_tax_year content integer
+  input employees content list of Cric.Employee
+  input federal_salary_base content money
+  input prior_year_taxable_capital content money
+  input prior_year_taxable_income content money
+  output res content Rd_credits.QuebecCcpcRdCredits
+
+scope WagesOnly:
+  definition res equals
+    output of Rd_credits.QuebecCcpcRdCredits with {
+      -- tax_year_start: |2026-01-01|
+      -- days_in_tax_year: days_in_tax_year
+      -- is_associated: false
+      -- employees: employees
+      -- contracts_rd: $0
+      -- contract_reductions_rd: $0
+      -- contracts_precomm: $0
+      -- contract_reductions_precomm: $0
+      -- capital_rd: $0
+      -- capital_reductions_rd: $0
+      -- capital_precomm: $0
+      -- capital_reductions_precomm: $0
+      -- federal_salaries: federal_salary_base
+      -- federal_salary_base: federal_salary_base
+      -- federal_contracts_arm_length: $0
+      -- federal_materials: $0
+      -- federal_capital: $0
+      -- federal_other_assistance: $0
+      -- prior_year_taxable_capital: prior_year_taxable_capital
+      -- prior_year_taxable_income: prior_year_taxable_income
+    }
+```
+
+## 1. Three developers (the example of the README)
+
+Three employees, $100,000 of wages each, $80,000 for R&D.
+
+- Québec: line 79 is 3 x $18,952 x 80% = $45,484.80. The $50,000 minimum is
+  the threshold. Credit: 30% of $190,000 = $57,000.
+- Federal: proxy amount 55% of $240,000 = $132,000. Qualified expenditures:
+  $240,000 + $132,000 - $57,000 = $315,000. Credit: 35% = $110,250.
+- Total: $167,250. There is no pre-commercialization: the two decisions give
+  the same total.
+
+```catala
+#[test]
+declaration scope ThreeDevelopers:
+  output res content Rd_credits.QuebecCcpcRdCredits
+
+scope ThreeDevelopers:
+  definition res equals
+    (output of WagesOnly with {
+      -- days_in_tax_year: 365
+      -- employees:
+        map each i among List.sequence of 1, 4
+        to (employee of $100,000, 365, $80,000, $0)
+      -- federal_salary_base: $240,000
+      -- prior_year_taxable_capital: $0
+      -- prior_year_taxable_income: $0
+    }).res
+  assertion res.cric_high_rd.determined_rd = $45,484.80
+  assertion res.cric_high_rd.threshold = $50,000
+  assertion res.cric_high_rd.credit_total = $57,000
+  assertion res.federal_high_rd.prescribed_proxy_amount = $132,000
+  assertion res.federal_high_rd.qualified_expenditures = $315,000
+  assertion res.federal_high_rd.itc_total = $110,250
+  assertion res.federal_high_rd.itc_refundable = $110,250
+  assertion res.total_high_rd = $167,250
+  assertion res.total_low_rd = $167,250
+  assertion res.best_total = $167,250
+  assertion res.gain_from_allocation = $0
+  assertion not res.best_is_low_rd
+```
+
+## 2. The decision for the minimum changes the federal credit
+
+One employee, $80,000 of wages: $60,000 for R&D and $20,000 for
+pre-commercialization. Federal salary base: $60,000 (proxy amount $33,000).
+
+| | Amount V.1 | Amount V.2 | Federal base | Federal credit | Total |
+|---|---:|---:|---:|---:|---:|
+| Minimum to pre-commercialization first (`high_rd`) | $9,000 | $0 | $84,000 | $29,400 | $38,400 |
+| Minimum to R&D first (`low_rd`) | $3,000 | $6,000 | $90,000 | $31,500 | $40,500 |
+
+The difference is $2,100: 35% of $6,000.
+
+```catala
+#[test]
+declaration scope AllocationOfMinimum:
+  output res content Rd_credits.QuebecCcpcRdCredits
+
+scope AllocationOfMinimum:
+  definition res equals
+    (output of WagesOnly with {
+      -- days_in_tax_year: 365
+      -- employees: [employee of $80,000, 365, $60,000, $20,000]
+      -- federal_salary_base: $60,000
+      -- prior_year_taxable_capital: $0
+      -- prior_year_taxable_income: $0
+    }).res
+  assertion res.cric_high_rd.credit_rd = $9,000
+  assertion res.cric_high_rd.credit_precomm = $0
+  assertion res.cric_low_rd.credit_rd = $3,000
+  assertion res.cric_low_rd.credit_precomm = $6,000
+  assertion res.cric_high_rd.credit_total = $9,000
+  assertion res.cric_low_rd.credit_total = $9,000
+  assertion res.federal_high_rd.qualified_expenditures = $84,000
+  assertion res.federal_low_rd.qualified_expenditures = $90,000
+  assertion res.federal_high_rd.itc_total = $29,400
+  assertion res.federal_low_rd.itc_total = $31,500
+  assertion res.total_high_rd = $38,400
+  assertion res.total_low_rd = $40,500
+  assertion res.best_total = $40,500
+  assertion res.gain_from_allocation = $2,100
+  assertion res.best_is_low_rd
+```
+
+## 3. The decision for the limit changes the federal credit
+
+Twelve employees with $100,000 of R&D wages and six employees with $100,000 of
+pre-commercialization wages. Federal salary base: $1,200,000 (proxy amount
+$660,000).
+
+| | Amount V.1 | Amount V.2 | Federal base | Federal credit | Total |
+|---|---:|---:|---:|---:|---:|
+| Limit to R&D first (`high_rd`) | $291,772.80 | $100,000.00 | $1,568,227.20 | $548,879.52 | $940,652.32 |
+| Limit to pre-commercialization first (`low_rd`) | $245,886.40 | $145,886.40 | $1,614,113.60 | $564,939.76 | $956,712.56 |
+
+The difference is $16,060.24: 35% of $45,886.40.
+
+```catala
+#[test]
+declaration scope AllocationOfLimit:
+  output res content Rd_credits.QuebecCcpcRdCredits
+
+scope AllocationOfLimit:
+  definition res equals
+    (output of WagesOnly with {
+      -- days_in_tax_year: 365
+      -- employees:
+        (map each i among List.sequence of 1, 13
+          to (employee of $100,000, 365, $100,000, $0))
+        ++ (map each i among List.sequence of 1, 7
+          to (employee of $100,000, 365, $0, $100,000))
+      -- federal_salary_base: $1,200,000
+      -- prior_year_taxable_capital: $0
+      -- prior_year_taxable_income: $0
+    }).res
+  assertion res.cric_high_rd.credit_rd = $291,772.80
+  assertion res.cric_high_rd.credit_precomm = $100,000
+  assertion res.cric_low_rd.credit_rd = $245,886.40
+  assertion res.cric_low_rd.credit_precomm = $145,886.40
+  assertion res.federal_high_rd.qualified_expenditures = $1,568,227.20
+  assertion res.federal_low_rd.qualified_expenditures = $1,614,113.60
+  assertion res.federal_high_rd.itc_total = $548,879.52
+  assertion res.federal_low_rd.itc_total = $564,939.76
+  assertion res.total_high_rd = $940,652.32
+  assertion res.total_low_rd = $956,712.56
+  assertion res.gain_from_allocation = $16,060.24
+  assertion res.best_is_low_rd
+```
+
+## 4. The wages of budget table 6
+
+The Québec inputs are those of table 6 of "Innover pour prospérer" (see
+`test_cric_official.catala_en`). The federal salary base is the R&D wages,
+$2,400,000 (proxy amount $1,320,000). The equipment is not in the federal
+calculation.
+
+| | Amount V.1 | Amount V.2 | Federal base | Federal credit |
+|---|---:|---:|---:|---:|
+| Limit to R&D first (`high_rd`, the printed components) | $536,955 | $109,239 | $3,183,045 | $1,114,066 |
+| Limit to pre-commercialization first (`low_rd`) | $482,335 | $163,858 | $3,237,665 | $1,133,183 |
+
+The difference is $19,117: 35% of $54,619.
+
+```catala
+#[test]
+declaration scope BudgetTable6Both:
+  output res content Rd_credits.QuebecCcpcRdCredits
+
+scope BudgetTable6Both:
+  definition res equals
+    output of Rd_credits.QuebecCcpcRdCredits with {
+      -- tax_year_start: |2025-04-01|
+      -- days_in_tax_year: 365
+      -- is_associated: false
+      -- employees:
+        (map each i among List.sequence of 1, 27
+          to (employee of $90,000, 365, $90,000, $0))
+        ++ [employee of $90,000, 365, $60,000, $0]
+        ++ (map each i among List.sequence of 1, 7
+          to (employee of $90,000, 365, $0, $90,000))
+        ++ [employee of $90,000, 365, $0, $60,000]
+      -- contracts_rd: $0
+      -- contract_reductions_rd: $0
+      -- contracts_precomm: $0
+      -- contract_reductions_precomm: $0
+      -- capital_rd: $280,000
+      -- capital_reductions_rd: $0
+      -- capital_precomm: $70,000
+      -- capital_reductions_precomm: $0
+      -- federal_salaries: $2,400,000
+      -- federal_salary_base: $2,400,000
+      -- federal_contracts_arm_length: $0
+      -- federal_materials: $0
+      -- federal_capital: $0
+      -- federal_other_assistance: $0
+      -- prior_year_taxable_capital: $0
+      -- prior_year_taxable_income: $0
+    }
+  assertion round of res.cric_high_rd.credit_total = $646,193
+  assertion round of res.cric_low_rd.credit_total = $646,193
+  assertion round of res.cric_high_rd.credit_rd = $536,955
+  assertion round of res.cric_high_rd.credit_precomm = $109,239
+  assertion round of res.cric_low_rd.credit_rd = $482,335
+  assertion round of res.cric_low_rd.credit_precomm = $163,858
+  assertion round of res.federal_high_rd.qualified_expenditures = $3,183,045
+  assertion round of res.federal_low_rd.qualified_expenditures = $3,237,665
+  assertion round of res.federal_high_rd.itc_total = $1,114,066
+  assertion round of res.federal_low_rd.itc_total = $1,133,183
+  assertion round of res.gain_from_allocation = $19,117
+  assertion res.best_is_low_rd
+```
+
+## 5. Taxation year of 200 days
+
+Ten employees, $100,000 of R&D wages each, employed for the 200 days. Federal
+salary base: $1,000,000 (proxy amount $550,000).
+
+- Québec: limit $547,945.21, credit $234,025.20 (case 2 of
+  `test_cric_form.catala_en`).
+- Federal: limit $6,000,000 x 200 / 365 = $3,287,671.23. Qualified
+  expenditures: $1,550,000 - $234,025.20 = $1,315,974.80. Credit: 35%
+  = $460,591.18.
+- Total: $694,616.38.
+
+```catala
+#[test]
+declaration scope ShortYearBoth:
+  output res content Rd_credits.QuebecCcpcRdCredits
+
+scope ShortYearBoth:
+  definition res equals
+    (output of WagesOnly with {
+      -- days_in_tax_year: 200
+      -- employees:
+        map each i among List.sequence of 1, 11
+        to (employee of $100,000, 200, $100,000, $0)
+      -- federal_salary_base: $1,000,000
+      -- prior_year_taxable_capital: $0
+      -- prior_year_taxable_income: $0
+    }).res
+  assertion res.cric_high_rd.limit = $547,945.21
+  assertion res.cric_high_rd.credit_total = $234,025.20
+  assertion res.federal_high_rd.expenditure_limit = $3,287,671.23
+  assertion res.federal_high_rd.qualified_expenditures = $1,315,974.80
+  assertion res.federal_high_rd.itc_total = $460,591.18
+  assertion res.best_total = $694,616.38
+  assertion res.gain_from_allocation = $0
+```
+
+## 6. Taxable capital and taxable income of the previous year
+
+The three developers of case 1, with a taxable capital of $45,000,000 and a
+taxable income of $300,000 in the previous year.
+
+- Expenditure limit: $3,000,000. The credit does not change: $110,250.
+- Limit for the income: $250,000. The corporation is not a qualifying
+  corporation. The credit is below the expenditure limit: all of it is
+  refundable.
+
+```catala
+#[test]
+declaration scope LargerCorporation:
+  output res content Rd_credits.QuebecCcpcRdCredits
+
+scope LargerCorporation:
+  definition res equals
+    (output of WagesOnly with {
+      -- days_in_tax_year: 365
+      -- employees:
+        map each i among List.sequence of 1, 4
+        to (employee of $100,000, 365, $80,000, $0)
+      -- federal_salary_base: $240,000
+      -- prior_year_taxable_capital: $45,000,000
+      -- prior_year_taxable_income: $300,000
+    }).res
+  assertion res.federal_high_rd.expenditure_limit = $3,000,000
+  assertion res.federal_high_rd.qualifying_income_limit = $250,000
+  assertion not res.federal_high_rd.is_qualifying_corporation
+  assertion res.federal_high_rd.itc_total = $110,250
+  assertion res.federal_high_rd.itc_refundable = $110,250
+  assertion res.best_total = $167,250
+```

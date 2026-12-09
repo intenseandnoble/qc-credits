@@ -1,0 +1,562 @@
+> Using Cric
+
+# CRIC: cases worked by hand from the lines of form RD-1029.8.CR
+
+These are not official examples. Each case is a hand calculation that follows
+the lines of the form (version 2026-09). The amounts are in the text before
+each test. Taxation years begin in 2026: the basic personal amount is $18,952.
+
+```catala
+declaration employee content Cric.Employee
+  depends on
+    wages_total content money,
+    days_employed content integer,
+    wages_rd content money,
+    wages_precomm content money
+  equals
+    Cric.Employee {
+      -- wages_total: wages_total
+      -- days_employed: days_employed
+      -- wages_rd: wages_rd
+      -- reductions_rd: $0
+      -- wages_precomm: wages_precomm
+      -- reductions_precomm: $0
+    }
+
+declaration scope WagesOnly:
+  input days_in_tax_year content integer
+  input employees content list of Cric.Employee
+  output res content Cric.Cric
+
+scope WagesOnly:
+  definition res equals
+    output of Cric.Cric with {
+      -- tax_year_start: |2026-01-01|
+      -- days_in_tax_year: days_in_tax_year
+      -- employees: employees
+      -- contracts_rd: $0
+      -- contract_reductions_rd: $0
+      -- contracts_precomm: $0
+      -- contract_reductions_precomm: $0
+      -- capital_rd: $0
+      -- capital_reductions_rd: $0
+      -- capital_precomm: $0
+      -- capital_reductions_precomm: $0
+    }
+```
+
+## 1. Taxation year of 200 days, the minimum applies
+
+One employee, $60,000 of R&D wages, employed for the 200 days.
+
+- Column L: $18,952 x 200 / 365 = $10,384.66. Column O: $10,384.66.
+- Line 149: $50,000 x 200 / 365 = $27,397.26. Line 151: $27,397.26.
+- Line 156 A: $60,000 - $27,397.26 = $32,602.74.
+- Line 164: $1,000,000 x 200 / 365 = $547,945.21.
+- Line 180: 30% of $32,602.74 = $9,780.82.
+
+```catala
+#[test]
+declaration scope ShortYearMinimum:
+  output res content Cric.Cric
+
+scope ShortYearMinimum:
+  definition res equals
+    (output of WagesOnly with {
+      -- days_in_tax_year: 200
+      -- employees: [employee of $60,000, 200, $60,000, $0]
+    }).res
+  assertion res.determined_rd = $10,384.66
+  assertion res.minimum_amount = $27,397.26
+  assertion res.threshold = $27,397.26
+  assertion res.threshold_rd = $27,397.26
+  assertion res.expenditures_rd = $32,602.74
+  assertion res.limit = $547,945.21
+  assertion res.credit_rd = $9,780.82
+  assertion res.credit_total = $9,780.82
+```
+
+## 2. Taxation year of 200 days, the limit applies
+
+Ten employees, $100,000 of R&D wages each, employed for the 200 days.
+
+- Line 79: 10 x $10,384.66 = $103,846.60. This is the threshold.
+- Line 156 A: $1,000,000 - $103,846.60 = $896,153.40.
+- Line 164: $547,945.21. Line 167 A: $547,945.21.
+- Line 180: 30% of $547,945.21 + 20% of $348,208.19
+  = $164,383.56 + $69,641.64 = $234,025.20.
+
+```catala
+#[test]
+declaration scope ShortYearLimit:
+  output res content Cric.Cric
+
+scope ShortYearLimit:
+  definition res equals
+    (output of WagesOnly with {
+      -- days_in_tax_year: 200
+      -- employees:
+        map each i among List.sequence of 1, 11
+        to (employee of $100,000, 200, $100,000, $0)
+    }).res
+  assertion res.determined_rd = $103,846.60
+  assertion res.threshold = $103,846.60
+  assertion res.expenditures_rd = $896,153.40
+  assertion res.limit = $547,945.21
+  assertion res.increased_rate_rd = $547,945.21
+  assertion res.credit_total = $234,025.20
+```
+
+## 3. Days of the taxation year: 356, 357, 364 and 371
+
+Twelve employees, $100,000 of R&D wages each, employed all the year. Line 138 A
+is $1,200,000.
+
+| Days | Column L | Line 79 | Line 149 | Line 164 | Line 156 A | Line 180 |
+|---:|---:|---:|---:|---:|---:|---:|
+| 356 | $18,484.69 | $221,816.28 | $48,767.12 | $975,342.47 | $978,183.72 | $293,170.99 |
+| 357 | $18,536.61 | $222,439.32 | $48,904.11 | $1,000,000 | $977,560.68 | $293,268.20 |
+| 364 | $18,900.08 | $226,800.96 | $49,863.01 | $1,000,000 | $973,199.04 | $291,959.71 |
+| 371 | $19,263.54 | $231,162.48 | $50,821.92 | $1,000,000 | $968,837.52 | $290,651.26 |
+
+The limit is reduced only for a year of less than 357 days (note 33 of the
+form). The minimum on line 149 uses the real days in all cases.
+
+For 356 days: 30% of $975,342.47 + 20% of $2,841.25 = $292,602.74 + $568.25.
+
+```catala
+#[test]
+declaration scope Year356Days:
+  output res content Cric.Cric
+
+scope Year356Days:
+  definition res equals
+    (output of WagesOnly with {
+      -- days_in_tax_year: 356
+      -- employees:
+        map each i among List.sequence of 1, 13
+        to (employee of $100,000, 356, $100,000, $0)
+    }).res
+  assertion res.determined_rd = $221,816.28
+  assertion res.minimum_amount = $48,767.12
+  assertion res.limit = $975,342.47
+  assertion res.expenditures_rd = $978,183.72
+  assertion res.credit_total = $293,170.99
+
+#[test]
+declaration scope Year357Days:
+  output res content Cric.Cric
+
+scope Year357Days:
+  definition res equals
+    (output of WagesOnly with {
+      -- days_in_tax_year: 357
+      -- employees:
+        map each i among List.sequence of 1, 13
+        to (employee of $100,000, 357, $100,000, $0)
+    }).res
+  assertion res.determined_rd = $222,439.32
+  assertion res.minimum_amount = $48,904.11
+  assertion res.limit = $1,000,000
+  assertion res.expenditures_rd = $977,560.68
+  assertion res.credit_total = $293,268.20
+
+#[test]
+declaration scope Year364Days:
+  output res content Cric.Cric
+
+scope Year364Days:
+  definition res equals
+    (output of WagesOnly with {
+      -- days_in_tax_year: 364
+      -- employees:
+        map each i among List.sequence of 1, 13
+        to (employee of $100,000, 364, $100,000, $0)
+    }).res
+  assertion res.determined_rd = $226,800.96
+  assertion res.minimum_amount = $49,863.01
+  assertion res.limit = $1,000,000
+  assertion res.expenditures_rd = $973,199.04
+  assertion res.credit_total = $291,959.71
+
+#[test]
+declaration scope Year371Days:
+  output res content Cric.Cric
+
+scope Year371Days:
+  definition res equals
+    (output of WagesOnly with {
+      -- days_in_tax_year: 371
+      -- employees:
+        map each i among List.sequence of 1, 13
+        to (employee of $100,000, 371, $100,000, $0)
+    }).res
+  assertion res.determined_rd = $231,162.48
+  assertion res.minimum_amount = $50,821.92
+  assertion res.limit = $1,000,000
+  assertion res.expenditures_rd = $968,837.52
+  assertion res.credit_total = $290,651.26
+```
+
+## 4. The corporation divides the minimum (line 153)
+
+One employee, $80,000 of wages: $60,000 for R&D and $20,000 for
+pre-commercialization.
+
+- Column O: $18,952 x 60,000 / 80,000 = $14,214 and $18,952 x 20,000 / 80,000
+  = $4,738. Line 81: $18,952. The $50,000 minimum is the threshold.
+- R&D first: line 153 is $50,000 and $0. Line 156 is $10,000 and $20,000.
+  The credit is $3,000 and $6,000.
+- Pre-commercialization first: line 153 is $30,000 and $20,000. Line 156 is
+  $30,000 and $0. The credit is $9,000 and $0.
+- The total is $9,000 for the two decisions.
+
+```catala
+#[test]
+declaration scope MinimumToRdFirst:
+  output res content Cric.Cric
+
+scope MinimumToRdFirst:
+  definition res equals
+    (output of WagesOnly with {
+      -- days_in_tax_year: 365
+      -- employees: [employee of $80,000, 365, $60,000, $20,000]
+    }).res
+  assertion res.determined_rd = $14,214
+  assertion res.determined_precomm = $4,738
+  assertion res.threshold = $50,000
+  assertion res.threshold_rd = $50,000
+  assertion res.threshold_precomm = $0
+  assertion res.expenditures_rd = $10,000
+  assertion res.expenditures_precomm = $20,000
+  assertion res.credit_rd = $3,000
+  assertion res.credit_precomm = $6,000
+  assertion res.credit_total = $9,000
+
+#[test]
+declaration scope MinimumToPrecommFirst:
+  output res content Cric.Cric
+
+scope MinimumToPrecommFirst:
+  definition res equals
+    output of Cric.Cric with {
+      -- tax_year_start: |2026-01-01|
+      -- days_in_tax_year: 365
+      -- employees: [employee of $80,000, 365, $60,000, $20,000]
+      -- contracts_rd: $0
+      -- contract_reductions_rd: $0
+      -- contracts_precomm: $0
+      -- contract_reductions_precomm: $0
+      -- capital_rd: $0
+      -- capital_reductions_rd: $0
+      -- capital_precomm: $0
+      -- capital_reductions_precomm: $0
+      -- minimum_to_rd_first: false
+    }
+  assertion res.threshold = $50,000
+  assertion res.threshold_rd = $30,000
+  assertion res.threshold_precomm = $20,000
+  assertion res.expenditures_rd = $30,000
+  assertion res.expenditures_precomm = $0
+  assertion res.credit_rd = $9,000
+  assertion res.credit_precomm = $0
+  assertion res.credit_total = $9,000
+```
+
+## 5. Two lines for one employee
+
+The employee of case 4 has two lines in table 2.1: $50,000 for direct
+activities and $10,000 for support activities. Column N is $80,000 on each
+line. The determined amounts are the same as in case 4:
+$18,952 x 50,000 / 80,000 + $18,952 x 10,000 / 80,000 = $11,845 + $2,369
+= $14,214.
+
+```catala
+#[test]
+declaration scope TwoLinesOneEmployee:
+  output res content Cric.Cric
+
+scope TwoLinesOneEmployee:
+  definition res equals
+    (output of WagesOnly with {
+      -- days_in_tax_year: 365
+      -- employees:
+        [employee of $80,000, 365, $50,000, $0;
+         employee of $80,000, 365, $10,000, $20,000]
+    }).res
+  assertion res.determined_rd = $14,214
+  assertion res.determined_precomm = $4,738
+  assertion res.eligible_wages_rd = $60,000
+  assertion res.credit_total = $9,000
+```
+
+## 6. Expenditures that are less than the minimum
+
+One employee, $40,000 of wages: $30,000 for R&D and $10,000 for
+pre-commercialization. Line 153 cannot be more than line 152 in each column:
+$30,000 and $10,000. Line 156 is $0 in the two columns. No credit.
+
+```catala
+#[test]
+declaration scope BelowTheMinimum:
+  output res content Cric.Cric
+
+scope BelowTheMinimum:
+  definition res equals
+    (output of WagesOnly with {
+      -- days_in_tax_year: 365
+      -- employees: [employee of $40,000, 365, $30,000, $10,000]
+    }).res
+  assertion res.threshold = $50,000
+  assertion res.threshold_rd = $30,000
+  assertion res.threshold_precomm = $10,000
+  assertion res.expenditures_rd = $0
+  assertion res.expenditures_precomm = $0
+  assertion res.credit_total = $0
+```
+
+## 7. An employee who is employed for a part of the year
+
+Three employees with $90,000 of R&D wages for the year, and one employee with
+$40,000 of R&D wages who is employed for 146 days.
+
+- Column L for the fourth employee: $18,952 x 146 / 365 = $7,580.80.
+- Line 79: 3 x $18,952 + $7,580.80 = $64,436.80. This is the threshold.
+- Line 156 A: $310,000 - $64,436.80 = $245,563.20.
+- Line 180: 30% of $245,563.20 = $73,668.96.
+
+```catala
+#[test]
+declaration scope PartYearEmployee:
+  output res content Cric.Cric
+
+scope PartYearEmployee:
+  definition res equals
+    (output of WagesOnly with {
+      -- days_in_tax_year: 365
+      -- employees:
+        (map each i among List.sequence of 1, 4
+          to (employee of $90,000, 365, $90,000, $0))
+        ++ [employee of $40,000, 146, $40,000, $0]
+    }).res
+  assertion res.determined_rd = $64,436.80
+  assertion res.threshold = $64,436.80
+  assertion res.expenditures_rd = $245,563.20
+  assertion res.credit_total = $73,668.96
+```
+
+## 8. Reductions for employees, contracts and equipment
+
+Columns F and G reduce the wages of each line. Lines 114 and 126 reduce the
+contracts and the equipment. The 50% applies after the reduction (line 120).
+
+| Employee | Total wages | Activity | Column E | Columns F + G | Column H | Column O |
+|---|---:|---|---:|---:|---:|---:|
+| 1 | $100,000 | R&D | $100,000 | $30,000 | $70,000 | $18,952 |
+| 2 | $50,000 | R&D | $20,000 | $15,000 | $5,000 | $5,000 |
+| 3 | $90,000 | Pre-comm. | $45,000 | $5,000 | $40,000 | $9,476 |
+| 4 | $80,000 | R&D | $80,000 | $0 | $80,000 | $18,952 |
+
+For employee 2, column L x M / N is $18,952 x 20,000 / 50,000 = $7,580.80.
+Column O cannot be more than column H: $5,000.
+
+- Lines 59 and 60: $155,000 and $40,000. Lines 79 and 80: $42,904 and $9,476.
+- Line 81: $52,380. It is more than $50,000: it is the threshold.
+- Line 121 A: ($100,000 - $20,000) x 50% = $40,000.
+- Line 131 A: $30,000 - $10,000 = $20,000.
+- Line 138: $215,000 and $40,000. Line 156: $172,096 and $30,524.
+- Lines 180 and 200: $51,628.80 and $9,157.20. Total: $60,786.
+
+```catala
+#[test]
+declaration scope Reductions:
+  output res content Cric.Cric
+
+scope Reductions:
+  definition res equals
+    output of Cric.Cric with {
+      -- tax_year_start: |2026-01-01|
+      -- days_in_tax_year: 365
+      -- employees:
+        [Cric.Employee {
+           -- wages_total: $100,000
+           -- days_employed: 365
+           -- wages_rd: $100,000
+           -- reductions_rd: $30,000
+           -- wages_precomm: $0
+           -- reductions_precomm: $0
+         };
+         Cric.Employee {
+           -- wages_total: $50,000
+           -- days_employed: 365
+           -- wages_rd: $20,000
+           -- reductions_rd: $15,000
+           -- wages_precomm: $0
+           -- reductions_precomm: $0
+         };
+         Cric.Employee {
+           -- wages_total: $90,000
+           -- days_employed: 365
+           -- wages_rd: $0
+           -- reductions_rd: $0
+           -- wages_precomm: $45,000
+           -- reductions_precomm: $5,000
+         };
+         employee of $80,000, 365, $80,000, $0]
+      -- contracts_rd: $100,000
+      -- contract_reductions_rd: $20,000
+      -- contracts_precomm: $0
+      -- contract_reductions_precomm: $0
+      -- capital_rd: $30,000
+      -- capital_reductions_rd: $10,000
+      -- capital_precomm: $0
+      -- capital_reductions_precomm: $0
+    }
+  assertion res.eligible_wages_rd = $155,000
+  assertion res.eligible_wages_precomm = $40,000
+  assertion res.determined_rd = $42,904
+  assertion res.determined_precomm = $9,476
+  assertion res.threshold = $52,380
+  assertion res.before_threshold_rd = $215,000
+  assertion res.before_threshold_precomm = $40,000
+  assertion res.expenditures_rd = $172,096
+  assertion res.expenditures_precomm = $30,524
+  assertion res.credit_rd = $51,628.80
+  assertion res.credit_precomm = $9,157.20
+  assertion res.credit_total = $60,786
+```
+
+## 9. Contracts only
+
+No employee. $300,000 paid to an arm's-length subcontractor for R&D.
+
+- Line 121 A: $150,000. Line 151: the $50,000 minimum. Line 156 A: $100,000.
+- Line 180: $30,000.
+
+```catala
+#[test]
+declaration scope ContractsOnly:
+  output res content Cric.Cric
+
+scope ContractsOnly:
+  definition res equals
+    output of Cric.Cric with {
+      -- tax_year_start: |2026-01-01|
+      -- days_in_tax_year: 365
+      -- employees: []
+      -- contracts_rd: $300,000
+      -- contract_reductions_rd: $0
+      -- contracts_precomm: $0
+      -- contract_reductions_precomm: $0
+      -- capital_rd: $0
+      -- capital_reductions_rd: $0
+      -- capital_precomm: $0
+      -- capital_reductions_precomm: $0
+    }
+  assertion res.base_amount = $18,952
+  assertion res.before_threshold_rd = $150,000
+  assertion res.threshold = $50,000
+  assertion res.expenditures_rd = $100,000
+  assertion res.credit_total = $30,000
+```
+
+## 10. The corporation divides the limit (line 165)
+
+Twelve employees with $100,000 of R&D wages and six employees with $100,000 of
+pre-commercialization wages.
+
+- Lines 79 and 80: 12 x $18,952 = $227,424 and 6 x $18,952 = $113,712.
+- Line 156: $972,576 and $486,288. Total: $1,458,864. Line 164: $1,000,000.
+- R&D first: line 167 is $972,576 and $27,424.
+  Line 180: 30% of $972,576 = $291,772.80.
+  Line 200: 30% of $27,424 + 20% of $458,864 = $100,000.
+- Pre-commercialization first: line 167 is $513,712 and $486,288.
+  Line 180: 30% of $513,712 + 20% of $458,864 = $245,886.40.
+  Line 200: 30% of $486,288 = $145,886.40.
+- The total is $391,772.80 for the two decisions.
+
+```catala
+declaration eighteen_employees content list of Cric.Employee equals
+  (map each i among List.sequence of 1, 13
+    to (employee of $100,000, 365, $100,000, $0))
+  ++ (map each i among List.sequence of 1, 7
+    to (employee of $100,000, 365, $0, $100,000))
+
+#[test]
+declaration scope LimitToRdFirst:
+  output res content Cric.Cric
+
+scope LimitToRdFirst:
+  definition res equals
+    (output of WagesOnly with {
+      -- days_in_tax_year: 365
+      -- employees: eighteen_employees
+    }).res
+  assertion res.determined_rd = $227,424
+  assertion res.determined_precomm = $113,712
+  assertion res.expenditures_rd = $972,576
+  assertion res.expenditures_precomm = $486,288
+  assertion res.increased_rate_rd = $972,576
+  assertion res.increased_rate_precomm = $27,424
+  assertion res.credit_rd = $291,772.80
+  assertion res.credit_precomm = $100,000
+  assertion res.credit_total = $391,772.80
+
+#[test]
+declaration scope LimitToPrecommFirst:
+  output res content Cric.Cric
+
+scope LimitToPrecommFirst:
+  definition res equals
+    output of Cric.Cric with {
+      -- tax_year_start: |2026-01-01|
+      -- days_in_tax_year: 365
+      -- employees: eighteen_employees
+      -- contracts_rd: $0
+      -- contract_reductions_rd: $0
+      -- contracts_precomm: $0
+      -- contract_reductions_precomm: $0
+      -- capital_rd: $0
+      -- capital_reductions_rd: $0
+      -- capital_precomm: $0
+      -- capital_reductions_precomm: $0
+      -- limit_to_precomm_first: true
+    }
+  assertion res.increased_rate_rd = $513,712
+  assertion res.increased_rate_precomm = $486,288
+  assertion res.credit_rd = $245,886.40
+  assertion res.credit_precomm = $145,886.40
+  assertion res.credit_total = $391,772.80
+```
+
+## 11. A share of the limit in an associated group (line 160)
+
+The corporation of case 10 has $400,000 of the limit on form RD-1029.8.EN.
+The credit is 20% of $1,458,864 + 10% of $400,000 = $331,772.80.
+
+```catala
+#[test]
+declaration scope ShareOfTheLimit:
+  output res content Cric.Cric
+
+scope ShareOfTheLimit:
+  definition res equals
+    output of Cric.Cric with {
+      -- tax_year_start: |2026-01-01|
+      -- days_in_tax_year: 365
+      -- employees: eighteen_employees
+      -- contracts_rd: $0
+      -- contract_reductions_rd: $0
+      -- contracts_precomm: $0
+      -- contract_reductions_precomm: $0
+      -- capital_rd: $0
+      -- capital_reductions_rd: $0
+      -- capital_precomm: $0
+      -- capital_reductions_precomm: $0
+      -- expenditure_limit: $400,000
+    }
+  assertion res.limit = $400,000
+  assertion res.increased_rate_rd = $400,000
+  assertion res.increased_rate_precomm = $0
+  assertion res.credit_total = $331,772.80
+```
