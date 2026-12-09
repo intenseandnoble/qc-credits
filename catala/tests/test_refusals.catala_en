@@ -133,9 +133,9 @@ tax_year_start = |2025-03-25|
 │
 │  During evaluation: an assertion doesn't hold.
 │
-├─➤ src/cric.catala_en:172.3-42:
+├─➤ src/cric.catala_en:185.3-42:
 │     │
-│ 172 │   assertion tax_year_start > |2025-03-25|
+│ 185 │   assertion tax_year_start > |2025-03-25|
 │     │   ‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾
 └─ CRIC: tax credit for R&D and pre-commercialization (Québec)
    └─ 4. Limits of this version
@@ -168,9 +168,9 @@ $ catala interpret -s NoParameterYet
 │  During evaluation: no applicable rule to define this variable in this
 │  situation.
 │
-├─➤ src/cric.catala_en:116.10-21:
+├─➤ src/cric.catala_en:123.10-21:
 │     │
-│ 116 │   output base_amount content money
+│ 123 │   output base_amount content money
 │     │          ‾‾‾‾‾‾‾‾‾‾‾
 └─ CRIC: tax credit for R&D and pre-commercialization (Québec)
    └─ 3. The scope
@@ -213,25 +213,25 @@ days_in_tax_year = 365
 │
 │  During evaluation: an assertion doesn't hold.
 │
-├─➤ src/cric.catala_en:184.3-192.56:
+├─➤ src/cric.catala_en:197.3-205.56:
 │     │
-│ 184 │   assertion
+│ 197 │   assertion
 │     │   ‾‾‾‾‾‾‾‾‾
-│ 185 │     for all e among employees we have
+│ 198 │     for all e among employees we have
 │     │     ‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾
-│ 186 │       e.days_employed >= 0
+│ 199 │       e.days_employed >= 0
 │     │       ‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾
-│ 187 │       and e.days_employed <= days_in_tax_year
+│ 200 │       and e.days_employed <= days_in_tax_year
 │     │       ‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾
-│ 188 │       and e.wages_rd >= $0 and e.reductions_rd >= $0
+│ 201 │       and e.wages_rd >= $0 and e.reductions_rd >= $0
 │     │       ‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾
-│ 189 │       and e.reductions_rd <= e.wages_rd
+│ 202 │       and e.reductions_rd <= e.wages_rd
 │     │       ‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾
-│ 190 │       and e.wages_precomm >= $0 and e.reductions_precomm >= $0
+│ 203 │       and e.wages_precomm >= $0 and e.reductions_precomm >= $0
 │     │       ‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾
-│ 191 │       and e.reductions_precomm <= e.wages_precomm
+│ 204 │       and e.reductions_precomm <= e.wages_precomm
 │     │       ‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾
-│ 192 │       and e.wages_rd + e.wages_precomm <= e.wages_total
+│ 205 │       and e.wages_rd + e.wages_precomm <= e.wages_total
 │     │       ‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾
 └─ CRIC: tax credit for R&D and pre-commercialization (Québec)
    └─ 4. Limits of this version
@@ -271,25 +271,25 @@ contracts_rd = $50,000.00
 │
 │  During evaluation: an assertion doesn't hold.
 │
-├─➤ src/cric.catala_en:175.3-183.54:
+├─➤ src/cric.catala_en:188.3-196.54:
 │     │
-│ 175 │   assertion
+│ 188 │   assertion
 │     │   ‾‾‾‾‾‾‾‾‾
-│ 176 │     contracts_rd >= $0 and contract_reductions_rd >= $0
+│ 189 │     contracts_rd >= $0 and contract_reductions_rd >= $0
 │     │     ‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾
-│ 177 │     and contract_reductions_rd <= contracts_rd
+│ 190 │     and contract_reductions_rd <= contracts_rd
 │     │     ‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾
-│ 178 │     and contracts_precomm >= $0 and contract_reductions_precomm >= $0
+│ 191 │     and contracts_precomm >= $0 and contract_reductions_precomm >= $0
 │     │     ‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾
-│ 179 │     and contract_reductions_precomm <= contracts_precomm
+│ 192 │     and contract_reductions_precomm <= contracts_precomm
 │     │     ‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾
-│ 180 │     and capital_rd >= $0 and capital_reductions_rd >= $0
+│ 193 │     and capital_rd >= $0 and capital_reductions_rd >= $0
 │     │     ‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾
-│ 181 │     and capital_reductions_rd <= capital_rd
+│ 194 │     and capital_reductions_rd <= capital_rd
 │     │     ‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾
-│ 182 │     and capital_precomm >= $0 and capital_reductions_precomm >= $0
+│ 195 │     and capital_precomm >= $0 and capital_reductions_precomm >= $0
 │     │     ‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾
-│ 183 │     and capital_reductions_precomm <= capital_precomm
+│ 196 │     and capital_reductions_precomm <= capital_precomm
 │     │     ‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾
 └─ CRIC: tax credit for R&D and pre-commercialization (Québec)
    └─ 4. Limits of this version
@@ -322,9 +322,9 @@ days_in_tax_year = 372
 │
 │  During evaluation: an assertion doesn't hold.
 │
-├─➤ src/cric.catala_en:173.3-62:
+├─➤ src/cric.catala_en:186.3-62:
 │     │
-│ 173 │   assertion days_in_tax_year >= 1 and days_in_tax_year <= 371
+│ 186 │   assertion days_in_tax_year >= 1 and days_in_tax_year <= 371
 │     │   ‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾
 └─ CRIC: tax credit for R&D and pre-commercialization (Québec)
    └─ 4. Limits of this version
@@ -357,9 +357,9 @@ expenditure_limit = Present content ($1,000,001.00, tests/test_refusals.catala_e
 │
 │  During evaluation: an assertion doesn't hold.
 │
-├─➤ src/cric.catala_en:174.3-72:
+├─➤ src/cric.catala_en:187.3-72:
 │     │
-│ 174 │   assertion expenditure_limit >= $0 and expenditure_limit <= $1,000,000
+│ 187 │   assertion expenditure_limit >= $0 and expenditure_limit <= $1,000,000
 │     │   ‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾
 └─ CRIC: tax credit for R&D and pre-commercialization (Québec)
    └─ 4. Limits of this version

@@ -1,0 +1,64 @@
+# References between sections of the Taxation Act that the text of the engine
+# relies on. tools/check_citations.py looks for each one in the reference
+# lists of lean-qc-law.
+#
+#   source -> target : statement        the reference must be present
+#   source -/-> target : statement      the reference must be absent
+#
+# A place is written as in a citation: ".11" is section 1029.8.21.16.11,
+# ".11 al. 2 a)" is paragraph a) of its second "alinéa".
+
+# Basic personal amount (rules Q3 and Q4)
+.11 al. 2 a) -> 752.0.0.1 : The employee amount of the R&D component uses the basic personal amount
+.11 al. 2 a) -> 750.2 : That amount is the indexed amount
+.12 al. 2 a) -> 752.0.0.1 : The employee amount of the pre-commercialization component uses the same amount
+.12 al. 2 a) -> 750.2 : That amount is the indexed amount
+
+# The formula and its letters (rules Q5 and Q6)
+.11 al. 2 -> .11 b) : The letters of the second "alinéa" belong to the formula of paragraph b)
+.12 al. 2 -> .12 b) : The same for the pre-commercialization component
+.11 al. 2 a) -> .3 b) : The employees of a party not at arm's length count for the R&D threshold
+.12 al. 2 a) -> .4 b) : The same for the pre-commercialization threshold
+
+# Minimum and threshold (rules Q9 to Q12)
+.11 a) -> .11 b) : The minimum is compared with the employee amounts of the R&D component
+.11 a) -> .12 b) : and with the employee amounts of the pre-commercialization component
+.12 a) -> .11 b) : The pre-commercialization threshold uses the two components too
+.12 a) -> .12 b) : The pre-commercialization threshold uses the two components too
+
+# Expenditures (rules Q2, Q7 and Q8)
+.1 -> .3 : The R&D expenditure is defined in section .3
+.1 -> .4 : The pre-commercialization expenditure is defined in section .4
+.5 -> .3 : Section .5 removes costs from the R&D expenditure
+.5 -> .4 : Section .5 removes costs from the pre-commercialization expenditure
+.16 -> .3 : The reductions for assistance apply to the R&D expenditure
+.16 -> .4 : The reductions for assistance apply to the pre-commercialization expenditure
+.16 -> .13 : The reductions apply when the credit of a corporation is computed
+.22 -> .3 : A benefit or advantage reduces the R&D expenditure
+.22 -> .4 : A benefit or advantage reduces the pre-commercialization expenditure
+
+.15 -> .3 c) : The condition to claim names the contract paragraphs of the R&D expenditure
+.15 -> .4 c) : and of the pre-commercialization expenditure
+.3 k) -> .3 al. 2 : The equipment paragraph has conditions in the second "alinéa"
+
+# Open point I-4: the reductions and the threshold are in separate sections
+.16 -/-> .11 : The reductions for assistance do not refer to the R&D threshold
+.16 -/-> .12 : The reductions for assistance do not refer to the pre-commercialization threshold
+.11 -/-> .16 : The R&D threshold does not refer to the reductions for assistance
+.12 -/-> .16 : The pre-commercialization threshold does not refer to the reductions for assistance
+
+# Limit (rules Q13 and Q14)
+.6 -> .7 : Associated corporations divide the limit by agreement
+.6 -> .8 : With no agreement, the limit is attributed to them
+.9 -> .6 : The rule for a short taxation year changes the limit of section .6
+.9 a) -> .9 b) : The rule for two taxation years in one calendar year is subject to the short-year rule
+.13 -> .7 : The credit of a corporation uses the limit after the agreement
+
+# Not covered by the engine
+.14 -/-> .6 : The credit of a partnership member has no limit, thus no increased rate
+.14 -/-> .7 : The credit of a partnership member has no limit, thus no increased rate
+.17 -> .16 : The credit for assistance repaid refers to the reductions
+.17 -> .13 : The credit for assistance repaid refers to the credit of a corporation
+.18 -> .14 : The same for a partnership
+1129.0.10.12 -> .13 : The special tax refers to the credit of a corporation
+1129.0.10.12 -> .3 k) : The special tax refers to the equipment in the R&D expenditure

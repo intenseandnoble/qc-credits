@@ -10,7 +10,7 @@ legislation, with a reference to its official source. The Québec part follows
 form RD-1029.8.CR line by line. The results are tested against the examples
 that the two governments publish.
 
-> This is a calculation engine. It is not tax advice. No tax specialist has reviewed it yet.
+> **This is a calculation engine. It is not tax advice. No tax specialist has reviewed it yet.
 
 | | |
 |---|---|
@@ -19,6 +19,7 @@ that the two governments publish.
 | Sources of the rules | Form RD-1029.8.CR (2026-09), Income Tax Act sections 127 and 127.1, the Québec budget documents, three CRA policies |
 | Official amounts reproduced | 13 of 13, from 4 published examples |
 | Tests | 411 pass in the Catala interpreter, 400 pass on the generated Python |
+| Citations | 40 Taxation Act sections and 37 paragraphs checked against the index of lean-qc-law: all in force |
 | Output | A Python package that other software can call |
 
 ## An example
@@ -106,6 +107,17 @@ tests pass on that Python package.
 **5. Refusals.** 11 tests make sure that a case outside the limits gives an
 error and not an amount.
 
+**6. Citations.** `tools/check_citations.py` compares each Taxation Act
+citation with the data of
+[lean-qc-law](https://github.com/andrewkoumoudjian/lean-qc-law), which states
+each article of the Québec statutes with its status, its paragraphs and its
+references to other provisions. The 40 cited sections and the 37 cited
+paragraphs exist and are in force. 40 references between sections that the
+text of the engine relies on are as expected. The result is in
+[docs/CITATIONS.md](docs/CITATIONS.md). This check proves that a citation
+points to a real provision. It does not prove that the rule says what the
+provision says.
+
 The limit of these checks: an official example exists only for a full year
 with wages and equipment. For the other paths, the hand calculations and the
 two programs agree, but the same author made the reading of the form, the
@@ -165,6 +177,11 @@ This is a reading of the texts, not a confirmed rule. It is open point I-3 in
 
 ## Quick start
 
+To run the example, Python 3.12 or later is sufficient. The folder
+`dist/python` has a copy of the generated package.
+
+    python3 examples/three_developers.py
+
 To run the tests and to build the package again, you need Catala 1.3.2 (the
 commands `clerk` and `catala`).
 
@@ -174,6 +191,12 @@ commands `clerk` and `catala`).
     clerk build                     # writes catala/_target/python/qc_credits
     cd ..
     python3 examples/three_developers.py
+
+To run the citation check, you need a copy of lean-qc-law. The check reads
+its files as text. It does not need Lean.
+
+    git clone https://github.com/andrewkoumoudjian/lean-qc-law ../lean-qc-law
+    python3 tools/check_citations.py --index ../lean-qc-law --report docs/CITATIONS.md
 
 Without a local Catala, the container image that lean-qc-law uses is an
 alternative. It was not tested with this project.
@@ -189,11 +212,13 @@ alternative. It was not tested with this project.
 | `catala/src/` | The three modules: `cric`, `sred_federal`, `rd_credits` |
 | `catala/tests/` | Official examples, hand calculations, 350 generated cases, refusals |
 | `oracle/` | The second calculation, and the generator of the random cases |
+| `tools/` | The citation check, and the list of references that it expects |
 | `examples/` | A script that calls the generated Python package |
 | `dist/python/` | A copy of the generated Python package for this version |
 | `RULES.md` | Each rule, its source, its verification status, its tests |
 | `docs/STATUS.md` | Test results, changes, limits, and open points in detail |
 | `docs/CLAIM_FILE.md` | What a claim needs besides the calculation: conditions, dates, forms, documents to keep |
+| `docs/CITATIONS.md` | The result of the citation check (generated) |
 
 ## Roadmap
 
@@ -231,21 +256,20 @@ business, and shows the proof.
 How each source was read: the form, the Revenu Québec page on the CRIC, and
 sections 127 and 127.1 of the Income Tax Act were read in full. The Taxation
 Act sections were read through an automated summary of the French text, not
-line by line. The Income Tax Regulations were not read: the 55% rate is from
-the CRA policy.
+line by line. The structure of these sections (status, paragraphs, references)
+was then checked against lean-qc-law. The Income Tax Regulations were not
+read: the 55% rate is from the CRA policy.
 
 ## Acknowledgements
 
-- The project layout and the test style follow the `catala/` folder of
-  [lean-qc-law](https://github.com/andrewkoumoudjian/lean-qc-law) by Andrew
-  Koumoudjian. Its Catala files encode the previous Québec R&D credit. Its
-  Lean index lists the CRIC sections as in force. The three modules here are
-  new.
+- [lean-qc-law](https://github.com/andrewkoumoudjian/lean-qc-law) by Andrew
+  Koumoudjian. The project layout and the test style follow its `catala/`
+  folder. The citation check reads its index of the Taxation Act and its
+  lists of references. Its Catala files encode the previous Québec R&D
+  credit: the three modules here are new.
 - [Catala](https://catala-lang.org) is developed by Inria and its contributors.
 
-## Disclaimer and licence
+## Disclaimer
 
 This software is a calculation aid. It does not replace a tax professional,
 and it can be wrong. Do not file a claim from its output without a review.
-
-No licence has been chosen yet.

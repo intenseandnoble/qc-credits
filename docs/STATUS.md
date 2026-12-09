@@ -1,13 +1,14 @@
 # Status and verification
 
-Version 0.2.1, 8 December 2026. Paths are from the project root. The
+Version 0.3, 9 December 2026. Paths are from the project root. The
 presentation of the project is in `../README.md`. The source of each rule is
 in `../RULES.md`. What a claim needs besides the calculation is in
-`CLAIM_FILE.md`.
+`CLAIM_FILE.md`. The result of the citation check is in `CITATIONS.md`.
 
-Version 0.2.1 has the rules and the tests of version 0.2. It adds
-`CLAIM_FILE.md`, from the Revenu Québec page on the CRIC. That page changed no
-rule.
+Versions 0.2.1 and 0.3 have the calculation rules and the tests of version
+0.2. Version 0.2.1 added `CLAIM_FILE.md`, from the Revenu Québec page on the
+CRIC. Version 0.3 adds the citation check, and makes the Taxation Act
+citations precise to the paragraph.
 
 ## Results
 
@@ -16,6 +17,10 @@ rule.
   Python.
 - The official examples give 13 printed amounts. The engine gives the same 13
   amounts, to the dollar.
+- `tools/check_citations.py`: no error. The 40 Taxation Act sections and the
+  37 paragraphs that the project cites are in the index of lean-qc-law and
+  are in force. 40 expected references between sections are as expected. The
+  repository records no fault for a cited section.
 
 The 400 scope tests:
 
@@ -54,6 +59,38 @@ What "verified" means here:
 A check of the first version is not repeated for this version: four rules
 were changed on purpose to see that the tests fail. The numbers of that check
 are not valid for the tests of this version.
+
+## The citation check
+
+lean-qc-law states each article of the Québec statutes as data, from the
+consolidated texts of Données Québec: its status, its paragraphs, and the
+references that its words make to other provisions. The check reads that data
+as text (commit `5ae47a69`, texts current to 15 October 2026).
+
+What it found:
+
+- Each cited section and each cited paragraph exists and is in force.
+- The structure agrees with the automated summary of the Act on each point
+  that was compared. Examples: the employee amount refers to sections 752.0.0.1
+  and 750.2 from paragraph a) of the second "alinéa"; the minimum of paragraph
+  a) refers to the employee amounts of the two components; section .13 has the
+  six letters of its formula in the second "alinéa"; the credit of a
+  partnership member (section .14) has no reference to the limit.
+- Two citations of version 0.2 were not complete, and are corrected. The
+  definitions of the two expenditures are in sections .3 and .4, and the
+  citation for "each expenditure" in `cric.catala_en` did not have them. The
+  rule for the half of an arm's-length contract had no citation of the Act:
+  it is in paragraphs c), e), g), i) and j) of sections .3 and .4.
+- One fact for open point I-4: the section on reductions (.16) and the
+  threshold sections (.11, .12) do not refer to one another.
+
+What it does not prove: that a rule of the engine says what the section says.
+The data has the structure of the Act, not its meaning. A wrong reading with a
+correct citation passes this check.
+
+The check was tested with wrong citations on purpose: a section that does not
+exist, a repealed section, a paragraph that does not exist, a wrong range,
+and three wrong references. It reported each one.
 
 ## What changed in version 0.2
 
@@ -105,6 +142,15 @@ To write the generated cases again:
 
     python3 oracle/gen_sweep.py catala/tests
 
+To run the citation check (it reads the files of lean-qc-law as text, and
+does not need Lean):
+
+    git clone https://github.com/andrewkoumoudjian/lean-qc-law ../lean-qc-law
+    python3 tools/check_citations.py --self-test
+    python3 tools/check_citations.py --index ../lean-qc-law --report docs/CITATIONS.md
+
+Run it after each change of a citation, and when lean-qc-law has new texts.
+
 After an edit of a file in `catala/src/`, the recorded errors of
 `test_refusals` contain old line numbers. Run `clerk test --reset`, then read
 the difference of `catala/tests/test_refusals.catala_en`: each case must fail
@@ -140,6 +186,8 @@ It gives an error, not an amount, for:
 - a federal calculation for a taxation year that begins on or before
   15 December 2024;
 - an associated corporation, in the federal credit and in the combined scope.
+  The CRIC scope accepts a member of an associated group when its final share
+  of the limit is given. It does not encode the rules for the group.
 
 Not covered, and not detected (do not send these cases):
 
@@ -181,7 +229,11 @@ See `../RULES.md`:
 - The application provisions of the federal amending Act (S.C. 2026, c. 3).
   The start date of the $6,000,000 limit is from a secondary source.
 - The Taxation Act, line by line. Sections 1029.8.21.16.1 to 1029.8.21.16.31
-  were read through an automated summary of the French text.
+  were read through an automated summary of the French text. Their structure
+  was checked against lean-qc-law (`CITATIONS.md`). Their words were not.
+- The provisions that the CRIC sections refer to (`CITATIONS.md`, section 3):
+  29 provisions, for example section 222 (the definition of R&D) and section
+  1029.6.0.1.2. The special tax sections (1129.0.10.11 to 1129.0.10.17).
 - Form RD-1029.8.EN (associated corporations), and forms RD-222 and
   RD-1029.8.PR, which a corporation must complete before form RD-1029.8.CR.
 

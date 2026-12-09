@@ -13,6 +13,10 @@ tax specialist reviews the file):
 - [TA] Taxation Act, sections 1029.8.21.16.1 to 1029.8.21.16.31, inserted by
   S.Q. 2025, chapter 35, section 94. The French text was read through an
   automated summary, not line by line: check each pinpoint against the text.
+  In a pinpoint, "al. 2 a)" is paragraph a) of the second "alinéa". With no
+  "al.", the first "alinéa" is meant. `tools/check_citations.py` checks that
+  each cited section and each pinpoint is in the index of lean-qc-law and is
+  in force (see `docs/CITATIONS.md`).
 - [RA] Budget 2025-2026, Renseignements additionnels, section A.
 - [IP] Budget 2025-2026, Innover pour prospérer, tables 5 and 6 (the two
   official worked examples).
@@ -25,7 +29,9 @@ tax specialist reviews the file):
 A record gives the wages of one employee for the year [F 20, F 25]. The same
 record holds the R&D columns (table 2.1) and the pre-commercialization columns
 (table 2.2). The employee can be an employee of the corporation or of a
-subcontractor that is not at arm's length [F part 2, note 3].
+subcontractor that is not at arm's length [F part 2, note 3],
+[TA s. 1029.8.21.16.3 a), b), d), f), h) and 1029.8.21.16.4 a), b), d), f),
+h)].
 
 The form asks for a separate line when an employee has wages from two
 employers, or wages for direct activities and for support activities
@@ -52,7 +58,8 @@ declaration structure Employee:
 
 ## 2. Determined amount for one employee (column O)
 
-Rule [F columns I to O], [TA s. 1029.8.21.16.11 and 1029.8.21.16.12]:
+Rule [F columns I to O], [TA s. 1029.8.21.16.11 b), 1029.8.21.16.11 al. 2,
+1029.8.21.16.12 b) and 1029.8.21.16.12 al. 2]:
 
 - column L = basic personal amount x days employed / 365;
 - column O = column L x wages for the activity / total wages, and not more
@@ -158,14 +165,20 @@ wrong number.
 - Application date [F page 1], [TA, S.Q. 2025, c. 35, s. 94, par. 2]: taxation
   years that begin after 25 March 2025.
 - A taxation year has 371 days (53 weeks) at most.
+- The rules for an associated group are not encoded: the agreement, a group
+  with two taxation years in one calendar year, and the corporations that
+  are deemed associated [TA s. 1029.8.21.16.7 to 1029.8.21.16.10]. For a
+  member of a group, `expenditure_limit` is the final amount of line 160.
 - Not covered, and not detected: a corporation that claims as a member of a
   partnership [F part 4], the credit for assistance repaid in the year
   [F 179, F 199], [TA s. 1029.8.21.16.17 to 1029.8.21.16.21], excluded
-  corporations [F note 2], and the sharing of the basic personal amount
-  between several credits [F note 9].
+  corporations [F note 2], the sharing of the basic personal amount between
+  several credits [F note 9], and the special tax when a credit must be
+  repaid [F part 8], [TA s. 1129.0.10.11 to 1129.0.10.17].
 - The conditions for a qualified corporation, for the activities and for each
-  expenditure [TA s. 1029.8.21.16.1 and 1029.8.21.16.22 to 1029.8.21.16.31]
-  are not checked: the inputs are amounts that already meet these conditions.
+  expenditure [TA s. 1029.8.21.16.1 to 1029.8.21.16.5 and 1029.8.21.16.22 to
+  1029.8.21.16.31] are not checked: the inputs are amounts that already meet
+  these conditions.
 
 ```catala
 scope Cric:
@@ -194,10 +207,11 @@ scope Cric:
 
 ## 5. Basic personal amount (column I)
 
-Rule [TA s. 1029.8.21.16.11], [RA p. A.16]: the amount of the calendar year in
-which the taxation year begins. 2025: $18,571 [RA p. A.5], [MF]. 2026: $18,952
-[MF], [RQ]. A year with no rule gives an error: the parameter must be added
-each year.
+Rule [TA s. 1029.8.21.16.11 al. 2 a)], [RA p. A.16]: the amount of the
+calendar year in which the taxation year begins. It is the amount of the basic
+personal tax credit [TA s. 752.0.0.1 and 750.2]. 2025: $18,571 [RA p. A.5],
+[MF]. 2026: $18,952 [MF], [RQ]. A year with no rule gives an error: the
+parameter must be added each year.
 
 ```catala
 scope Cric:
@@ -215,6 +229,8 @@ scope Cric:
 ## 6. Eligible wages and determined amounts (parts 2 and 3)
 
 Rule [F 21, F 26, F 59 to F 81]: add column H and column O of each table.
+Column H is the wages after the reductions for assistance and for the other
+amounts of columns F and G [TA s. 1029.8.21.16.16 and 1029.8.21.16.22].
 
 ```catala
 scope Cric:
@@ -243,12 +259,14 @@ scope Cric:
 
 ## 7. Expenditures before the threshold (part 5)
 
-Rule [F 110 to F 121]: the reductions are subtracted from the consideration
-paid to arm's-length subcontractors and research organizations, and half of
-the result counts.
+Rule [F 110 to F 121], [TA s. 1029.8.21.16.3 c), e), g), i), j) and
+1029.8.21.16.4 c), e), g), i), j)]: the reductions are subtracted from the
+consideration paid to arm's-length subcontractors and research organizations,
+and half of the result counts.
 
-Rule [F 125 to F 131]: the cost of equipment less its reductions counts in
-full. The conditions for equipment are in note 28 of the form.
+Rule [F 125 to F 131], [TA s. 1029.8.21.16.3 k) and 1029.8.21.16.4 k)]: the
+cost of equipment less its reductions counts in full. The conditions for
+equipment are in note 28 of the form.
 
 Rule [F 135 to F 138]: add wages, contracts and equipment for each component.
 
@@ -267,9 +285,9 @@ scope Cric:
 
 ## 8. Exclusion threshold (part 6.1)
 
-Rule [F 145 to F 151], [TA s. 1029.8.21.16.11]: the greater of the determined
-amounts and of $50,000 multiplied by the days of the taxation year and divided
-by 365.
+Rule [F 145 to F 151], [TA s. 1029.8.21.16.11 a) and 1029.8.21.16.11 b)]: the
+greater of the determined amounts and of $50,000 multiplied by the days of the
+taxation year and divided by 365.
 
 Line 146 has no note: the days are the real days of the taxation year, also
 for a year of 357 to 371 days. The limit of section 10 has a different rule.
@@ -288,11 +306,13 @@ scope Cric:
 
 ## 9. Threshold for each component (line 153)
 
-Rule [F 153]: when the determined amounts are the threshold, each component
-takes its own determined amounts (lines 79 and 80).
+Rule [F 153], [TA s. 1029.8.21.16.11 b) and 1029.8.21.16.12 b)]: when the
+determined amounts are the threshold, each component takes its own determined
+amounts (lines 79 and 80).
 
-Rule [F 153], [TA s. 1029.8.21.16.11]: when the minimum is the threshold, the
-corporation divides it between the two components on the form. The amount for
+Rule [F 153], [TA s. 1029.8.21.16.11 a) and 1029.8.21.16.12 a)]: when the
+minimum is the threshold, the corporation divides it between the two
+components on the form. The amount for
 a component cannot be more than its expenditures on line 152.
 
 The corporation's decision is an input. Two decisions are encoded: R&D first
@@ -328,13 +348,15 @@ scope Cric:
 
 ## 10. Expenditures at the increased rate (part 7)
 
-Rule [F 160 to F 164, note 33], [TA s. 1029.8.21.16.6 to 1029.8.21.16.9]: the
-limit is $1,000,000, or the share of the corporation in an associated group
-(form RD-1029.8.EN). For a taxation year of less than 357 days (51 weeks), the
+Rule [F 160 to F 164, note 33], [TA s. 1029.8.21.16.6 a), b),
+1029.8.21.16.7, 1029.8.21.16.8 and 1029.8.21.16.9 b)]: the limit is
+$1,000,000, or the share of the corporation in an associated group (form
+RD-1029.8.EN). For a taxation year of less than 357 days (51 weeks), the
 limit is multiplied by the days of the year and divided by 365.
 
-Rule [F 165 to F 167], [TA s. 1029.8.21.16.13]: the corporation divides the
-limit between the two components on the form. The amount for a component
+Rule [F 165 to F 167], [TA s. 1029.8.21.16.13 al. 2 e) and 1029.8.21.16.13
+al. 2 f)]: the corporation divides the limit between the two components on
+the form. The amount for a component
 cannot be more than its expenditures on line 156.
 
 Two decisions are encoded: R&D first (the default, and the decision in the
@@ -368,10 +390,13 @@ scope Cric:
 
 ## 11. Credit (part 8)
 
-Rule [F 170 to F 178] and [F 190 to F 198], [TA s. 1029.8.21.16.13]: for each
-component, 30% of the expenditures at the increased rate and 20% of the other
-expenditures. Table 6 of [IP] confirms that the limit is counted after the
-threshold. Lines 179 and 199 (assistance repaid in the year) are not covered.
+Rule [F 170 to F 178] and [F 190 to F 198], [TA s. 1029.8.21.16.13 a) and
+1029.8.21.16.13 b)]: for each component, 30% of the expenditures at the
+increased rate and 20% of the other expenditures. The Act gives the same
+result in two parts: 20% of all the expenditures above the threshold, and 10%
+more on the part at the increased rate. Table 6 of [IP] confirms that the
+limit is counted after the threshold. Lines 179 and 199 (assistance repaid in
+the year) are not covered.
 
 ```catala
 scope Cric:

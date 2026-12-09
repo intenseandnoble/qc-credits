@@ -2,4 +2,3 @@ catala/_build/
 catala/_target/
 __pycache__/
 .DS_Store
-dist/

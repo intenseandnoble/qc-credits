@@ -21,8 +21,11 @@ Sources:
 - F = Revenu Québec, form RD-1029.8.CR (2026-09), with its English courtesy
   translation RD-1029.8.CR-T. "F 153" is line 153.
 - TA = Taxation Act, sections 1029.8.21.16.1 to 1029.8.21.16.31 (S.Q. 2025,
-  c. 35, s. 94). ".11" is section 1029.8.21.16.11. The French text was read
-  through an automated summary, not line by line.
+  c. 35, s. 94). ".11" is section 1029.8.21.16.11. ".11 al. 2 a)" is paragraph
+  a) of its second "alinéa". With no "al.", the first "alinéa" is meant. The
+  French text was read through an automated summary, not line by line.
+  `tools/check_citations.py` checks each section and each pinpoint against
+  the index of lean-qc-law: see `docs/CITATIONS.md`.
 - RA = Budget 2025-2026, Renseignements additionnels.
 - MF = Ministère des Finances du Québec, parameters of the personal income tax
   system for 2026.
@@ -44,27 +47,31 @@ the rules and are not in the tables.
 | # | Rule | Source | Status | Tests |
 |---|---|---|---|---|
 | Q1 | Applies to taxation years that begin after 25 March 2025 | F page 1; RQP; S.Q. 2025, c. 35, s. 94, par. 2 | Form | `OldRegimeYear` |
-| Q2 | Eligible wages for one line: wages for the activity, less assistance, benefits, contract payments and wages that give another credit (column H) | F 20 to F 26, notes 4 to 8; TA .16, .22 | Example without reductions; Form with reductions | `BudgetTable5`, `BudgetTable6`, `Reductions` |
-| Q3 | Basic personal amount of the calendar year in which the taxation year begins: $18,571 (2025), $18,952 (2026) | F column I, note 9; TA .11; RA p. A.5; MF; Revenu Québec | Example for 2025; official parameter table for 2026 | `BudgetTable5`, `ContractsOnly`, `NoParameterYet` |
-| Q4 | Column L = basic personal amount x days employed / 365. The divisor is 365 in all cases | F columns I to L; TA .11 | Form | `PartYearEmployee`, `ShortYearMinimum`, `Year356Days` to `Year371Days` |
-| Q5 | Column O = column L x wages for the activity / total wages of the employee | F columns M to O; TA .11, .12 | Example | `BudgetTable5`, `BudgetTable6`, `TwoLinesOneEmployee` |
-| Q6 | Column O cannot be more than column H | F column O | Form; **point I-4** | `Reductions` |
-| Q7 | Half of the consideration paid at arm's length, after its reductions | F 110 to F 121 | Form | `ContractsOnly`, `Reductions` |
-| Q8 | Equipment in full, after its reductions. Other current expenses do not count | F 125 to F 131, note 28; IP tables 5, 6 | Example without reductions; Form with reductions | `BudgetTable5`, `BudgetTable6`, `Reductions` |
+| Q2 | Eligible wages for one line: wages for the activity, less assistance, benefits, contract payments and wages that give another credit (column H) | F 20 to F 26, notes 3 to 8; TA .3 a), b), d), f), h), .4 a), b), d), f), h), .16, .22 | Example without reductions; Form with reductions | `BudgetTable5`, `BudgetTable6`, `Reductions` |
+| Q3 | Basic personal amount of the calendar year in which the taxation year begins: $18,571 (2025), $18,952 (2026) | F column I, note 9; TA .11 al. 2 a); TA s. 752.0.0.1, 750.2; RA p. A.5; MF; Revenu Québec | Example for 2025; official parameter table for 2026 | `BudgetTable5`, `ContractsOnly`, `NoParameterYet` |
+| Q4 | Column L = basic personal amount x days employed / 365. The divisor is 365 in all cases | F columns I to L; TA .11 al. 2 a), .12 al. 2 a) | Form | `PartYearEmployee`, `ShortYearMinimum`, `Year356Days` to `Year371Days` |
+| Q5 | Column O = column L x wages for the activity / total wages of the employee | F columns M to O; TA .11 b), .11 al. 2, .12 b), .12 al. 2 | Example | `BudgetTable5`, `BudgetTable6`, `TwoLinesOneEmployee` |
+| Q6 | Column O cannot be more than column H | F column O; TA .11 b), .12 b) | Form; **point I-4** | `Reductions` |
+| Q7 | Half of the consideration paid at arm's length, after its reductions | F 110 to F 121; TA .3 c), e), g), i), j), .4 c), e), g), i), j) | Form | `ContractsOnly`, `Reductions` |
+| Q8 | Equipment in full, after its reductions. Other current expenses do not count | F 125 to F 131, note 28; TA .3 k), .4 k); IP tables 5, 6 | Example without reductions; Form with reductions | `BudgetTable5`, `BudgetTable6`, `Reductions` |
 | Q9 | Minimum = $50,000 x days of the taxation year / 365, with the real days in all cases | F 145 to F 149; TA .11 a) | Form | `ShortYearMinimum`, `Year356Days` to `Year371Days` |
 | Q10 | Exclusion threshold = the greater of the minimum and the total of the determined amounts | F 150, F 151 | Example above the minimum; Form for the minimum | `BudgetTable5`, `BudgetTable6`, `ContractsOnly`, `ThreeDevelopers` |
 | Q11 | When the determined amounts are the threshold, each component takes its own amounts | F 153; TA .11 b), .12 b) | Example | `BudgetTable5`, `BudgetTable6` |
 | Q12 | When the minimum is the threshold, the corporation divides it between the components. A part cannot be more than line 152 | F 153; TA .11 a), .12 a) | Form | `MinimumToRdFirst`, `MinimumToPrecommFirst`, `BelowTheMinimum` |
-| Q13 | Limit = $1,000,000, or the share of the corporation in an associated group | F 160; TA .6 to .8 | Form | `ShareOfTheLimit`, `LimitAboveMaximum` |
-| Q14 | For a taxation year of less than 357 days (51 weeks), limit x days / 365 | F 161 to F 164, note 33; TA .9 | Form | `ShortYearLimit`, `Year356Days`, `Year357Days` |
-| Q15 | The corporation divides the limit between the components. A part cannot be more than line 156 | F 165 to F 167; TA .13 | Example for "R&D first"; Form for the other decision | `BudgetTable6`, `LimitToRdFirst`, `LimitToPrecommFirst` |
-| Q16 | For each component: 30% of the expenditures at the increased rate, 20% of the remainder. The limit is counted after the threshold | F 170 to F 178, F 190 to F 198; TA .13; IP table 6 | Example | `BudgetTable5`, `BudgetTable6` |
+| Q13 | Limit = $1,000,000, or the share of the corporation in an associated group | F 160; TA .6 a), b), .7, .8 | Form | `ShareOfTheLimit`, `LimitAboveMaximum` |
+| Q14 | For a taxation year of less than 357 days (51 weeks), limit x days / 365 | F 161 to F 164, note 33; TA .9 b) | Form | `ShortYearLimit`, `Year356Days`, `Year357Days` |
+| Q15 | The corporation divides the limit between the components. A part cannot be more than line 156 | F 165 to F 167; TA .13 al. 2 e), .13 al. 2 f) | Example for "R&D first"; Form for the other decision | `BudgetTable6`, `LimitToRdFirst`, `LimitToPrecommFirst` |
+| Q16 | For each component: 30% of the expenditures at the increased rate, 20% of the remainder. The limit is counted after the threshold | F 170 to F 178, F 190 to F 198; TA .13 a), .13 b); IP table 6 | Example | `BudgetTable5`, `BudgetTable6` |
 | Q17 | The federal investment tax credit is not assistance for the CRIC | F note 4 | Form | No test: the CRIC is computed before the federal credit |
 
-Not encoded: a corporation that claims as a member of a partnership (F part 4),
-the credit for assistance repaid in the year (F 179, F 199), the sharing of the
-basic personal amount between several credits (F note 9), and the conditions
-for a qualified corporation and for each expenditure (TA .1 to .5, .22 to .31).
+Not encoded: a corporation that claims as a member of a partnership (F part 4;
+TA .14), the credit for assistance repaid in the year (F 179, F 199;
+TA .17 to .21), the special tax when a credit must be repaid (F part 8;
+TA s. 1129.0.10.11 to 1129.0.10.17), the sharing of the basic personal amount
+between several credits (F note 9), the rules for an associated group
+(TA .7 to .10: the input is the final share of the limit), and the conditions
+for a qualified corporation and for each expenditure (TA .1 to .5, .15,
+.22 to .31).
 
 ## Federal credit (`catala/src/sred_federal.catala_en`)
 
@@ -122,7 +129,10 @@ lesser of the wages "taken into account" in the expenditure and the result of
 the formula, and the reductions for assistance are in a different section
 (.16). The two readings can differ for an employee whose wages have large
 reductions. The engine follows the form. Question: does the form give the
-amount that the Act gives in that case?
+amount that the Act gives in that case? One fact for this question
+(`docs/CITATIONS.md`): in the data of lean-qc-law, section .16 refers to the
+expenditure sections (.3, .4) and to the credit sections (.13, .14). It does
+not refer to the threshold sections (.11, .12), and they do not refer to it.
 
 **I-5. Amount V.1 and expenditures that are not in the federal claim.** Amount
 V.1 can contain a credit for equipment, and for contracts at 50%. The federal
